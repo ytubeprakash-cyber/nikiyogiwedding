@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yogesh &amp; Nikita — 12 December 2026 · Jaipur</title>
-<meta name="description" content="Yogesh & Nikita are getting married on 12 December 2026 in Jaipur. Wedding website, schedule, venues and RSVP.">
-<meta property="og:title" content="Yogesh & Nikita — 12.12.2026 · Jaipur">
-<meta property="og:description" content="You're invited. Schedule, venues and RSVP for our wedding in Jaipur.">
+<title>Yogesh &amp; Nikita — 12 December 2026 · hawa mehel</title>
+<meta name="description" content="Yogesh & Nikita are getting married on 12 December 2026 in hawa mehel. Wedding website, schedule, venues and RSVP.">
+<meta property="og:title" content="Yogesh & Nikita — 12.12.2026 · hawa mehel">
+<meta property="og:description" content="You're invited. Schedule, venues and RSVP for our wedding in hawa mehel.">
 <meta name="theme-color" content="#12100e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -316,14 +316,7 @@ body.no-scroll { overflow: hidden; }
 .dress__sw i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); }
 @media (min-width: 760px) { .dress__row { grid-template-columns: 200px 1fr auto; } .dress__row span { grid-column: 2; } .dress__sw { grid-column: 3; grid-row: 1; } }
 
-/* ---------- FAQ ---------- */
-.faq { border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-family: var(--fs); font-size: clamp(20px, 2.4vw, 24px); font-weight: 500; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary .ico { transition: transform .3s; color: var(--accent); }
-.faq details[open] summary .ico { transform: rotate(45deg); }
-.faq details p { padding: 0 0 24px; color: var(--muted); max-width: 680px; }
+
 
 /* ---------- RSVP ---------- */
 .rsvp { display: grid; gap: 40px; }
@@ -742,8 +735,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .vision__t { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 5vw, 60px); line-height: 1.15; text-align: center; }
 .vision__t span { color: color-mix(in srgb, var(--ink) 22%, var(--bg)); transition: color .4s; }
 .vision__t span.on { color: var(--ink); }
-.faq2 { display: grid; gap: 32px; }
-@media (min-width: 900px) { .faq2 { grid-template-columns: 1fr 1.4fr; gap: 72px; } }
 .closing { position: relative; min-height: 80vh; display: grid; align-items: center; text-align: center; color: #fff; overflow: hidden; }
 .closing__bg { position: absolute; inset: 0; }
 .closing__bg svg { width: 100%; height: 100%; display: block; }
@@ -1483,7 +1474,7 @@ const CONFIG = {
   dateISO: '2026-12-12T09:00:00+05:30',
   dateLong: 'Saturday, 12 December 2026',
   dateShort: '12 · 12 · 2026',
-  city: 'Jaipur, Rajasthan',
+  city: 'hawa mehel',
   rsvpBy: '25 November 2026',
   // Put a phone number with country code (e.g. '919829012345') to receive RSVPs on WhatsApp.
   // Left blank, WhatsApp lets the guest pick the contact.
@@ -1505,66 +1496,46 @@ const STORY = [
   { year: 'After campus', title: 'From friends to forever',
     text: 'Life took us beyond Hauz Khas and the hostel corridors, but every chapter since has been better together.' },
   { year: '2026', title: 'The easiest yes',
-    text: 'With the blessings of the Kiroriwal and Meena families, we begin our forever in Jaipur — and we would love you there.' },
+    text: 'With the blessings of the Kiroriwal and Meena families, we begin our forever in hawa mehel — and we would love you there.' },
 ];
 
 const VENUES = {
-  rambagh: { name: 'Rambagh Palace', area: 'Bhawani Singh Rd, Rambagh', address: 'Bhawani Singh Rd, Rambagh, Jaipur, Rajasthan 302015',
-    role: 'Baraat · Varmala · Pheras · Reception', note: 'Built in 1835 and once home to Maharaja Sawai Man Singh II — “the Jewel of Jaipur”.',
-    q: 'Rambagh Palace Jaipur', phone: '+91 141 667 1234', web: 'https://www.tajhotels.com/en-in/hotels/rambagh-palace-jaipur', drive: '25 min from airport' },
-  jaimahal: { name: 'Jai Mahal Palace', area: 'Jacob Rd, Civil Lines', address: 'Jacob Rd, Civil Lines, Jaipur, Rajasthan 302006',
-    role: 'Morning Haldi', note: 'An Indo-Saracenic palace set in 18 acres of Mughal gardens.',
-    q: 'Jai Mahal Palace Jaipur', phone: '+91 141 660 1111', web: 'https://www.tajhotels.com/en-in/hotels/jai-mahal-palace-jaipur', drive: '30 min from airport' },
-  samode: { name: 'Samode Haveli', area: 'Gangapole, Walled City', address: 'Jorawar Singh Gate, Gangapole Road, Jaipur, Rajasthan 302002',
-    role: 'Mehendi & Welcome Lunch', note: 'A 19th-century haveli with hand-painted frescoes inside the old walled city.',
-    q: 'Samode Haveli Jaipur', phone: '+91 141 263 2370', web: 'https://samode.com/samode-haveli/', drive: '35 min from airport' },
-  fairmont: { name: 'Fairmont Jaipur', area: 'Kukas, Aravalli Hills', address: '2, RIICO, Kukas, Jaipur, Rajasthan 302028',
-    role: 'Sangeet', note: 'A Rajputana-style palace hotel framed by the Aravalli hills.',
-    q: 'Fairmont Jaipur', phone: '+91 1426 420 000', web: 'https://www.fairmont.com/jaipur/', drive: '45 min from airport' },
+  hawa: { name: 'hawa mehel', area: 'hawa mehel', address: 'hawa mehel',
+    role: 'All wedding events', note: 'Dummy venue — location details will be shared later.',
+    q: '', phone: '', web: '', drive: 'Details to follow' },
 };
 
 const EVENTS = [
-  { id: 'haldi', name: 'Haldi', hi: 'हल्दी', title: 'Kesariya Haldi & Phoolon ki Holi', time: '9:00 AM', end: '11:15 AM', venue: 'jaimahal',
-    spot: 'Panghat Courtyard', dress: 'Turmeric yellow, marigold & ivory', colors: ['#f2c14e', '#f08a24', '#fbf3e1'],
+  { id: 'haldi', name: 'Haldi', hi: 'हल्दी', title: 'Kesariya Haldi & Phoolon ki Holi', time: '9:00 AM', end: '11:15 AM', venue: 'hawa',
+    spot: 'hawa mehel', dress: 'Turmeric yellow, marigold & ivory', colors: ['#f2c14e', '#f08a24', '#fbf3e1'],
     text: 'A sun-drenched morning of nagada drums, sandalwood-turmeric blessings and a shower of marigold petals.',
     ics: ['20261212T033000Z', '20261212T054500Z'] },
-  { id: 'mehendi', name: 'Mehendi', hi: 'मेहंदी', title: 'Mehendi & Khamma Ghani Lunch', time: '11:30 AM', end: '2:30 PM', venue: 'samode',
-    spot: 'Fresco Courtyard', dress: 'Leheriya pastels & pistachio green', colors: ['#a7c4a0', '#f4b6c2', '#f6e7b8'],
+  { id: 'mehendi', name: 'Mehendi', hi: 'मेहंदी', title: 'Mehendi & Khamma Ghani Lunch', time: '11:30 AM', end: '2:30 PM', venue: 'hawa',
+    spot: 'hawa mehel', dress: 'Leheriya pastels & pistachio green', colors: ['#a7c4a0', '#f4b6c2', '#f6e7b8'],
     text: 'Sojat henna artists, Kalbeliya dancers, lac-bangle makers and a royal dal-baati-churma lunch.',
     ics: ['20261212T060000Z', '20261212T090000Z'] },
-  { id: 'baraat', name: 'Baraat', hi: 'बारात', title: 'Safa Bandhai, Baraat & Varmala', time: '4:30 PM', end: '6:45 PM', venue: 'rambagh',
-    spot: 'Polo Gate to Mughal Lawns', dress: 'Rajputana heritage — safas tied on arrival', colors: ['#c0392b', '#e6b450', '#f5e6c8'],
-    text: 'A procession with the Jaipur brass band and Marwari horses, ending in a sunset varmala under rose petals.',
+  { id: 'baraat', name: 'Baraat', hi: 'बारात', title: 'Safa Bandhai, Baraat & Varmala', time: '4:30 PM', end: '6:45 PM', venue: 'hawa',
+    spot: 'hawa mehel', dress: 'Rajputana heritage — safas tied on arrival', colors: ['#c0392b', '#e6b450', '#f5e6c8'],
+    text: 'A procession with the hawa mehel brass band and Marwari horses, ending in a sunset varmala under rose petals.',
     ics: ['20261212T110000Z', '20261212T131500Z'] },
-  { id: 'sangeet', name: 'Sangeet', hi: 'संगीत', title: 'Sangeet & Sufi Evening', time: '7:00 PM', end: '9:15 PM', venue: 'fairmont',
-    spot: 'Mirror Ballroom', dress: 'Midnight indigo & champagne gold', colors: ['#1d2b53', '#d9b26b', '#efe3c8'],
+  { id: 'sangeet', name: 'Sangeet', hi: 'संगीत', title: 'Sangeet & Sufi Evening', time: '7:00 PM', end: '9:15 PM', venue: 'hawa',
+    spot: 'hawa mehel', dress: 'Midnight indigo & champagne gold', colors: ['#1d2b53', '#d9b26b', '#efe3c8'],
     text: 'Family dance face-offs, couple performances and Sufi qawwali beneath mirror-work chandeliers.',
     ics: ['20261212T133000Z', '20261212T154500Z'] },
-  { id: 'pheras', name: 'Pheras', hi: 'फेरे', title: 'Shubh Muhurat Pheras & Reception', time: '9:30 PM', end: '11:45 PM', venue: 'rambagh',
-    spot: 'Naksha Garden Lotus Mandap', dress: 'Royal red, zari gold & sherwanis', colors: ['#8b1e2d', '#d4af37', '#2f5d50'],
+  { id: 'pheras', name: 'Pheras', hi: 'फेरे', title: 'Shubh Muhurat Pheras & Reception', time: '9:30 PM', end: '11:45 PM', venue: 'hawa',
+    spot: 'hawa mehel', dress: 'Royal red, zari gold & sherwanis', colors: ['#8b1e2d', '#d4af37', '#2f5d50'],
     text: 'Sacred vows around the fire under the stars, with shehnai, followed by a silver-thali reception dinner.',
     ics: ['20261212T160000Z', '20261212T181500Z'] },
-  { id: 'vidaai', name: 'Vidaai', hi: 'विदाई', title: 'Kulhad Chai & Starlit Vidaai', time: '11:45 PM', end: 'late', venue: 'rambagh',
-    spot: 'Suvarna Mahal Courtyard', dress: 'Wedding attire & a warm shawl', colors: ['#3b2a20', '#c9a45c', '#f3ece0'],
+  { id: 'vidaai', name: 'Vidaai', hi: 'विदाई', title: 'Kulhad Chai & Starlit Vidaai', time: '11:45 PM', end: 'late', venue: 'hawa',
+    spot: 'hawa mehel', dress: 'Wedding attire & a warm shawl', colors: ['#3b2a20', '#c9a45c', '#f3ece0'],
     text: 'Kesar chai, paneer ghevar and a sparkler send-off under the winter stars.',
     ics: ['20261212T181500Z', '20261212T193000Z'] },
 ];
 
 const TRAVEL = [
-  { icon: 'plane', title: 'Flying in', text: 'Jaipur International Airport (JAI) is 25 minutes from Rambagh Palace. Our welcome desk at Terminal 2 arrivals arranges complimentary transfers all day.' },
-  { icon: 'train', title: 'By train', text: 'Jaipur Junction is 15 minutes from Rambagh Palace. Let us know your train in the RSVP and we will send a car.' },
-  { icon: 'car', title: 'Between venues', text: 'Chauffeured cars and shuttles run continuously between Jai Mahal, Samode Haveli, Fairmont and Rambagh through the day.' },
-  { icon: 'sun', title: 'Weather', text: 'December in Jaipur is glorious — about 23°C by day and 11°C at night. Bring a pashmina or jacket for the evening lawns.' },
+  { icon: 'pin', title: 'All events', text: 'All wedding events take place at hawa mehel, a dummy venue. Travel and address details will be shared later.' },
 ];
 
-const FAQS = [
-  { q: 'Are all the functions on the same day?', a: 'Yes — everything happens on Saturday, 12 December 2026, from the 9:00 AM Haldi to the midnight Vidaai, with a rest break between Mehendi and the Baraat.' },
-  { q: 'When should I RSVP?', a: `Please RSVP by ${CONFIG.rsvpBy} so we can arrange your transfers and seating.` },
-  { q: 'How do I get between venues?', a: 'Complimentary chauffeured cars and shuttles run between all venues throughout the day. No need to drive.' },
-  { q: 'Is vegetarian and Jain food available?', a: 'Every meal has dedicated pure-vegetarian and Jain (no onion, garlic or root vegetables) counters, plus a kids’ station.' },
-  { q: 'Can we bring gifts?', a: 'Your presence is our greatest blessing. We kindly request no boxed gifts — a note on our blessings wall means the world to us.' },
-  { q: 'Is parking available?', a: 'Yes, complimentary valet parking is available at every venue.' },
-];
 
 const BLESSINGS_SEED = []; // real blessings from the RSVP form appear on the wall
 
@@ -1598,11 +1569,11 @@ const SITES = [
     hero: 'arch', pattern: ['jaali', '#d4af37'], img: 'warm',
     v: { bg: '#fbf5ea', alt: '#f3e6cf', surface: '#fffaf1', ink: '#3a0b14', muted: '#7a4a4f', accent: '#821127', accent2: '#b8902e', line: '#dcc28a',
       heroBg: 'radial-gradient(120% 90% at 50% 10%, #8c172e 0%, #540a1b 55%, #2b040c 100%)', heroInk: '#f8e9c8', heroAccent: '#e3c67a', heroBtn: '#d9b45a', heroBtnInk: '#3a0b14', fd: "'Cinzel', serif", fs: "'Cormorant Garamond', serif", fb: "'Inter', sans-serif", dcase: 'uppercase', dweight: 500, radius: '4px' } },
-  { id: 'pinkcity', name: 'Pink City', desc: 'Terracotta blush and sandstone, inspired by the 953 windows of Hawa Mahal.', tags: ['Jaipur', 'Warm'],
+  { id: 'pinkcity', name: 'Pink City', desc: 'Terracotta blush and sandstone, inspired by the 953 windows of Hawa Mahal.', tags: ['hawa mehel', 'Warm'],
     hero: 'split', pattern: ['diamond', '#c45c4b'], img: 'warm',
     v: { bg: '#fbf3ef', alt: '#f4e2da', surface: '#ffffff', ink: '#2d1b18', muted: '#7b5a53', accent: '#b9503f', accent2: '#5a7260', line: '#e6c3b8',
       heroBg: '#f4e2da', heroInk: '#2d1b18', fd: "'Playfair Display', serif", fs: "'Cormorant Garamond', serif", fb: "'Inter', sans-serif", dcase: 'none', dweight: 500, radius: '6px' } },
-  { id: 'bluepottery', name: 'Blue Pottery', desc: 'Cobalt glaze and white tiles from Jaipur’s artisan kilns, framed like a ceramic plate.', tags: ['Artisan', 'Cool'],
+  { id: 'bluepottery', name: 'Blue Pottery', desc: 'Cobalt glaze and white tiles from hawa mehel’s artisan kilns, framed like a ceramic plate.', tags: ['Artisan', 'Cool'],
     hero: 'frame', pattern: ['tile', '#0f4c81'], img: 'cool',
     v: { bg: '#f5f9fc', alt: '#e4eef6', surface: '#ffffff', ink: '#0d2747', muted: '#4a6584', accent: '#0f4c81', accent2: '#c7811b', line: '#b9d0e3',
       heroBg: '#f5f9fc', heroInk: '#0d2747', fd: "'Marcellus', serif", fs: "'Cormorant Garamond', serif", fb: "'Inter', sans-serif", dcase: 'uppercase', dweight: 400, radius: '10px' } },
@@ -1637,7 +1608,7 @@ const SITES = [
     hero: 'thread', pattern: ['dots', '#a3262a'], img: 'warm',
     v: { bg: '#fbf8f2', alt: '#f4eee3', surface: '#ffffff', ink: '#2a1a14', muted: '#7b675a', accent: '#a3262a', accent2: '#c39a3e', line: '#e3d6c2',
       heroBg: '#fbf8f2', heroInk: '#2a1a14', fd: "'Cormorant Garamond', serif", fs: "'Cormorant Garamond', serif", fb: "'Inter', sans-serif", dcase: 'none', dweight: 500, radius: '4px' } },
-  { id: 'boarding', name: 'Boarding Pass to Jaipur', original: true, desc: 'The wedding day as flight YN1212 — a boarding-pass hero, events as gates, crisp travel typography.', tags: ['Original', 'Modern'],
+  { id: 'boarding', name: 'Boarding Pass to hawa mehel', original: true, desc: 'The wedding day as flight YN1212 — a boarding-pass hero, events as gates, crisp travel typography.', tags: ['Original', 'Modern'],
     hero: 'pass', pattern: ['lines', '#0e3b5c'], img: 'mono',
     v: { bg: '#f3f1ec', alt: '#e8e5dd', surface: '#ffffff', ink: '#14202b', muted: '#5f6b75', accent: '#c4472c', accent2: '#0e3b5c', line: '#d5d1c7',
       heroBg: '#0e3b5c', heroInk: '#f3f1ec', heroAccent: '#f3c9a8', fd: "'Space Grotesk', sans-serif", fs: "'Cormorant Garamond', serif", fb: "'Inter', sans-serif", dcase: 'uppercase', dweight: 500, radius: '10px', dtrack: '.02em' } },
@@ -1664,7 +1635,7 @@ const CARDS = [
     frame: 'bandhani', ornament: 'marigold', invocation: '॥ पधारो म्हारे देश ॥',
     v: { stage: 'linear-gradient(180deg, #b0124f 0%, #6e0a33 100%)', paper: '#fffaf0', ink: '#4f0c26', muted: '#8a4b2a', accent: '#c2185b', line: '#ef9b2a', curtain: '#c2185b', curtain2: '#e8890c', fd: "'Rozha One', serif", fs: "'Cormorant Garamond', serif", script: "'Great Vibes', cursive" } },
   { id: 'shaadi_times', name: 'The Shaadi Times', opener: 'fold', openLabel: 'Tap to unfold today’s paper', desc: 'A broadsheet wedding gazette that unfolds with the headline news.', tags: ['Quirky'],
-    frame: 'none', layout: 'gazette', ornament: 'none', invocation: 'Jaipur Special Edition',
+    frame: 'none', layout: 'gazette', ornament: 'none', invocation: 'hawa mehel Special Edition',
     v: { stage: '#d8d0c3', paper: '#f5f1e8', ink: '#1c1917', muted: '#4a4540', accent: '#7a2e12', line: '#1c1917', fd: "'Old Standard TT', serif", fs: "'Old Standard TT', serif", script: "'Old Standard TT', serif" } },
   // ---------- New ----------
   { id: 'gold_foil', name: 'Gold Foil Scratch', opener: 'scratch', openLabel: 'Scratch the gold to reveal the date', desc: 'Art-deco black and gold. Guests scratch the foil to reveal the date.', tags: ['New', 'Interactive'], isNew: true,
@@ -1712,7 +1683,7 @@ const ILL = (() => {
     const jharokhas = Array.from({ length: 9 }, (_, i) => `<rect x="${214 + i * 42}" y="176" width="20" height="14" rx="7" fill="#b07a55" opacity=".5"/>`).join('');
     const cypress = (x, h) => `<path d="M${x} 270c-9-30-9-${h}-0-${h + 30}c9 ${h} 9 ${h - 30} 0 ${h + 30}z" fill="#4f6f52" opacity=".75"/>`;
     const bush = (x, y, c, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".55"/>`;
-    return `<svg viewBox="0 0 800 340" role="img" aria-label="Watercolour illustration of Rambagh Palace" preserveAspectRatio="xMidYMid slice">
+    return `<svg viewBox="0 0 800 340" role="img" aria-label="Watercolour illustration of hawa mehel" preserveAspectRatio="xMidYMid slice">
       <defs>${wc(f, 6)}<linearGradient id="${sky}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3cf"/><stop offset=".7" stop-color="#fbf1e6"/><stop offset="1" stop-color="#f2e6d3"/></linearGradient></defs>
       <rect width="800" height="340" fill="url(#${sky})"/>
       <g filter="url(#${f})">
@@ -1735,7 +1706,7 @@ const ILL = (() => {
 
   function nahargarh() {
     const s = uid('ns');
-    return `<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunset over Nahargarh Fort and Jaipur">
+    return `<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunset over Nahargarh Fort and hawa mehel">
       <defs><linearGradient id="${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a7a"/><stop offset=".4" stop-color="#d9786a"/><stop offset=".7" stop-color="#f4b26a"/><stop offset="1" stop-color="#f8d79a"/></linearGradient></defs>
       <rect width="600" height="400" fill="url(#${s})"/>
       <circle cx="420" cy="230" r="54" fill="#ffe0a3" opacity=".9"/>
@@ -1884,13 +1855,13 @@ const ORN = {
 const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const gcalUrl = (ev) => {
   const v = VENUES[ev.venue];
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${ev.name} · ${CONFIG.groom} & ${CONFIG.bride}`)}&dates=${ev.ics[0]}/${ev.ics[1]}&location=${encodeURIComponent(`${v.name}, ${v.address}`)}&details=${encodeURIComponent(`${ev.title}\nDress: ${ev.dress}`)}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${ev.name} · ${CONFIG.groom} & ${CONFIG.bride}`)}&dates=${ev.ics[0]}/${ev.ics[1]}&location=${encodeURIComponent(`${v.name}`)}&details=${encodeURIComponent(`${ev.title}\nDress: ${ev.dress}`)}`;
 };
 function downloadICS() {
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//YN Wedding//EN', 'CALSCALE:GREGORIAN'];
   EVENTS.forEach((ev) => { const v = VENUES[ev.venue];
     lines.push('BEGIN:VEVENT', `UID:${ev.id}-yn-20261212@wedding`, `DTSTAMP:20261101T000000Z`, `DTSTART:${ev.ics[0]}`, `DTEND:${ev.ics[1]}`,
-      `SUMMARY:${ev.name} · ${CONFIG.groom} & ${CONFIG.bride}`, `LOCATION:${v.name}\\, ${v.address.replace(/,/g, '\\,')}`, `DESCRIPTION:${ev.title}. Dress: ${ev.dress.replace(/,/g, '\\,')}`, 'END:VEVENT'); });
+      `SUMMARY:${ev.name} · ${CONFIG.groom} & ${CONFIG.bride}`, `LOCATION:${v.name}`, `DESCRIPTION:${ev.title}. Dress: ${ev.dress.replace(/,/g, '\\,')}`, 'END:VEVENT'); });
   lines.push('END:VCALENDAR');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
@@ -1999,7 +1970,7 @@ function renderStudio() {
   const cardArt = `<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="38" y="4" width="44" height="82" rx="8" fill="#1d1a17" stroke="#cfae6b"/><path d="M44 30h32v34H44z" fill="#f3e7d3"/><path d="M44 30l16 14 16-14" fill="none" stroke="#b89a70"/><circle cx="60" cy="46" r="5" fill="#a51e2f"/><rect x="52" y="12" width="16" height="3" rx="1.5" fill="#3a332b"/><path d="M90 30c6 4 6 14 0 18M98 24c10 8 10 22 0 30" fill="none" stroke="#cfae6b" stroke-linecap="round"/><path d="M14 40l10 4-10 4z" fill="#cfae6b" opacity=".7"/></svg>`;
   $('#studio').innerHTML = `<div class="studio__inner">
     <header class="studio__head">
-      <div class="studio__kicker">${CONFIG.dateShort} · Jaipur</div>
+      <div class="studio__kicker">${CONFIG.dateShort} · hawa mehel</div>
       <h1 class="studio__title">${CONFIG.groom} <em>&amp;</em> ${CONFIG.bride}</h1>
       <p class="studio__sub">Two things to choose: a <b>website</b> for the wedding, and an <b>invitation</b> to send. Pick a type, then tap any design to see it full-screen.</p>
     </header>
@@ -2058,8 +2029,8 @@ async function share() {
    ========================================================================= */
 const VAR_MAP = { bg: '--bg', alt: '--alt', surface: '--surface', ink: '--ink', muted: '--muted', accent: '--accent', accent2: '--accent2', line: '--line', heroBg: '--heroBg', heroInk: '--heroInk',
   fd: '--fd', fs: '--fs', fb: '--fb', dcase: '--dcase', dweight: '--dweight', radius: '--radius', dtrack: '--dtrack', heroAccent: '--heroAccent', heroBtn: '--heroBtn', heroBtnInk: '--heroBtnInk' };
-const NAV_DEFAULT = [['story', 'Our story'], ['events', 'Schedule'], ['venues', 'Venues'], ['travel', 'Travel'], ['attire', 'Attire'], ['faq', 'FAQ']];
-const NAV_LOVE = [['story', 'Our story'], ['events', 'The day'], ['details', 'Details'], ['venue', 'Venue'], ['faq', 'FAQ']];
+const NAV_DEFAULT = [['story', 'Our story'], ['events', 'Schedule'], ['venues', 'Venues'], ['travel', 'Travel'], ['attire', 'Attire']];
+const NAV_LOVE = [['story', 'Our story'], ['events', 'The day'], ['details', 'Details'], ['venue', 'Venue']];
 let NAV = NAV_DEFAULT;
 
 function dunesSVG(style = '') {
@@ -2081,7 +2052,7 @@ function heroHTML(s) {
         <div class="eyebrow">Together with their families</div>
         <h1 class="disp hero__names">${names}</h1>${date}${cdHTML()}${cta}</div></section>`;
     case 'editorial': return `<section class="hero hero--editorial" id="top"><div class="wrap hero__in">
-        <div class="ed-top"><span>The Wedding Issue</span><span>${CONFIG.dateShort}</span><span>Jaipur</span></div>
+        <div class="ed-top"><span>The Wedding Issue</span><span>${CONFIG.dateShort}</span><span>hawa mehel</span></div>
         <div class="ed-grid">
           <h1 class="disp hero__names">${CONFIG.groom}<i>and</i>${CONFIG.bride}</h1>
           <div class="ed-side">${img}<p>Two families, one day, and every ritual in between. Join us in the Pink City.</p></div>
@@ -2113,9 +2084,9 @@ function heroHTML(s) {
             <div class="bpass__air"><b>Kiroriwal–Meena Airways</b><span>Boarding pass</span></div>
             <div class="bpass__route"><div><div class="bpass__code">ANY</div><div class="bpass__city">Wherever you are</div></div>
               <div class="bpass__plane">${I('plane')}<span></span></div>
-              <div><div class="bpass__code">JAI</div><div class="bpass__city">Jaipur</div></div></div>
+              <div><div class="bpass__code">JAI</div><div class="bpass__city">hawa mehel</div></div></div>
             <div class="bpass__names"><small>Passengers of honour</small>${CONFIG.groomFull} &amp; ${CONFIG.brideFull}</div>
-            <div class="bpass__grid"><div><small>Date</small><b>12 Dec 2026</b></div><div><small>Boarding</small><b>09:00 IST</b></div><div><small>First gate</small><b>Jai Mahal</b></div><div><small>Seat</small><b>Front row, with love</b></div></div>
+            <div class="bpass__grid"><div><small>Date</small><b>12 Dec 2026</b></div><div><small>Boarding</small><b>09:00 IST</b></div><div><small>First gate</small><b>hawa mehel</b></div><div><small>Seat</small><b>Front row, with love</b></div></div>
           </div>
           <div class="bpass__stub"><img src="${P()}" alt=""><div class="barcode"></div><small>YN1212 · RSVP by 25 Nov</small></div>
         </div>${cdHTML()}${cta}</div></section>`;
@@ -2141,7 +2112,7 @@ const SKY = [ // morning → midnight
   { bg: 'linear-gradient(180deg,#2b2350,#141a3a)', ink: '#f6ead7', label: 'Night' },
   { bg: 'linear-gradient(180deg,#0e1430,#070a1a)', ink: '#f6ead7', label: 'Midnight' },
 ];
-const evLinks = (e, cls = 'btn btn--ghost btn--sm') => { const v = VENUES[e.venue]; return `<a class="${cls}" href="${mapsUrl(v.q)}" target="_blank" rel="noopener">${I('pin')} Directions</a><a class="${cls}" href="${gcalUrl(e)}" target="_blank" rel="noopener">${I('cal')} Calendar</a>`; };
+const evLinks = (e, cls = 'btn btn--ghost btn--sm') => { const v = VENUES[e.venue]; return `<span class="muted">Location details to follow</span><a class="${cls}" href="${gcalUrl(e)}" target="_blank" rel="noopener">${I('cal')} Calendar</a>`; };
 
 function eventsHTML(s) {
   const L = LAYOUT[s.id] || {};
@@ -2157,10 +2128,10 @@ function eventsHTML(s) {
     case 'timeline': return `<div class="evL">${EVENTS.map((e, i) => `<article class="evL__i rv ${i % 2 ? 'r' : 'l'}"><span class="evL__dot"></span><div class="evL__card"><div class="ev__time">${e.time} – ${e.end}</div><h3>${e.title}</h3><p>${e.text}</p>
         <div class="evA__meta"><span>${I('pin')} ${V(e).name}</span><span>${I('shirt')} ${e.dress}</span></div><div class="ev__actions">${evLinks(e)}</div></div></article>`).join('')}</div>`;
     case 'knots': return `<div class="evK">${EVENTS.map((e) => `<article class="evK__i rv"><div class="evK__t">${e.time}<small>${e.hi}</small></div><div><h3>${e.title}</h3><p>${e.text}</p><div class="evA__meta"><span>${I('pin')} ${V(e).name} · ${e.spot}</span><span>${I('shirt')} ${e.dress}</span></div><div class="ev__actions">${evLinks(e)}</div></div></article>`).join('')}</div>`;
-    case 'board': return `<div class="evB rv"><div class="evB__head"><span>${I('plane')} Departures · Jaipur</span><span data-clock>--:--</span></div>
+    case 'board': return `<div class="evB rv"><div class="evB__head"><span>${I('plane')} Departures · hawa mehel</span><span data-clock>--:--</span></div>
         <div class="evB__cols"><span>Time</span><span>Ceremony</span><span>Gate</span><span>Status</span></div>
         ${EVENTS.map((e) => `<div class="evB__r"><span class="evB__time">${e.time.replace(' AM', '').replace(' PM', '')}<small>${/PM/.test(e.time) ? 'PM' : 'AM'}</small></span><span class="evB__ev"><b>${e.name.toUpperCase()}</b><small>${e.title}</small></span><span class="evB__gate">${V(e).name.toUpperCase()}</span><span class="evB__st"><i></i>On time</span>
-          <span class="evB__act"><a href="${mapsUrl(V(e).q)}" target="_blank" rel="noopener" aria-label="Directions to ${V(e).name}">${I('pin')}</a><a href="${gcalUrl(e)}" target="_blank" rel="noopener" aria-label="Add ${e.name} to calendar">${I('cal')}</a></span></div>`).join('')}</div>
+          <span class="evB__act"><span class="muted">Location details to follow</span><a href="${gcalUrl(e)}" target="_blank" rel="noopener" aria-label="Add ${e.name} to calendar">${I('cal')}</a></span></div>`).join('')}</div>
         <p class="evB__note rv">Dress code by gate — Haldi: ${EVENTS[0].dress.toLowerCase()} · Sangeet: ${EVENTS[3].dress.toLowerCase()} · Pheras: ${EVENTS[4].dress.toLowerCase()}. Full guide below.</p>`;
     default: return `<div class="events">${EVENTS.map((e, i) => '').join('')}</div>`;
   }
@@ -2209,7 +2180,7 @@ function siteHTML(s) {
       <div class="ev__top" data-gate="Gate ${i + 1}"><span class="ev__time">${e.time}</span><span class="ev__hi">${e.hi}</span></div>
       <h3>${e.title}</h3><p>${e.text}</p>
       <div class="ev__meta"><div>${I('pin')}<span>${v.name} · ${e.spot}</span></div><div>${I('shirt')}<span>${e.dress}</span><span class="ev__sw">${e.colors.map((c) => `<i style="background:${c}"></i>`).join('')}</span></div><div>${I('clock')}<span>${e.time} – ${e.end}</span></div></div>
-      <div class="ev__actions"><a class="btn btn--ghost btn--sm" href="${mapsUrl(v.q)}" target="_blank" rel="noopener">${I('pin')} Directions</a><a class="btn btn--ghost btn--sm" href="${gcalUrl(e)}" target="_blank" rel="noopener">${I('cal')} Calendar</a></div>
+      <div class="ev__actions"><span class="muted">Location details to follow</span><a class="btn btn--ghost btn--sm" href="${gcalUrl(e)}" target="_blank" rel="noopener">${I('cal')} Calendar</a></div>
     </article>`; };
   return `
   <header class="s-nav" id="sNav"><div class="wrap s-nav__in">
@@ -2224,7 +2195,7 @@ function siteHTML(s) {
 
   <section class="sec" id="intro"><div class="wrap"><div class="intro rv">
     <div class="eyebrow">With the blessings of our elders</div>
-    <p class="intro__quote">“We request the honour of your presence as we begin our life together — every ritual, from the morning haldi to the midnight vidaai, on one unforgettable day in Jaipur.”</p>
+    <p class="intro__quote">“We request the honour of your presence as we begin our life together — every ritual, from the morning haldi to the midnight vidaai, on one unforgettable day in hawa mehel.”</p>
     <div class="intro__fam"><div><small>Parents of the groom</small><p>${CONFIG.groomParents}</p></div><div><small>Parents of the bride</small><p>${CONFIG.brideParents}</p></div></div>
   </div></div></section>
 
@@ -2240,7 +2211,7 @@ function siteHTML(s) {
     ${storyHTML(s)}</div></section>
 
   ${L.ev === 'sky' ? `<section class="sec sec--alt" style="padding-bottom:clamp(40px,6vw,64px)"><div class="wrap">${head('events', CONFIG.dateLong, 'A day in six skies', 'From the morning haldi to the midnight vidaai — scroll through the day.')}</div></section>${skyHTML()}<section class="sec sec--alt" style="padding:48px 0"><div class="wrap" style="text-align:center"><button class="btn btn--ghost" data-ics>${I('cal')} Add all events to your calendar</button></div></section>`
-  : `<section class="sec sec--alt" id="events"><div class="wrap">${head('events', CONFIG.dateLong, s.hero === 'pass' ? 'Departures' : 'The celebrations', s.hero === 'pass' ? 'Six departures, one day. Chauffeured cars connect every gate.' : 'Six ceremonies, one day. Chauffeured cars run between every venue, so you can simply enjoy.')}
+  : `<section class="sec sec--alt" id="events"><div class="wrap">${head('events', CONFIG.dateLong, s.hero === 'pass' ? 'Departures' : 'The celebrations', s.hero === 'pass' ? 'Six celebrations, one day, all at hawa mehel.' : 'Six ceremonies, one day, all at hawa mehel.')}
     ${eventsHTML(s)}
     <div style="text-align:center;margin-top:40px" class="rv"><button class="btn btn--ghost" data-ics>${I('cal')} Add all events to your calendar</button></div></div></section>`}
 
@@ -2254,14 +2225,12 @@ function siteHTML(s) {
   <section class="sec" id="attire"><div class="wrap narrow">${head('attire', 'What to wear', 'Attire through the day')}
     <div class="dress rv">${EVENTS.map((e) => `<div class="dress__row"><b>${e.name}</b><span>${e.dress}</span><div class="dress__sw">${e.colors.map((c) => `<i style="background:${c}" title="${c}"></i>`).join('')}</div></div>`).join('')}</div></div></section>
 
-  <section class="sec sec--alt" id="faq"><div class="wrap narrow">${head('faq', 'Good to know', 'Questions & answers')}
-    <div class="faq rv">${FAQS.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${f.q}${I('plus')}</summary><p>${f.a}</p></details>`).join('')}</div></div></section>
 
   <section class="sec" id="rsvp"><div class="wrap">${head('rsvp', `Kindly reply by ${CONFIG.rsvpBy}`, 'RSVP')}
     ${rsvpBlock()}
 </div></div></section>
 
-  <footer class="s-foot"><div class="eyebrow">See you in Jaipur</div><div class="disp">${CONFIG.groom} &amp; ${CONFIG.bride}</div><p>${CONFIG.dateShort} · ${CONFIG.hashtag}</p><a class="btn btn--solid" href="#rsvp" data-jump style="margin-top:12px">RSVP</a></footer>
+  <footer class="s-foot"><div class="eyebrow">See you in hawa mehel</div><div class="disp">${CONFIG.groom} &amp; ${CONFIG.bride}</div><p>${CONFIG.dateShort} · ${CONFIG.hashtag}</p><a class="btn btn--solid" href="#rsvp" data-jump style="margin-top:12px">RSVP</a></footer>
   <a class="btn btn--solid m-rsvp" href="#rsvp" data-jump id="mRsvp">RSVP</a>`;
 }
 
@@ -2326,9 +2295,9 @@ function renderSite(s) {
   const showVenue = (k) => {
     const v = VENUES[k];
     $$('.venue-tab', root).forEach((b) => b.setAttribute('aria-selected', b.dataset.venue === k));
-    $('#venueCard').innerHTML = `<div class="venue-map"><div class="venue-map__load"><div>${I('pin')}<br>${v.area}</div><button class="btn btn--ghost btn--sm" data-loadmap="${esc(v.q)}">Show interactive map</button></div></div>
+    $('#venueCard').innerHTML = `<div class="venue-map"><div class="venue-map__load"><div>${I('pin')}<br>${v.area}</div><span>Dummy venue · details to follow</span></div></div>
       <div class="venue-info"><div class="eyebrow">${v.role}</div><h3>${v.name}</h3><p>${v.note}</p><p>${v.address} · ${v.drive}</p>
-      <div class="row"><a class="btn btn--solid btn--sm" href="${mapsUrl(v.q)}" target="_blank" rel="noopener">${I('pin')} Directions</a><a class="btn btn--ghost btn--sm" href="tel:${v.phone.replace(/\s/g, '')}">Call venue</a><a class="btn btn--ghost btn--sm" href="${v.web}" target="_blank" rel="noopener">${I('globe')} Website</a></div></div>`;
+      <div class="row"><span class="muted">Location details to follow</span></div></div>`;
   };
   $$('.venue-tab', root).forEach((b) => b.addEventListener('click', () => showVenue(b.dataset.venue)));
   if ($('#venueCard')) showVenue(Object.keys(VENUES)[0]);
@@ -2380,29 +2349,29 @@ function revealAll(root) {
 const DETAILS = [
   { k: 'families', t: 'Wedding party', s: 'Meet our families', ill: () => `<img src="${P()}" alt="">`,
     body: () => `<div class="dl-grid"><div><h4>The groom’s family</h4><p>${CONFIG.groomParents}</p></div><div><h4>The bride’s family</h4><p>${CONFIG.brideParents}</p></div></div>` },
-  { k: 'travel', t: 'Travel logistics', s: 'Getting to Jaipur', ill: () => ILL.nahargarh(),
+  { k: 'travel', t: 'Travel logistics', s: 'Getting to hawa mehel', ill: () => ILL.nahargarh(),
     body: () => TRAVEL.map((t) => `<h4>${t.title}</h4><p>${t.text}</p>`).join('') },
   { k: 'attire', t: 'Dress code', s: 'What to wear, ceremony by ceremony', ill: () => ILL.hawaMahal(),
     body: () => `<div class="dress">${EVENTS.map((e) => `<div class="dress__row"><b>${e.name}</b><span>${e.dress}</span><div class="dress__sw">${e.colors.map((c) => `<i style="background:${c}"></i>`).join('')}</div></div>`).join('')}</div>` },
   { k: 'menu', t: 'The menu', s: 'A Rajasthani feast', ill: () => ILL.chai(),
-    body: () => `<h4>Mehendi lunch · Samode Haveli</h4><p>Live mirchi vada, pyaz kachori, dal-baati-churma, gatte ki sabzi, ker sangri and chilled rose thandai.</p><h4>Reception dinner · Rambagh Palace</h4><p>A sit-down silver thali with dedicated pure-vegetarian and Jain counters, finished with kulhad chai, malai ghevar and moong dal halwa.</p>` },
+    body: () => `<h4>Mehendi lunch · hawa mehel</h4><p>Live mirchi vada, pyaz kachori, dal-baati-churma, gatte ki sabzi, ker sangri and chilled rose thandai.</p><h4>Reception dinner · hawa mehel</h4><p>A sit-down silver thali with dedicated pure-vegetarian and Jain counters, finished with kulhad chai, malai ghevar and moong dal halwa.</p>` },
   { k: 'music', t: 'Music', s: 'Folk to dance floor', ill: () => ILL.desertStars(),
-    body: () => `<p>Manganiyar folk musicians and Kalbeliya dancers at the Mehendi, a 21-piece Jaipur brass band for the Baraat, and DJ Kabir closing out the Sangeet with Bollywood and Punjabi favourites.</p>` },
+    body: () => `<p>Manganiyar folk musicians and Kalbeliya dancers at the Mehendi, a 21-piece hawa mehel brass band for the Baraat, and DJ Kabir closing out the Sangeet with Bollywood and Punjabi favourites.</p>` },
   { k: 'gifts', t: 'Gifts', s: 'Your presence is enough', ill: () => ILL.rambagh(),
-    body: () => `<p>Having you travel to Jaipur to celebrate with us is the greatest gift. We kindly request no boxed gifts — a blessing on our RSVP page means the world.</p>` },
+    body: () => `<p>Having you travel to hawa mehel to celebrate with us is the greatest gift. We kindly request no boxed gifts — a blessing on our RSVP page means the world.</p>` },
 ];
 const STACK = [
   { ill: () => ILL.chai(), cap: 'Where it began · IIT Delhi' },
   { ill: () => ILL.nahargarh(), cap: 'Friends to forever' },
   { ill: () => ILL.desertStars(), cap: 'A starlit yes · 2026' },
 ];
-const VISION = 'The vision for the day is simple: all of our most beloved people in one place that happens to be a Jaipur palace — marigolds in the morning, music at sunset, and vows under the stars.';
+const VISION = 'The vision for the day is simple: all of our most beloved people in one place that happens to be hawa mehel — marigolds in the morning, music at sunset, and vows under the stars.';
 
 function loveHTML(s) {
   const pc = (cls, inner, alt = '') => `<figure class="col ${cls}">${inner}${alt ? `<figcaption class="sr-only">${alt}</figcaption>` : ''}</figure>`;
   return `
   <div class="splash" id="splash" role="dialog" aria-label="Welcome">
-    <div class="splash__top">${CONFIG.groom} &amp; ${CONFIG.bride} · ${CONFIG.dateShort} · Jaipur</div>
+    <div class="splash__top">${CONFIG.groom} &amp; ${CONFIG.bride} · ${CONFIG.dateShort} · hawa mehel</div>
     <p class="splash__t">welcome to our love story…</p>
     <button class="splash__btn" id="splashBtn">click to enter</button>
   </div>
@@ -2416,7 +2385,7 @@ function loveHTML(s) {
 
   <section class="hero hero--collage" id="top"><div class="wrap">
     <div class="collage">
-      ${pc('col--main', `${ILL.nahargarh()}<div class="col__names"><span>${CONFIG.groom} &amp; ${CONFIG.bride}</span><small>${CONFIG.dateLong} · Jaipur</small></div>`)}
+      ${pc('col--main', `${ILL.nahargarh()}<div class="col__names"><span>${CONFIG.groom} &amp; ${CONFIG.bride}</span><small>${CONFIG.dateLong} · hawa mehel</small></div>`)}
       ${pc('col--a', `<img src="${P()}" alt="${CONFIG.groom} and ${CONFIG.bride}">`)}
       ${pc('col--b', ILL.hawaMahal())}
       ${pc('col--c', ILL.chai())}
@@ -2446,13 +2415,13 @@ function loveHTML(s) {
 
   <section class="sec love-venue" id="venue"><div class="wrap narrow">
     <div class="venue-art rv">${ILL.rambagh()}</div>
-    <h3 class="rv">Rambagh Palace</h3>
-    <p class="love-caps rv">${VENUES.rambagh.address}</p>
-    <div class="love-btns rv"><a class="btn btn--solid love-pill" href="#rsvp" data-jump>Submit RSVP</a><a class="btn btn--ghost" href="${mapsUrl(VENUES.rambagh.q)}" target="_blank" rel="noopener">${I('pin')} Google Maps</a></div>
+    <h3 class="rv">hawa mehel</h3>
+    <p class="love-caps rv">${VENUES.hawa.address}</p>
+    <div class="love-btns rv"><a class="btn btn--solid love-pill" href="#rsvp" data-jump>Submit RSVP</a><span class="muted">Location details to follow</span></div>
   </div></section>
 
   <section class="sec sec--alt" id="events"><div class="wrap">
-    <div class="sec__head sec__head--left rv"><div class="sec__idx">01</div><div><div class="eyebrow">${CONFIG.dateLong}</div><h2 class="disp sec__title">the day</h2><p class="sec__lead">Six ceremonies across four palaces. Chauffeured cars connect every venue.</p></div></div>
+    <div class="sec__head sec__head--left rv"><div class="sec__idx">01</div><div><div class="eyebrow">${CONFIG.dateLong}</div><h2 class="disp sec__title">the day</h2><p class="sec__lead">Six ceremonies, all at hawa mehel.</p></div></div>
     ${eventsHTML({ id: 'editorial' })}
     <div style="margin-top:40px" class="rv"><button class="btn btn--ghost" data-ics>${I('cal')} Add all events to your calendar</button></div>
   </div></section>
@@ -2464,10 +2433,6 @@ function loveHTML(s) {
 
   <section class="sec vision" id="vision"><div class="wrap narrow"><p class="vision__t" id="visionT">${VISION.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p></div></section>
 
-  <section class="sec sec--alt" id="faq"><div class="wrap"><div class="faq2">
-    <div class="rv"><h2 class="love-mid" style="text-align:left;margin:0">Questions and answers</h2><p class="sec__lead" style="margin-top:16px">Anything else? Message the family on WhatsApp — we’re happy to help.</p></div>
-    <div class="faq rv">${FAQS.map((f) => `<details><summary>${f.q}${I('plus')}</summary><p>${f.a}</p></details>`).join('')}</div>
-  </div></div></section>
 
   <section class="sec" id="rsvp"><div class="wrap">
     <div class="sec__head sec__head--left rv"><div class="sec__idx">02</div><div><div class="eyebrow">Kindly reply by ${CONFIG.rsvpBy}</div><h2 class="disp sec__title">rsvp</h2></div></div>
@@ -2516,7 +2481,7 @@ function initLove(root) {
    LOTUS & DIYA — illustrated long-scroll invitation (reference video 1)
    ========================================================================= */
 function lotusHTML(c) {
-  const v = VENUES.rambagh;
+  const v = VENUES.hawa;
   return `<div class="lotus">
     <section class="lt lt--open"><div class="lt__corner l">${ILL.corner()}</div><div class="lt__corner r">${ILL.corner(true)}</div>
       <div class="lt__toran">${ILL.toran()}</div>
@@ -2525,7 +2490,7 @@ function lotusHTML(c) {
       <div class="lt__arch"><img src="${P()}" alt="${CONFIG.groom} and ${CONFIG.bride}"></div>
       <p class="lt__small">with joyful hearts, we invite you to the wedding of</p>
       <div class="lt__names">${CONFIG.groom}<span>&amp;</span>${CONFIG.bride}</div>
-      <div class="lt__pill">Saturday · 12 December 2026 · Jaipur</div>
+      <div class="lt__pill">Saturday · 12 December 2026 · hawa mehel</div>
     </section>
     <section class="lt lt--bless">
       <div class="lt__caps">With the blessings of</div>
@@ -2535,7 +2500,7 @@ function lotusHTML(c) {
     <section class="lt lt--wed">
       <div class="lt__script">Wedding</div>
       <div class="lt__caps light">Saturday, 12 December 2026 · 9:30 PM</div>
-      <div class="lt__venue">${v.name}, Jaipur</div>
+      <div class="lt__venue">${v.name}</div>
       <div class="lt__mandap">${ILL.mandap()}</div>
     </section>
     <section class="lt lt--cel"><div class="lt__corner l sm">${ILL.corner()}</div><div class="lt__corner r sm">${ILL.corner(true)}</div>
@@ -2543,8 +2508,8 @@ function lotusHTML(c) {
       <div class="lt__evs">${EVENTS.map((e) => `<div class="lt__ev"><div class="lt__ico">${ILL.ICO_EV[e.id]}</div><div><div class="lt__evn">${e.name}</div><div class="lt__evt">${e.time} onwards</div><div class="lt__evv">${VENUES[e.venue].name}</div></div></div>`).join('')}</div>
     </section>
     <section class="lt lt--venue">
-      <div class="lt__caps">Venue</div><div class="lt__vn">The ${v.name}</div><p class="lt__addr">${v.address}</p>
-      <div class="p-actions"><a class="p-btn p-btn--solid lt__loc" href="${mapsUrl(v.q)}" target="_blank" rel="noopener">${I('pin')} Click for location</a>
+      <div class="lt__caps">Venue</div><div class="lt__vn">${v.name}</div><p class="lt__addr">${v.address}</p>
+      <div class="p-actions"><span class="muted">Location details to follow</span>
         <a class="p-btn" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a><button class="p-btn" data-ics>${I('cal')} Save to calendar</button>
         <a class="p-btn" href="${waUrl(`Hi! RSVP for ${CONFIG.groom} & ${CONFIG.bride}'s wedding on 12 Dec 2026 — Name: , Guests: `)}" target="_blank" rel="noopener">${I('chat')} RSVP on WhatsApp</a></div>
       <p class="p-reply">Kindly respond by ${CONFIG.rsvpBy}</p><div class="p-sign">with love, the Kiroriwal &amp; Meena families</div>
@@ -2559,7 +2524,7 @@ const CARD_VARS = ['stage', 'paper', 'ink', 'muted', 'accent', 'line', 'env', 'e
 const siteLinkFor = (c) => `${location.pathname}${GUEST ? '?guest=1' : ''}#/site/${CARD_SITE[c.id] || ACTIVE_SITES[0].id}`;
 
 function paperHTML(c) {
-  const v = VENUES.rambagh;
+  const v = VENUES.hawa;
   const frameCls = c.frame === 'arch' ? 'paper--arch' : c.frame === 'deco' ? 'paper--deco' : '';
   return `<div class="paper ${frameCls}"><div class="frame"></div>
     <div class="p-invoc">${c.invocation}</div>
@@ -2568,14 +2533,14 @@ function paperHTML(c) {
     <p class="p-parents">${CONFIG.groomParents}<br>&amp;<br>${CONFIG.brideParents}<br>joyfully invite you to the wedding of</p>
     <div class="p-portrait"><img src="${P()}" alt="${CONFIG.groom} and ${CONFIG.bride}"></div>
     <h1 class="p-names">${CONFIG.groom}<span class="amp">&amp;</span>${CONFIG.bride}</h1>
-    <div class="p-date"><span>Saturday</span><div><b>12</b><small>Dec 2026</small></div><span>Jaipur</span></div>
-    <p class="p-venue"><b>${v.name}</b>${v.area}, ${CONFIG.city}</p>
+    <div class="p-date"><span>Saturday</span><div><b>12</b><small>Dec 2026</small></div><span>hawa mehel</span></div>
+    <p class="p-venue"><b>${v.name}</b>${v.area}</p>
     <div class="p-divider"></div>
     <div class="p-small">Order of the day</div>
     <div class="p-sched">${EVENTS.map((e) => `<div><time>${e.time}</time><div><b>${e.name}</b><span>${VENUES[e.venue].name}</span></div></div>`).join('')}</div>
     <div class="p-actions">
       <a class="p-btn p-btn--solid" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>
-      <a class="p-btn" href="${mapsUrl(v.q)}" target="_blank" rel="noopener">${I('pin')} Directions</a>
+      <span class="muted">Location details to follow</span>
       <button class="p-btn" data-ics>${I('cal')} Save to calendar</button>
       <a class="p-btn" href="${waUrl(`Hi! RSVP for ${CONFIG.groom} & ${CONFIG.bride}'s wedding on 12 Dec 2026 — Name: , Guests: `)}" target="_blank" rel="noopener">${I('chat')} RSVP on WhatsApp</a>
     </div>
@@ -2867,7 +2832,7 @@ OPENERS.envelope = {
       <div class="ixe__back"></div>
       <div class="ixe__letter" id="letter"><div class="ixe__letter-in">
         <div class="ixl__inv">${c.invocation}</div><div class="ixl__orn">${ORN.lotus}</div>
-        <div class="ixl__k">Together</div><div class="ixl__n">${CONFIG.groom} <i>&amp;</i> ${CONFIG.bride}</div><div class="ixl__d">12 · 12 · 2026 · Jaipur</div></div></div>
+        <div class="ixl__k">Together</div><div class="ixl__n">${CONFIG.groom} <i>&amp;</i> ${CONFIG.bride}</div><div class="ixl__d">12 · 12 · 2026 · hawa mehel</div></div></div>
       <svg class="ixe__front" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><defs>
         <linearGradient id="egl" x1="0" x2="1"><stop offset="0" stop-color="#efe2cc"/><stop offset="1" stop-color="#f6ecdb"/></linearGradient>
         <linearGradient id="egr" x1="1" x2="0"><stop offset="0" stop-color="#e9dac1"/><stop offset="1" stop-color="#f3e8d6"/></linearGradient>
@@ -2991,7 +2956,7 @@ OPENERS.scratch = {
         <div class="ixs__sun"><svg viewBox="-60 -34 120 36" aria-hidden="true"><g stroke="#d8b45c" stroke-width=".8">${Array.from({ length: 13 }, (_, i) => { const a = Math.PI + i * Math.PI / 12; return `<line x1="${(8 * Math.cos(a)).toFixed(1)}" y1="${(8 * Math.sin(a)).toFixed(1)}" x2="${(54 * Math.cos(a)).toFixed(1)}" y2="${(54 * Math.sin(a)).toFixed(1)}"/>`; }).join('')}</g><path d="M-14 0a14 14 0 0 1 28 0" fill="#d8b45c"/></svg></div>
         <div class="ixs__n"><span>${CONFIG.groom}</span><i>&amp;</i><span>${CONFIG.bride}</span></div>
         <div class="ixs__sub">are getting married</div>
-        <div class="ixs__area" id="sArea"><div class="ixs__under"><div class="ixs__date"><b>12</b><i>·</i><b>12</b><i>·</i><b>26</b></div><span>Jaipur · Rajasthan</span></div>
+        <div class="ixs__area" id="sArea"><div class="ixs__under"><div class="ixs__date"><b>12</b><i>·</i><b>12</b><i>·</i><b>26</b></div><span>hawa mehel</span></div>
           <canvas id="sCv" aria-label="Scratch to reveal the date"></canvas><div class="ixs__shine" id="sShine"></div><div class="ixs__coin" id="coin"></div></div>
         <button class="ixs__skip" data-open>Reveal without scratching</button>
       </div><div class="ixs__glare"></div></div></div>
@@ -3159,7 +3124,7 @@ OPENERS.diya = {
   html: (c) => `<div class="ixy" id="dy">
       <div class="ixy__rangoli"><svg viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#f0b44c" stroke-width=".8">${[90, 72, 54, 36].map((r) => `<circle r="${r}"/>`).join('')}${Array.from({ length: 16 }, (_, i) => `<path transform="rotate(${i * 22.5})" d="M0 -36C10 -48 10 -62 0 -72C-10 -62 -10 -48 0 -36Z"/>`).join('')}</g></svg></div>
       <button class="ixy__diya" data-open aria-label="${c.openLabel}">${diyaBig()}<span class="ixy__wick" id="wick"></span></button>
-      <div class="ixy__names"><small>${c.invocation}</small><b>${CONFIG.groom} &amp; ${CONFIG.bride}</b><span>12 · 12 · 2026 · Jaipur</span></div>
+      <div class="ixy__names"><small>${c.invocation}</small><b>${CONFIG.groom} &amp; ${CONFIG.bride}</b><span>12 · 12 · 2026 · hawa mehel</span></div>
       <div class="ixy__row">${Array.from({ length: 7 }, () => `<span class="ixy__sm">${diyaSmall()}<i class="w"></i></span>`).join('')}</div>
     </div>
     <div class="ix-hint"><span>Tap the diya</span><em>to light it</em></div>`,
@@ -3207,11 +3172,11 @@ function storiesHTML(c) {
     { bg: '<span class="sl-bok"></span>', html: `<div class="sl-orn sl-f" style="--d:.05s">${ORN.lotus}</div><div class="sl-k sl-f" style="--d:.2s">With the blessings of</div><p class="sl-p sl-f" style="--d:.45s">${CONFIG.groomParents}</p><div class="sl-amp sl-f" style="--d:.7s">&amp;</div><p class="sl-p sl-f" style="--d:.9s">${CONFIG.brideParents}</p>` },
     { bg: '<span class="sl-rays"></span>', html: `<div class="sl-k sl-f" style="--d:.1s">Save the date</div><div class="sl-odo" aria-label="12"><span class="odo"><span>${[0, 1].map((d) => `<b>${d}</b>`).join('')}</span></span><span class="odo"><span>${Array.from({ length: 13 }, (_, d) => `<b>${d % 10}</b>`).join('')}</span></span></div><p class="sl-m sl-f" style="--d:.9s">December 2026 · Saturday</p><div class="sl-f" style="--d:1.2s">${cdHTML()}</div>` },
     { bg: '<span class="sl-bok"></span>', html: `<div class="sl-k sl-f" style="--d:.05s">One day · six ceremonies</div><div class="sl-list">${ev}</div>` },
-    { bg: ILL.mandap(), cls: 'kb dim', html: `<div class="sl-k sl-f" style="--d:.1s">See you in Jaipur</div><h2 class="sl-t sl-t--sm"><span class="w" style="--o:.2s">${splitChars('Rambagh Palace')}</span></h2><p class="sl-p sl-f" style="--d:.7s">Kindly respond by ${CONFIG.rsvpBy}</p>
+    { bg: ILL.mandap(), cls: 'kb dim', html: `<div class="sl-k sl-f" style="--d:.1s">See you in hawa mehel</div><h2 class="sl-t sl-t--sm"><span class="w" style="--o:.2s">${splitChars('hawa mehel')}</span></h2><p class="sl-p sl-f" style="--d:.7s">Kindly respond by ${CONFIG.rsvpBy}</p>
       <div class="p-actions sl-f" style="--d:.95s"><a class="p-btn p-btn--solid" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a><a class="p-btn" href="${waUrl(`Hi! RSVP for ${CONFIG.groom} & ${CONFIG.bride}'s wedding — Name: , Guests: `)}" target="_blank" rel="noopener">${I('chat')} RSVP on WhatsApp</a><button class="p-btn" data-ics>${I('cal')} Save to calendar</button></div>` },
   ];
   return `<div class="stories" id="stories"><div class="stories__bars">${slides.map(() => '<i><b></b></i>').join('')}</div>
-    <div class="stories__head"><img src="${P()}" alt=""><b>${CONFIG.groom.toLowerCase()}.weds.${CONFIG.bride.toLowerCase()}</b><span>· Jaipur</span></div>
+    <div class="stories__head"><img src="${P()}" alt=""><b>${CONFIG.groom.toLowerCase()}.weds.${CONFIG.bride.toLowerCase()}</b><span>· hawa mehel</span></div>
     ${slides.map((s, i) => `<section class="slide" data-i="${i}"><div class="sl-bg ${s.cls || ''}">${s.bg}</div><div class="sl-c">${s.html}</div></section>`).join('')}
     <button class="stories__tap stories__tap--prev" aria-label="Previous"></button><button class="stories__tap stories__tap--next" aria-label="Next"></button>
     <div class="stories__cover" data-open role="button" tabindex="0" aria-label="${c.openLabel}"><div class="sc-bg"><img src="${P()}" alt=""></div><div class="play"><span class="ring"></span>${I('play')}</div><div class="sc-n">${CONFIG.groom} <i>&amp;</i> ${CONFIG.bride}</div><div class="sc-h">Tap to play · sound on</div></div>
@@ -3403,7 +3368,7 @@ const PAINT = (() => {
 })();
 
 function paintedPageHTML(c) {
-  const v = VENUES.rambagh;
+  const v = VENUES.hawa;
   const cd = `<div class="pt-cd" data-cd><div class="pt-cd__d"><b data-d>00</b><span>Days</span></div><div class="pt-cd__row"><div><b data-h>00</b><span>Hours</span></div><div><b data-m>00</b><span>Minutes</span></div><div><b data-s>00</b><span>Seconds</span></div></div></div>`;
   return `<main class="pl" id="pl">
     <section class="pt-hero">
@@ -3413,14 +3378,14 @@ function paintedPageHTML(c) {
         <h1 class="pt-names" data-rv><span>${CONFIG.groom}</span><i>&amp;</i><span>${CONFIG.bride}</span></h1>
         <p class="pt-lead" data-rv>invite you to celebrate their wedding</p>
         <div class="pt-date" data-rv><span class="pt-sprig">${PAINT.sprig(0, 30, 0, .55).replace(/^/, '<svg viewBox="-10 -30 90 70" aria-hidden="true">') + '</svg>'}</span><div><small>December</small><b>12</b><small>2026</small></div><span class="pt-sprig r"><svg viewBox="-10 -30 90 70" aria-hidden="true">${PAINT.sprig(0, 30, 0, .55)}</svg></span></div>
-        <p class="pt-caps" data-rv>Saturday · ${v.name}, Jaipur</p>
+        <p class="pt-caps" data-rv>Saturday · ${v.name}</p>
         <div class="pt-scroll" data-rv><span>Scroll</span><i></i></div>
       </div>
     </section>
 
     <section class="pt-sec pt-count">
       <h2 class="pt-script" data-rv>Countdown</h2>
-      <p class="pt-sub" data-rv>until we say “yes” in Jaipur</p>
+      <p class="pt-sub" data-rv>until we say “yes” in hawa mehel</p>
       <div class="pt-tiles" data-rv><span class="pt-tiles__fl tl">${PAINT.sprig(0, 0, 0, 1).replace(/^/, '<svg viewBox="-20 -50 110 90" aria-hidden="true">') + '</svg>'}</span><span class="pt-tiles__fl br"><svg viewBox="-20 -50 110 90" aria-hidden="true">${PAINT.sprig(0, 0, 0, 1)}</svg></span>
         <div class="pt-tiles__in">${cd}</div></div>
     </section>
@@ -3440,7 +3405,7 @@ function paintedPageHTML(c) {
       <h3 class="pt-h" data-rv>${v.name}</h3>
       <p class="pt-caps" data-rv>${v.address}</p>
       <p class="pt-body" data-rv>${v.note}</p>
-      <div class="pt-btns" data-rv><a class="pt-btn" href="${mapsUrl(v.q)}" target="_blank" rel="noopener">${I('pin')} Directions</a></div>
+      <div class="pt-btns" data-rv><span class="muted">Location details to follow</span></div>
     </section>
 
     <section class="pt-sec pt-dark">
@@ -3458,7 +3423,7 @@ function paintedPageHTML(c) {
 
     <section class="pt-sec pt-day">
       <h2 class="pt-script" data-rv>The Day</h2>
-      <p class="pt-sub" data-rv>one day · six ceremonies · four palaces</p>
+      <p class="pt-sub" data-rv>one day · six ceremonies · hawa mehel</p>
       <div class="pt-tl">
         ${EVENTS.map((e, i) => `<div class="pt-tl__i ${i % 2 ? 'r' : 'l'}" data-rv><div class="pt-tl__ico">${ILL.ICO_EV[e.id]}</div><div class="pt-tl__t"><b>${e.title}</b><small>${e.time}</small></div></div>${i === 2 ? '<div class="pt-heart" data-rv>♥</div>' : ''}`).join('')}
       </div>
@@ -3570,7 +3535,7 @@ const SH_EV = {
   pheras: { hiT: 'रात 9:30 बजे', hiD: 'अग्नि के साक्षी सात फेरे, उसके बाद प्रीतिभोज।' },
   vidaai: { hiT: 'रात 11:45 बजे', hiD: 'केसर कुल्हड़ चाय, घेवर और तारों की छाँव में विदाई।' },
 };
-const SH_VEN = { rambagh: 'रामबाग पैलेस', jaimahal: 'जय महल पैलेस', samode: 'सामोद हवेली', fairmont: 'फेयरमोंट जयपुर' };
+const SH_VEN = { hawa: 'hawa mehel' };
 
 function latkan(h = 120, bell = true) {
   const beads = Array.from({ length: Math.floor(h / 22) }, (_, i) => `<circle cx="12" cy="${12 + i * 20}" r="${i % 2 ? 3.2 : 4.2}" fill="${i % 3 === 1 ? '#b3162d' : 'url(#lg)'}"/>`).join('');
@@ -3607,7 +3572,7 @@ function shubhHTML(s) {
       <p class="sh-ev__time">${T(`${e.time} – ${e.end}`, h.hiT)}</p>
       <p class="sh-ev__d">${T(e.text, h.hiD)}</p>
       <div class="sh-ev__meta"><div>${I('pin')}<span>${T(`${v.name} · ${e.spot}`, SH_VEN[e.venue])}</span></div><div>${I('shirt')}<span>${e.dress}</span></div></div>
-      <div class="sh-ev__btns"><a class="sh-btn" href="${mapsUrl(v.q)}" target="_blank" rel="noopener">${I('pin')} ${T('Directions', 'रास्ता देखें')}</a>
+      <div class="sh-ev__btns"><span class="muted">Location details to follow</span>
         <div class="sh-cal"><button class="sh-btn" data-calmenu aria-expanded="false">${I('cal')} ${T('Add to calendar', 'कैलेंडर में जोड़ें')}</button>
           <div class="sh-cal__m" role="menu"><a role="menuitem" href="${gcalUrl(e)}" target="_blank" rel="noopener">Google Calendar</a><button role="menuitem" data-ics1="${i}">Apple / Outlook (.ics)</button></div></div></div>
     </article>`; }).join('');
@@ -3638,7 +3603,7 @@ function shubhHTML(s) {
       <h1 class="sh-names rv"><span>${T(CONFIG.groom, CONFIG.groomHi)}</span><em>&amp;</em><span>${T(CONFIG.bride, CONFIG.brideHi)}</span></h1>
       <div class="sh-mono rv"><span>${CONFIG.groom[0]}</span><i></i><span>${CONFIG.bride[0]}</span></div>
       <div class="sh-date rv">12 · 12 · 2026</div>
-      <p class="sh-day rv">${T('Saturday · 12 December 2026 · Jaipur', 'शनिवार · 12 दिसंबर 2026 · जयपुर')}</p>
+      <p class="sh-day rv">${T('Saturday · 12 December 2026 · hawa mehel', 'शनिवार · 12 दिसंबर 2026 · hawa mehel')}</p>
       <a class="sh-scroll rv" href="#ganesh" data-jump>${T('Scroll', 'नीचे देखें')}<i></i></a>
     </div>
   </section>
@@ -3665,7 +3630,7 @@ function shubhHTML(s) {
 
   <section class="sh-sec" id="celebrations">
     <h2 class="sh-h rv">${T('Celebrations', 'उत्सव')}</h2>
-    <p class="sh-sub rv">${T('One day · six ceremonies · Jaipur', 'एक दिन · छह रस्में · जयपुर')}</p>
+    <p class="sh-sub rv">${T('One day · six ceremonies · hawa mehel', 'एक दिन · छह रस्में · hawa mehel')}</p>
     <div class="sh-evs">${ev}</div>
   </section>
 
@@ -3713,7 +3678,7 @@ function shubhHTML(s) {
 
 function downloadOneICS(e) {
   const v = VENUES[e.venue];
-  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//YN Wedding//EN', 'BEGIN:VEVENT', `UID:${e.id}-yn-20261212@wedding`, 'DTSTAMP:20261101T000000Z', `DTSTART:${e.ics[0]}`, `DTEND:${e.ics[1]}`, `SUMMARY:${e.name} · ${CONFIG.groom} & ${CONFIG.bride}`, `LOCATION:${v.name}\\, ${v.address.replace(/,/g, '\\,')}`, `DESCRIPTION:${e.title}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//YN Wedding//EN', 'BEGIN:VEVENT', `UID:${e.id}-yn-20261212@wedding`, 'DTSTAMP:20261101T000000Z', `DTSTART:${e.ics[0]}`, `DTEND:${e.ics[1]}`, `SUMMARY:${e.name} · ${CONFIG.groom} & ${CONFIG.bride}`, `LOCATION:${v.name}`, `DESCRIPTION:${e.title}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = `${e.name}-Yogesh-Nikita.ics`; document.body.appendChild(a); a.click(); a.remove();
 }
 

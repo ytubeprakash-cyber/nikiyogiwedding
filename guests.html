@@ -11,6 +11,7 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 .travel-line{line-height:1.55}.travel-line:first-child{font-weight:650}.travel-line strong{font-size:12px;color:var(--muted);margin-right:4px}
 .travel-icon{display:inline-block;width:1.5em;margin-right:.3em;text-align:center;color:var(--accent)}
 .edit-heading{padding-bottom:6px}.edit-section{border:1px solid var(--line);border-radius:11px;padding:12px;margin:0;min-width:0}.edit-section legend{padding:0 6px;font-weight:700}.edit-section legend small,label small{font-weight:400}.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.edit-grid input,.edit-grid select{width:100%;min-width:0}.edit-actions{position:sticky;bottom:0;background:var(--surface);padding-top:10px;border-top:1px solid var(--line)}@media(max-width:475px){.edit-grid{grid-template-columns:1fr}}
+.hotel-room{display:table;margin-top:5px;padding:3px 8px;border-radius:6px;background:#eef0ff;color:#34336d;font-size:12px;font-weight:700}
 </style>
 <header><div class="hero"><div class="brand"><span class="mark" aria-hidden="true">Y N</span> Guest Desk</div><h1>Yogesh &amp; Nikita</h1><p>12 December 2026 · Jaipur</p><div class="event"><span>Bharat · 7:00 PM · Barsana Hotel and Resorts</span><span>Wedding · Ganesh Bagh Marriage Hall</span></div></div></header>
 <main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login" class="primary">Organizer sign-in</button><button id="demo">Try demo</button><button id="logout" hidden>Sign out</button></div></div>
@@ -34,6 +35,9 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 <label>Departure from Jaipur<input name="leaveAt" type="datetime-local"></label>
 <label id="legacyTravel" hidden>Existing travel text<input name="arrival" maxlength="120"></label>
 </div></fieldset>
+<fieldset class="edit-section"><legend>Hotel room</legend>
+<label>Room number <small>Optional</small><input name="roomNumber" maxlength="32" placeholder="e.g. 204 or A-12"></label>
+</fieldset>
 <label>Notes or blessing <small>Optional</small><textarea name="note" maxlength="1000" placeholder="Add a note or record a message from the guest"></textarea></label>
 <div class="tools edit-actions"><button class="primary">Save guest</button><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete guest</button></div>
 </form></dialog>
@@ -82,6 +86,11 @@ function renderTravel(cell, value) {
     cell.append(line);
   }
 }
+function roomDetails(note) {
+  const match = /(?:^|\n)Hotel room: ([^\r\n]{1,32})$/.exec(note || '');
+  return match ? { number: match[1], note: note.slice(0, match.index) }
+    : { number: '', note: note || '' };
+}
 function render() {
   const attending = guests.filter(g => g.status === 'Attending');
   const metrics = [['Guest parties',guests.length],['Confirmed seats',attending.reduce((sum,g)=>sum+g.count,0)],['Awaiting reply',guests.filter(g=>g.status==='Pending').length],['Declined',guests.filter(g=>g.status==='Declined').length]];
@@ -95,10 +104,19 @@ function render() {
   if (!rows.length) {const cell=$('rows').insertRow().insertCell();cell.colSpan=6;cell.className='empty';cell.textContent='No guests match this view.';}
   for(const guest of rows) {
     const row=$('rows').insertRow();
-    const values=[guest.name,guest.status,guest.count,guest.arrival,guest.note];
+    const room = roomDetails(guest.note);
+    const values=[guest.name,guest.status,guest.count,guest.arrival,room.note];
     values.forEach((value, index) => {
       const cell = row.insertCell();
-      if (index === 3) renderTravel(cell, value);
+      if (index === 3) {
+        renderTravel(cell, value);
+        if (room.number) {
+          const badge = document.createElement('div');
+          badge.className = 'hotel-room';
+          badge.textContent = 'Hotel room · ' + room.number;
+          cell.append(badge);
+        }
+      }
       else cell.textContent = value;
     });
     const detail=document.createElement('small');detail.textContent=[guest.side,guest.phone].filter(Boolean).join(' · ');row.cells[0].append(detail);
@@ -110,6 +128,9 @@ function openEditor(guest) {
   editing=guest?.id||'';$('editTitle').textContent=editing?'Edit guest':'Add guest';$('remove').hidden=!editing;
   for(const key of fields) $('edit').elements.namedItem(key).value=guest?.[key]??blank[key];
   const form = $('edit'), inputs = form.elements;
+  const room = roomDetails(guest?.note);
+  inputs.note.value = room.note;
+  inputs.roomNumber.value = room.number;
   const groups = [...inputs.group.options].map(option => option.value).filter(value => value !== 'other');
   inputs.group.value = groups.includes(inputs.side.value) ? inputs.side.value : 'other';
   $('customGroup').hidden = inputs.group.value !== 'other';
@@ -122,6 +143,8 @@ function openEditor(guest) {
   inputs.leaveAt.value = date('Leave');
   inputs.leaveAt.setCustomValidity('');
   $('legacyTravel').hidden = !original || formatTravel(inputs) === original;
+  inputs.note.setCustomValidity('');
+  for (const input of [inputs.note, inputs.roomNumber]) input.oninput = () => inputs.note.setCustomValidity('');
   $('editor').showModal();
 }
 async function connect() {
@@ -211,6 +234,14 @@ $('edit').onsubmit = e => {
   data.side = inputs.group.value === 'other' ? data.side.trim() : inputs.group.value;
   data.count = data.status === 'Declined' ? 0 : Number(data.count);
   data.arrival = formatTravel(inputs) || ($('legacyTravel').hidden ? '' : data.arrival);
+  const roomNumber = inputs.roomNumber.value.trim();
+  if (roomNumber) data.note = [data.note.trimEnd(), 'Hotel room: ' + roomNumber].filter(Boolean).join('\n');
+  if (data.note.length > 1000) {
+    notice('Shorten the notes to make room for the hotel room number.');
+    inputs.note.setCustomValidity('Notes and room number together must be 1,000 characters or fewer.');
+    inputs.note.reportValidity();
+    return;
+  }
   change('save', data);
 };
 $('remove').onclick=()=>{if(confirm('Delete this guest record?'))change('delete');};

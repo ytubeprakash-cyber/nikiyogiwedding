@@ -1473,6 +1473,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 }
 .sh-count + .sh-close{padding-block-start:clamp(55px,10vw,95px)}
 @media(max-width:420px){.sh-cd{width:100%;gap:6px}.sh-cd div{min-width:0;flex:1;padding-inline:3px}.sh-cd span{letter-spacing:.08em}}
+.sh-signoff{display:grid;justify-items:center;gap:8px;margin-top:24px;text-align:center}
+.sh-signoff h3,.sh-signoff p{margin:0}
 </style>
 </head>
 <body>
@@ -3736,8 +3738,10 @@ function shubhHTML(s) {
     <div class="sh-lks small">${[80, 120, 80].map((h, i) => `<span style="--d:${i * .3}s">${latkan(h)}</span>`).join('')}</div>
     <h2 class="sh-h rv">पधारो सा</h2>
     <p class="sh-close__t rv"><em>Your presence will make our special day even more beautiful.</em></p>
-    <p class="sh-day rv" style="margin-top:24px;letter-spacing:.18em;font-style:normal">WITH LOVE,</p>
-    <h3 class="sh-close__t rv"><em>Yogesh &amp; Nikita</em></h3>
+    <div class="sh-signoff">
+      <p class="sh-close__f">WITH LOVE,</p>
+      <h3 class="sh-close__t">Yogesh &amp; Nikita</h3>
+    </div>
   </footer>`;
 }
 

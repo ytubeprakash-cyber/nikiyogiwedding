@@ -10,6 +10,7 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 @media(max-width:680px){main,.hero{padding:20px 15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.toolbar select{flex:1}.table table,.table tbody{display:block}.table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px;border-bottom:1px solid var(--line)}.table tr:last-child{border-bottom:0}.table td{border:0;padding:0}.table td:nth-child(3)::after{content:" seats";color:var(--muted)}.table td:nth-child(4),.table td:nth-child(5),.table td.empty{grid-column:1/-1}.table td:nth-child(5):empty,.table td:nth-child(4):empty{display:none}.table td:last-child:not(.empty){grid-column:2;grid-row:2 / span 2;align-self:start}.table .empty{padding:8px}}
 .travel-line{line-height:1.55}.travel-line:first-child{font-weight:650}.travel-line strong{font-size:12px;color:var(--muted);margin-right:4px}
 .travel-icon{display:inline-block;width:1.5em;margin-right:.3em;text-align:center;color:var(--accent)}
+.edit-heading{padding-bottom:6px}.edit-section{border:1px solid var(--line);border-radius:11px;padding:12px;margin:0;min-width:0}.edit-section legend{padding:0 6px;font-weight:700}.edit-section legend small,label small{font-weight:400}.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.edit-grid input,.edit-grid select{width:100%;min-width:0}.edit-actions{position:sticky;bottom:0;background:var(--surface);padding-top:10px;border-top:1px solid var(--line)}@media(max-width:475px){.edit-grid{grid-template-columns:1fr}}
 </style>
 <header><div class="hero"><div class="brand"><span class="mark" aria-hidden="true">Y N</span> Guest Desk</div><h1>Yogesh &amp; Nikita</h1><p>12 December 2026 · Jaipur</p><div class="event"><span>Bharat · 7:00 PM · Barsana Hotel and Resorts</span><span>Wedding · Ganesh Bagh Marriage Hall</span></div></div></header>
 <main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login" class="primary">Organizer sign-in</button><button id="demo">Try demo</button><button id="logout" hidden>Sign out</button></div></div>
@@ -17,7 +18,25 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 <div id="desk" hidden><div class="stats" id="stats"></div><section>
 <div class="tools toolbar"><input id="search" type="search" aria-label="Search guests" placeholder="Search name or phone"><select id="filter" aria-label="Filter by RSVP"><option value="">All responses</option><option>Attending</option><option>Pending</option><option>Declined</option></select><button id="export">Export CSV</button><button class="primary" id="add">+ Add guest</button></div>
 <div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Travel plans</th><th>Notes</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main>
-<dialog id="editor"><form id="edit"><h2 id="editTitle">Guest details</h2><label>Name<input name="name" required maxlength="120"></label><label>Phone<input name="phone" maxlength="40" type="tel"></label><label>Family / group<input name="side" maxlength="80"></label><label>Response<select name="status"><option>Pending</option><option>Attending</option><option>Declined</option></select></label><label>Party size<input name="count" type="number" min="0" max="99" required></label><label>Travel mode, arrival and departure (IST)<input name="arrival" maxlength="120"></label><label>Notes<textarea name="note" maxlength="1000"></textarea></label><div class="tools"><button class="primary">Save guest</button><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete guest</button></div></form></dialog>
+<dialog id="editor" aria-labelledby="editTitle"><form id="edit">
+<div class="edit-heading"><h2 id="editTitle">Guest details</h2><small>Add an RSVP or record a guest who hasn’t replied yet.</small></div>
+<fieldset class="edit-section"><legend>Guest &amp; RSVP</legend><div class="edit-grid">
+<label>Full name<input name="name" required maxlength="120" autocomplete="off"></label>
+<label>Phone <small>Optional</small><input name="phone" maxlength="40" type="tel"></label>
+<label>Invited by<select name="group"><option value="">Select a group</option><option>Groom’s family</option><option>Bride’s family</option><option>Both / friends</option><option value="other">Other</option></select></label>
+<label id="customGroup" hidden>Group name<input name="side" maxlength="80"></label>
+<label>RSVP response<select name="status"><option>Pending</option><option>Attending</option><option>Declined</option></select></label>
+<label>Number of guests<input name="count" type="number" min="0" max="99" required></label>
+</div></fieldset>
+<fieldset class="edit-section"><legend>Travel plans <small>Optional · IST</small></legend><div class="edit-grid">
+<label>How are they coming to Jaipur?<select name="travelMode"><option value="">Select travel mode</option><option>Flight</option><option>Train</option><option>Car</option><option>Bus</option><option>Already in Jaipur</option><option>Other</option></select></label>
+<label>Arrival in Jaipur<input name="arriveAt" type="datetime-local"></label>
+<label>Departure from Jaipur<input name="leaveAt" type="datetime-local"></label>
+<label id="legacyTravel" hidden>Existing travel text<input name="arrival" maxlength="120"></label>
+</div></fieldset>
+<label>Notes or blessing <small>Optional</small><textarea name="note" maxlength="1000" placeholder="Add a note or record a message from the guest"></textarea></label>
+<div class="tools edit-actions"><button class="primary">Save guest</button><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete guest</button></div>
+</form></dialog>
 <script type="module">
 const $ = id => document.getElementById(id);
 const fields = ['name','phone','side','status','count','arrival','note'];
@@ -90,6 +109,19 @@ function render() {
 function openEditor(guest) {
   editing=guest?.id||'';$('editTitle').textContent=editing?'Edit guest':'Add guest';$('remove').hidden=!editing;
   for(const key of fields) $('edit').elements.namedItem(key).value=guest?.[key]??blank[key];
+  const form = $('edit'), inputs = form.elements;
+  const groups = [...inputs.group.options].map(option => option.value).filter(value => value !== 'other');
+  inputs.group.value = groups.includes(inputs.side.value) ? inputs.side.value : 'other';
+  $('customGroup').hidden = inputs.group.value !== 'other';
+  const original = inputs.arrival.value;
+  const parts = original.split(' · ');
+  const modes = [...inputs.travelMode.options].map(option => option.value);
+  inputs.travelMode.value = modes.includes(parts[0]) ? parts.shift() : '';
+  const date = (kind) => parts.find(part => part.startsWith(kind + ': '))?.slice(kind.length + 2, -4).replace(' ', 'T') || '';
+  inputs.arriveAt.value = date('Arrive');
+  inputs.leaveAt.value = date('Leave');
+  inputs.leaveAt.setCustomValidity('');
+  $('legacyTravel').hidden = !original || formatTravel(inputs) === original;
   $('editor').showModal();
 }
 async function connect() {
@@ -159,7 +191,28 @@ async function change(action,data) {
   } catch(error){alert('Unable to save the change. '+(error.code||'Please try again.'));}
   finally{controls.forEach(b=>b.disabled=false);}
 }
-$('edit').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));data.name=data.name.trim();if(!data.name)return;data.count=data.status==='Declined'?0:Number(data.count);change('save',data);};
+function formatTravel(inputs) {
+  const format = (label, value) => value && label + ': ' + value.replace('T',' ') + ' IST';
+  return [inputs.travelMode.value,format('Arrive',inputs.arriveAt.value),format('Leave',inputs.leaveAt.value)].filter(Boolean).join(' · ');
+}
+$('edit').elements.group.onchange = e => { $('customGroup').hidden = e.target.value !== 'other'; };
+for (const name of ['arriveAt','leaveAt']) $('edit').elements[name].oninput = () => $('edit').elements.leaveAt.setCustomValidity('');
+$('edit').onsubmit = e => {
+  e.preventDefault();
+  const inputs = e.target.elements;
+  if (inputs.arriveAt.value && inputs.leaveAt.value && inputs.leaveAt.value < inputs.arriveAt.value) {
+    inputs.leaveAt.setCustomValidity('Departure must be after arrival.');
+    inputs.leaveAt.reportValidity();
+    return;
+  }
+  const data = Object.fromEntries(fields.map(key => [key, inputs.namedItem(key).value]));
+  data.name = data.name.trim();
+  if (!data.name) return;
+  data.side = inputs.group.value === 'other' ? data.side.trim() : inputs.group.value;
+  data.count = data.status === 'Declined' ? 0 : Number(data.count);
+  data.arrival = formatTravel(inputs) || ($('legacyTravel').hidden ? '' : data.arrival);
+  change('save', data);
+};
 $('remove').onclick=()=>{if(confirm('Delete this guest record?'))change('delete');};
 $('export').onclick=()=>{
   const cell=value=>{let text=String(value);if(/^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};

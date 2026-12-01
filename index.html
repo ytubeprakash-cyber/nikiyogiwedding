@@ -1853,6 +1853,20 @@ function downloadICS() {
 }
 const waUrl = (text) => `https://wa.me/${CONFIG.rsvpWhatsApp}?text=${encodeURIComponent(text)}`;
 
+const rsvpLinks = (className) => [
+  ['Yogesh', CONFIG.rsvpWhatsApp],
+  ['Nikita', '917053917865'],
+].map(([name, phone]) => {
+  const message = encodeURIComponent('Hi ' + name + '! I’m replying to your wedding invitation. Name: ');
+  return `<a class="${className}" href="https://wa.me/${phone}?text=${message}" target="_blank" rel="noopener">RSVP to ${name}</a>`;
+}).join(' ');
+
+const eventVenueLink = (event) => {
+  const venue = VENUES[event.venue];
+  return `<a href="${venue.url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${venue.name}</a>`;
+};
+const travelCopy = () => TRAVEL.map(({title, text}) => `<p><strong>${title}</strong><br>${text}</p>`).join('');
+
 /* ---------------- toast ---------------- */
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('is-on'), 2600); }
@@ -1905,14 +1919,6 @@ function parseRoute() {
 const go = (type, id) => { location.hash = type === 'home' ? '#/' : `#/${type}/${id}`; };
 function guestLink(r = app.route) { const base = location.origin + location.pathname; return r.type === 'home' ? base : `${base}?guest=1#/${r.type}/${r.id}`; }
 
-const guestDetails = `<aside class="wrap" style="padding:24px;color:var(--ink,#422337);background:var(--paper,#fffaf2)">
-  <b>Wedding details</b><p>With the blessings of Smt. Kanchan Devi and Shri Vinod Kumar, and Smt. Neelam Devi and Shri Ganga Sahaya.</p><p>Bharat · 12 December 2026 · 7:00 PM IST · <a href="https://share.google/IFfoorg7id0feBUPK">Barsana Hotel and Resorts</a></p>
-  <p>Main wedding venue · <a href="https://maps.app.goo.gl/J9LmH8taT8CKcEwTA">Ganesh Bagh Marriage Hall</a><br>Iskcon Rd, Ganesh Nagar, Radha kunj, Mansarovar, Jaipur, Rajasthan 302020</p>
-  <p>Nearest airport · Jaipur International Airport<br>Nearest railway station · Jaipur Junction</p>
-  <p>Check-in 12 December · Check-out 13 December. Arriving earlier? Please let us know so we can arrange your stay accordingly.</p>
-  <p>RSVP by 4 December 2026 on WhatsApp · <a href="https://wa.me/918860045633">Yogesh</a> · <a href="https://wa.me/917053917865">Nikita</a></p>
-</aside>`;
-
 function render() {
   app.cleanup.forEach((fn) => { try { fn(); } catch (e) {} }); app.cleanup = [];
   app.route = parseRoute();
@@ -1923,7 +1929,6 @@ function render() {
   if (app.route.type === 'home') { renderStudio(); $('#studio').classList.add('is-active'); pill.hidden = true; document.title = 'Yogesh & Nikita — Wedding Design Studio'; }
   else if (app.route.type === 'site') { renderSite(findSite(app.route.id)); $('#siteView').classList.add('is-active'); pill.hidden = GUEST; }
   else { renderCard(findCard(app.route.id)); $('#cardView').classList.add('is-active'); pill.hidden = GUEST; }
-  if (app.route.type === "site") $("#siteView").insertAdjacentHTML("beforeend", guestDetails);
   renderDrawer();
   if (app.route.type !== 'home' && !GUEST && !store.get('yn-tip', false)) { store.set('yn-tip', true); setTimeout(() => toast('Tip: tap “All designs” (bottom-left) to switch designs'), 1400); }
   const html = document.documentElement; html.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); html.style.scrollBehavior = '';
@@ -2080,7 +2085,7 @@ function heroHTML(s) {
             <div class="bpass__names"><small>Passengers of honour</small>${CONFIG.groomFull} &amp; ${CONFIG.brideFull}</div>
             <div class="bpass__grid"><div><small>Date</small><b>12 Dec 2026</b></div><div><small>Boarding</small><b>19:00 IST</b></div><div><small>First gate</small><b>Barsana Hotel and Resorts</b></div><div><small>Seat</small><b>Front row, with love</b></div></div>
           </div>
-          <div class="bpass__stub"><img src="${P()}" alt=""><div class="barcode"></div><small>YN1212 · RSVP by 25 Nov</small></div>
+          <div class="bpass__stub"><img src="${P()}" alt=""><div class="barcode"></div><small>YN1212 · RSVP by ${CONFIG.rsvpBy}</small></div>
         </div>${cdHTML()}${cta}</div></section>`;
   }
 }
@@ -2158,7 +2163,7 @@ function rsvpBlock() { return `    <div class="rsvp">
         </div>
         <div class="form__ok" role="status"><h3>Thank you</h3><p id="okText">Your RSVP is ready.</p><a class="btn btn--solid" id="okWa" target="_blank" rel="noopener">${I('chat')} Send on WhatsApp</a><button type="button" class="btn btn--ghost" id="okEdit">Edit response</button></div>
       </form>
-      <div class="wall"><h3 class="rv">Blessings</h3><div id="wall" style="display:grid;gap:16px"></div></div>
+      <div class="wall"><div class="p-actions">${rsvpLinks('btn btn--ghost btn--sm')}</div><h3 class="rv">Blessings</h3><div id="wall" style="display:grid;gap:16px"></div></div>
     `; }
 
 const parLine = (rel, p) => /^The /.test(p) ? `From the ${p.slice(4).replace(' Family', ' family')}` : `${rel} of ${p}`;
@@ -2413,13 +2418,13 @@ function loveHTML(s) {
   </div></section>
 
   <section class="sec sec--alt" id="events"><div class="wrap">
-    <div class="sec__head sec__head--left rv"><div class="sec__idx">01</div><div><div class="eyebrow">${CONFIG.dateLong}</div><h2 class="disp sec__title">the day</h2><p class="sec__lead">Bharat, all at Jaipur.</p></div></div>
+    <div class="sec__head sec__head--left rv"><div class="sec__idx">01</div><div><div class="eyebrow">${CONFIG.dateLong}</div><h2 class="disp sec__title">the day</h2><p class="sec__lead">Bharat begins at Barsana Hotel and Resorts.</p></div></div>
     ${eventsHTML({ id: 'editorial' })}
     <div style="margin-top:40px" class="rv"><button class="btn btn--ghost" data-ics>${I('cal')} Add all events to your calendar</button></div>
   </div></section>
 
   <section class="sec" id="details"><div class="wrap">
-    <h2 class="love-mid rv">and some more additional details</h2>
+    <h2 class="love-mid rv">Travel &amp; stay</h2><div class="narrow">${travelCopy()}</div>
     <div class="bento">${DETAILS.map((d) => `<button class="bento__i rv" data-detail="${d.k}"><span class="bento__bg">${d.ill()}</span><span class="bento__txt"><b>${d.t}</b><small>${d.s}</small></span><span class="bento__plus">${I('plus')}</span></button>`).join('')}</div>
   </div></section>
 
@@ -2497,13 +2502,14 @@ function lotusHTML(c) {
     </section>
     <section class="lt lt--cel"><div class="lt__corner l sm">${ILL.corner()}</div><div class="lt__corner r sm">${ILL.corner(true)}</div>
       <div class="lt__script dark">Celebrations</div><div class="lt__caps">all on one day · 12 December</div>
-      <div class="lt__evs">${EVENTS.map((e) => `<div class="lt__ev"><div class="lt__ico">${ILL.ICO_EV[e.id]}</div><div><div class="lt__evn">${e.name}</div><div class="lt__evt">${e.time} onwards</div><div class="lt__evv">${VENUES[e.venue].name}</div></div></div>`).join('')}</div>
+      <div class="lt__evs">${EVENTS.map((e) => `<div class="lt__ev"><div class="lt__ico">${ILL.ICO_EV[e.id]}</div><div><div class="lt__evn">${e.name}</div><div class="lt__evt">${e.time} onwards</div><div class="lt__evv">${eventVenueLink(e)}</div></div></div>`).join('')}</div>
     </section>
     <section class="lt lt--venue">
       <div class="lt__caps">Venue</div><div class="lt__vn">${v.name}</div><p class="lt__addr">${v.address}</p>
+      <div class="lt__caps">Travel &amp; stay</div><div class="lt__addr">${travelCopy()}</div>
       <div class="p-actions"><a class="btn btn--ghost btn--sm" href="${v.url}" target="_blank" rel="noopener">Directions</a>
         <a class="p-btn" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a><button class="p-btn" data-ics>${I('cal')} Save to calendar</button>
-        <a class="p-btn" href="${waUrl(`Hi! RSVP for ${CONFIG.groom} & ${CONFIG.bride}'s wedding on 12 Dec 2026 — Name: , Guests: `)}" target="_blank" rel="noopener">${I('chat')} RSVP on WhatsApp</a></div>
+        ${rsvpLinks('p-btn')}</div>
       <p class="p-reply">Kindly respond by ${CONFIG.rsvpBy}</p><div class="p-sign">with love, Yogesh &amp; Nikita</div>
     </section>
   </div>`;
@@ -2526,15 +2532,18 @@ function paperHTML(c) {
     <div class="p-portrait"><img src="${P()}" alt="${CONFIG.groom} and ${CONFIG.bride}"></div>
     <h1 class="p-names">${CONFIG.groom}<span class="amp">&amp;</span>${CONFIG.bride}</h1>
     <div class="p-date"><span>Saturday</span><div><b>12</b><small>Dec 2026</small></div><span>Jaipur</span></div>
-    <p class="p-venue"><b>${v.name}</b>${v.area}</p>
+    <p class="p-venue"><b>${v.name}</b>${v.address}</p>
     <div class="p-divider"></div>
     <div class="p-small">Order of the day</div>
-    <div class="p-sched">${EVENTS.map((e) => `<div><time>${e.time}</time><div><b>${e.name}</b><span>${VENUES[e.venue].name}</span></div></div>`).join('')}</div>
+    <div class="p-sched">${EVENTS.map((e) => `<div><time>${e.time}</time><div><b>${e.name}</b><span>${eventVenueLink(e)}</span></div></div>`).join('')}</div>
+    <div class="p-divider"></div>
+    <div class="p-small">Travel &amp; stay</div>
+    <div class="p-parents">${travelCopy()}</div>
     <div class="p-actions">
       <a class="p-btn p-btn--solid" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>
       <a class="btn btn--ghost btn--sm" href="${v.url}" target="_blank" rel="noopener">Directions</a>
       <button class="p-btn" data-ics>${I('cal')} Save to calendar</button>
-      <a class="p-btn" href="${waUrl(`Hi! RSVP for ${CONFIG.groom} & ${CONFIG.bride}'s wedding on 12 Dec 2026 — Name: , Guests: `)}" target="_blank" rel="noopener">${I('chat')} RSVP on WhatsApp</a>
+      ${rsvpLinks('p-btn')}
     </div>
     <p class="p-reply">Kindly respond by ${CONFIG.rsvpBy}</p>
     <div class="p-sign">with love, Yogesh &amp; Nikita</div>
@@ -3158,14 +3167,15 @@ OPENERS.diya = {
    STORY REEL — kinetic type, Ken Burns, swipe
    ========================================================================= */
 function storiesHTML(c) {
-  const ev = EVENTS.map((e, i) => `<div class="sl-row" style="--d:${.25 + i * .09}s"><time>${e.time}</time><div><b>${e.name}</b><span>${VENUES[e.venue].name}</span></div></div>`).join('');
+  const ev = EVENTS.map((e, i) => `<div class="sl-row" style="--d:${.25 + i * .09}s"><time>${e.time}</time><div><b>${e.name}</b><span>${eventVenueLink(e)}</span></div></div>`).join('');
   const slides = [
     { bg: `<img src="${P()}" alt="">`, cls: 'kb', html: `<div class="sl-k sl-f" style="--d:.1s">${CONFIG.dateShort}</div><h1 class="sl-t"><span class="w" style="--o:.15s">${splitChars(CONFIG.groom)}</span><i class="sl-f" style="--d:.55s">&amp;</i><span class="w" style="--o:.7s">${splitChars(CONFIG.bride)}</span></h1><p class="sl-p sl-f" style="--d:1s">are getting married — and you’re invited.</p>` },
     { bg: '<span class="sl-bok"></span>', html: `<div class="sl-orn sl-f" style="--d:.05s">${ORN.lotus}</div><div class="sl-k sl-f" style="--d:.2s">With the blessings of</div><p class="sl-p sl-f" style="--d:.45s">${CONFIG.groomParents}</p><div class="sl-amp sl-f" style="--d:.7s">&amp;</div><p class="sl-p sl-f" style="--d:.9s">${CONFIG.brideParents}</p>` },
     { bg: '<span class="sl-rays"></span>', html: `<div class="sl-k sl-f" style="--d:.1s">Save the date</div><div class="sl-odo" aria-label="12"><span class="odo"><span>${[0, 1].map((d) => `<b>${d}</b>`).join('')}</span></span><span class="odo"><span>${Array.from({ length: 13 }, (_, d) => `<b>${d % 10}</b>`).join('')}</span></span></div><p class="sl-m sl-f" style="--d:.9s">December 2026 · Saturday</p><div class="sl-f" style="--d:1.2s">${cdHTML()}</div>` },
     { bg: '<span class="sl-bok"></span>', html: `<div class="sl-k sl-f" style="--d:.05s">One day · Bharat</div><div class="sl-list">${ev}</div>` },
-    { bg: ILL.mandap(), cls: 'kb dim', html: `<div class="sl-k sl-f" style="--d:.1s">See you in Jaipur</div><h2 class="sl-t sl-t--sm"><span class="w" style="--o:.2s">${splitChars(VENUES.hawa.name)}</span></h2><p class="sl-p sl-f" style="--d:.7s">Kindly respond by ${CONFIG.rsvpBy}</p>
-      <div class="p-actions sl-f" style="--d:.95s"><a class="p-btn p-btn--solid" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a><a class="p-btn" href="${waUrl(`Hi! RSVP for ${CONFIG.groom} & ${CONFIG.bride}'s wedding — Name: , Guests: `)}" target="_blank" rel="noopener">${I('chat')} RSVP on WhatsApp</a><button class="p-btn" data-ics>${I('cal')} Save to calendar</button></div>` },
+    { bg: '<span class="sl-bok"></span>', html: `<h2 class="sl-t sl-t--sm">Travel &amp; stay</h2><div class="sl-p">${travelCopy()}</div>` },
+    { bg: ILL.mandap(), cls: 'kb dim', html: `<div class="sl-k sl-f" style="--d:.1s">See you in Jaipur</div><h2 class="sl-t sl-t--sm"><span class="w" style="--o:.2s">${VENUES.hawa.name}</span></h2><p class='sl-p'>${VENUES.hawa.address}</p><a class='p-btn' href='${VENUES.hawa.url}'>Directions</a><p class="sl-p sl-f" style="--d:.7s">Kindly respond by ${CONFIG.rsvpBy}</p>
+      <div class="p-actions sl-f" style="--d:.95s"><a class="p-btn p-btn--solid" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>${rsvpLinks('p-btn')}<button class="p-btn" data-ics>${I('cal')} Save to calendar</button></div>` },
   ];
   return `<div class="stories" id="stories"><div class="stories__bars">${slides.map(() => '<i><b></b></i>').join('')}</div>
     <div class="stories__head"><img src="${P()}" alt=""><b>${CONFIG.groom.toLowerCase()}.weds.${CONFIG.bride.toLowerCase()}</b><span>· Jaipur</span></div>
@@ -3217,7 +3227,7 @@ function renderCard(c) {
   if (c.layout === 'painted') return renderPainted(c, root, run);
   const isStories = c.layout === 'stories', O = OPENERS[c.opener];
   root.innerHTML = `<div class="cv-top"><button class="cv-btn cv-music" id="cvSound" aria-label="Background music" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="cv-music__l">Music</span></button><button class="cv-btn" id="cvReplay" aria-label="Replay">${I('replay')}</button></div>
-    <div class="cv-stage">${isStories ? storiesHTML(c) + guestDetails : `<div class="cv-opener" id="cvOpener">${O.html(c)}</div><div class="cv-card ${c.layout === 'lotus' ? 'cv-card--wide' : ''}" id="cvCard">${c.layout === 'lotus' ? lotusHTML(c) : paperHTML(c)}${guestDetails}</div>`}</div>`;
+    <div class="cv-stage">${isStories ? storiesHTML(c) : `<div class="cv-opener" id="cvOpener">${O.html(c)}</div><div class="cv-card ${c.layout === 'lotus' ? 'cv-card--wide' : ''}" id="cvCard">${c.layout === 'lotus' ? lotusHTML(c) : paperHTML(c)}</div>`}</div>`;
   const mbtn = $('#cvSound'); const syncM = () => { mbtn.classList.toggle('on', MUSIC.on); mbtn.setAttribute('aria-pressed', MUSIC.on); };
   mbtn.addEventListener('click', (e) => { e.stopPropagation(); soundOn = MUSIC.toggle(); store.set('yn-sound', soundOn); syncM(); });
   root.addEventListener('pointerdown', () => { if (soundOn && !MUSIC.on) { MUSIC.start(); syncM(); } }, { once: true });
@@ -3392,7 +3402,7 @@ function paintedPageHTML(c) {
     </section>
 
     <section class="pt-sec pt-venue">
-      <h2 class="pt-script" data-rv>The Venue</h2>
+      <div class="pt-body" data-rv><p>With the blessings of our parents</p><p>${CONFIG.groomParents}<br>${CONFIG.brideParents}</p></div><h2 class="pt-script" data-rv>The Venue</h2>
       <div class="pt-paint" data-rv><div data-par=".06">${PAINT.garden()}</div>${PAINT.tornEdge('#f8f4ef', true, 7)}${PAINT.tornEdge('#f8f4ef', false, 11)}</div>
       <h3 class="pt-h" data-rv>${v.name}</h3>
       <p class="pt-caps" data-rv>${v.address}</p>
@@ -3408,7 +3418,7 @@ function paintedPageHTML(c) {
         <div class="pt-frame__in">
           <h2 class="pt-script light">The Celebration</h2>
           <p class="pt-caps light">${CONFIG.dateLong}</p>
-          ${EVENTS.map((e) => `<div class="pt-ev" data-rv><small>${e.time}</small><b>${e.name}</b><span>${VENUES[e.venue].name}</span></div>`).join('')}
+          ${EVENTS.map((e) => `<div class="pt-ev" data-rv><small>${e.time}</small><b>${e.name}</b><span>${eventVenueLink(e)}</span></div>`).join('')}
         </div>
       </div>
     </section>
@@ -3427,10 +3437,14 @@ function paintedPageHTML(c) {
       <div class="pt-dress__list">${EVENTS.map((e) => `<div class="pt-dr" data-rv><div class="pt-dr__sw">${e.colors.map((col) => `<i style="background:${col}"></i>`).join('')}</div><div><b>${e.name}</b><span>${e.dress}</span></div></div>`).join('')}</div>
     </section>
 
+    <section class="pt-sec pt-day">
+      <h2 class="pt-script" data-rv>Travel &amp; stay</h2>
+      <div class="pt-body" data-rv>${travelCopy()}</div>
+    </section>
     <section class="pt-sec pt-gift">
-      <div class="pt-wreath" data-rv>${PAINT.wreath()}<div class="pt-wreath__t"><h2 class="pt-script">With Love</h2><p>Your presence is our greatest gift.<br>Kindly reply by 25 Nov.</p></div></div>
+      <div class="pt-wreath" data-rv>${PAINT.wreath()}<div class="pt-wreath__t"><h2 class="pt-script">With Love</h2><p>Your presence is our greatest gift.<br>Kindly reply by ${CONFIG.rsvpBy}.</p></div></div>
       <div class="pt-btns pt-btns--col" data-rv>
-        <a class="pt-btn solid" href="${waUrl(`Hi! RSVP for ${CONFIG.groom} & ${CONFIG.bride}'s wedding on 12 Dec 2026 — Name: , Guests: `)}" target="_blank" rel="noopener">${I('chat')} RSVP on WhatsApp</a>
+        ${rsvpLinks('pt-btn solid')}
         <a class="pt-btn" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>
         <button class="pt-btn" data-ics>${I('cal')} Save to calendar</button>
       </div>
@@ -3462,7 +3476,7 @@ function envelopeOverlayHTML(c) {
 function renderPainted(c, root, run) {
   const alive = () => run === cardRun;
   root.innerHTML = `<div class="cv-top"><button class="cv-btn cv-music" id="cvSound" aria-label="Background music" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="cv-music__l">Music</span></button><button class="cv-btn" id="cvReplay" aria-label="Replay">${I('replay')}</button></div>
-    ${paintedPageHTML(c)}${guestDetails}${envelopeOverlayHTML(c)}`;
+    ${paintedPageHTML(c)}${envelopeOverlayHTML(c)}`;
   const mbtn = $('#cvSound'); const syncM = () => { mbtn.classList.toggle('on', MUSIC.on); mbtn.setAttribute('aria-pressed', MUSIC.on); };
   mbtn.addEventListener('click', (e) => { e.stopPropagation(); soundOn = MUSIC.toggle(); store.set('yn-sound', soundOn); syncM(); });
   root.addEventListener('pointerdown', () => { if (soundOn && !MUSIC.on) { MUSIC.start(); syncM(); } }, { once: true });
@@ -3611,11 +3625,11 @@ function shubhHTML(s) {
   <section class="sh-sec sh-paper" id="invite">
     <span class="sh-co tl dark">${cornerOrn()}</span><span class="sh-co tr dark">${cornerOrn()}</span><span class="sh-co bl dark">${cornerOrn()}</span><span class="sh-co br dark">${cornerOrn()}</span>
     <h2 class="sh-h dark rv">${T('Shubh Vivah', 'शुभ विवाह')}</h2>
-    <p class="sh-formal rv">${T(`With the blessings of our elders, the ${CONFIG.groomFamily} and ${CONFIG.brideFamily} families joyfully request the pleasure of your company, with your family, at the wedding of`, 'बड़ों के आशीर्वाद से, किरोड़ीवाल एवं मीणा परिवार आपको सपरिवार हमारे बच्चों के शुभ विवाह में पधारने का हार्दिक निमंत्रण देते हैं')}</p>
+    <p class="sh-formal rv">${T(`With the blessings of our parents, we invite you to celebrate our wedding.`, 'बड़ों के आशीर्वाद से, किरोड़ीवाल एवं मीणा परिवार आपको सपरिवार हमारे बच्चों के शुभ विवाह में पधारने का हार्दिक निमंत्रण देते हैं')}</p>
     <div class="sh-couple">
-      <div class="sh-p rv"><small>${T('Chi.', 'चि.')}</small><b>${T(CONFIG.groomFull, 'योगेश')}</b><span>${T(`${CONFIG.groomFamily} family`, 'किरोड़ीवाल परिवार')}</span></div>
+      <div class="sh-p rv"><small>${T('Chi.', 'चि.')}</small><b>${T(CONFIG.groomFull, 'योगेश')}</b><span>${CONFIG.groomParents}</span></div>
       <div class="sh-with rv">${T('with', 'संग')}</div>
-      <div class="sh-p rv"><small>${T('Ayu.', 'आयु.')}</small><b>${T(CONFIG.brideFull, 'निकिता')}</b><span>${T(`${CONFIG.brideFamily} family`, 'मीणा परिवार')}</span></div>
+      <div class="sh-p rv"><small>${T('Ayu.', 'आयु.')}</small><b>${T(CONFIG.brideFull, 'निकिता')}</b><span>${CONFIG.brideParents}</span></div>
     </div>
     <div class="sh-garland rv">${swag()}</div>
   </section>
@@ -3626,9 +3640,17 @@ function shubhHTML(s) {
     <div class="sh-evs">${ev}</div>
   </section>
 
+  <section class="sh-sec sh-paper">
+    <h2 class="sh-h dark rv">Wedding venue</h2>
+    <p class="sh-formal rv"><strong>${VENUES.hawa.name}</strong><br>${VENUES.hawa.address}</p>
+    <p class="sh-formal rv"><a class="sh-btn" href="${VENUES.hawa.url}">Directions</a></p>
+    <h3 class="sh-sub dark rv">Travel &amp; stay</h3>
+    <div class="sh-formal rv">${travelCopy()}</div>
+  </section>
   <section class="sh-sec sh-paper" id="rsvp">
     <h2 class="sh-h dark rv">${T('Kindly reply', 'कृपया उत्तर दें')}</h2>
-    <p class="sh-sub dark rv">${T(`by ${CONFIG.rsvpBy}`, '25 नवंबर 2026 तक')}</p>
+    <p class="sh-sub dark rv">${T(`by ${CONFIG.rsvpBy}`, '4 दिसंबर 2026 तक')}</p>
+    <p class="sh-formal rv">${rsvpLinks('sh-btn')}</p>
     <form class="sh-form rv" id="shForm" novalidate>
       <div class="sh-f"><label for="sh-name">${T('Your name', 'आपका नाम')}</label><input id="sh-name" name="name" autocomplete="name" required></div>
       <fieldset class="sh-f"><legend>${T('Invited by', 'किसकी ओर से आमंत्रित')}</legend><div class="sh-chips">

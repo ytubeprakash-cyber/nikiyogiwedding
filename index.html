@@ -1454,6 +1454,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .sh-rsvp-stay p{margin:4px 0}.sh-rsvp-stay a{color:inherit;text-underline-offset:3px}
 .sh-rsvp-travel{display:grid;gap:12px;min-width:0;margin:4px 0;padding:12px;border:1px solid #af854b70;border-radius:9px}.sh-rsvp-travel legend{padding:0 6px;font-weight:650}.sh-rsvp-travel small{font-weight:400;margin-inline-start:5px}
 #shEvents[hidden]{display:none!important}
+.sh-rsvp-card{width:min(calc(100% - 28px),680px);margin:24px auto;padding:clamp(30px,7vw,60px) clamp(18px,6vw,53px);border:4px double #b77825;border-radius:46% 46% 28px 28px / 70px 70px 28px 28px;background:radial-gradient(ellipse at top,#fff6df,#f8e6c9);color:#502812}
+.sh-rsvp-card .sh-h,.sh-rsvp-ornament{color:#81172b}.sh-rsvp-ornament{color:#a66a20;font-size:34px}.sh-rsvp-intro{font:italic clamp(18px,4vw,24px)/1.35 Georgia,serif;max-width:370px;margin:12px auto 24px}
+.sh-rsvp-card .sh-form{text-align:left}.sh-rsvp-card .sh-f label span{color:#94162b}.sh-rsvp-card .sh-rsvp-stay{text-align:center;border:0;border-top:1px solid #bd8948;background:none;margin:0;padding:16px 0}.sh-rsvp-card .sh-rsvp-stay strong{letter-spacing:.15em;text-transform:uppercase;color:#81172b}.sh-rsvp-card .sh-rsvp-stay em{font:italic bold 20px Georgia,serif}.sh-rsvp-card .sh-send{border-radius:999px;background:#81172b;color:#fff5e1;width:100%}.sh-rsvp-card .sh-ok{text-align:center}
 </style>
 </head>
 <body>
@@ -3688,40 +3691,19 @@ function shubhHTML(s) {
     </div>
   </section>
 
-  <section class="sh-sec sh-paper" id="rsvp">
-    <h2 class="sh-h dark rv">RSVP</h2>
-    <aside class="sh-rsvp-stay rv" aria-label="Accommodation">
-      <strong>Accommodation</strong>
-      <p>Barsana Hotel and Resorts · Check-in 12 Dec · Check-out 13 Dec</p>
-      <p>Arriving earlier? Tell us your dates in the RSVP and we’ll help with accommodation.</p>
-      <a href="https://share.google/IFfoorg7id0feBUPK" target="_blank" rel="noopener">Hotel directions ↗</a>
-    </aside>
-    <form class="sh-form rv" id="shForm" novalidate>
-      <div class="sh-f"><label for="sh-name">${T('Your name', 'आपका नाम')}</label><input id="sh-name" name="name" autocomplete="name" required></div>
-      <fieldset class="sh-f"><legend>${T('Invited by', 'किसकी ओर से आमंत्रित')}</legend><div class="sh-chips">
-        <label><input type="radio" name="side" value="Yogesh's family" checked><span>${T("Yogesh's family", 'योगेश का परिवार')}</span></label>
-        <label><input type="radio" name="side" value="Nikita's family"><span>${T("Nikita's family", 'निकिता का परिवार')}</span></label></div></fieldset>
-      <fieldset class="sh-f"><legend>${T('Will you attend?', 'क्या आप पधारेंगे?')}</legend><div class="sh-chips">
-        <label><input type="radio" name="attend" value="Joyfully accepts" checked><span>${T('Joyfully accept', 'सहर्ष स्वीकार')}</span></label>
-        <label><input type="radio" name="attend" value="Regretfully declines"><span>${T('Regretfully decline', 'खेद सहित असमर्थ')}</span></label></div></fieldset>
-      <fieldset class="sh-f" id="shEvents" hidden><legend>${T('Which celebrations?', 'किन उत्सवों में?')}</legend><div class="sh-chips wrap">
-        <label><input type="checkbox" value="All" data-all checked><span>${T('All', 'सभी')}</span></label>
-        ${EVENTS.map((e) => `<label><input type="checkbox" name="events" value="${e.name}" checked><span>${T(e.name, e.hi)}</span></label>`).join('')}</div></fieldset>
-      <div class="sh-f"><span class="sh-lbl">${T('Number of guests', 'अतिथियों की संख्या')}</span><div class="sh-step"><button type="button" data-step="-1" aria-label="Fewer guests">−</button><output id="shCount">2</output><button type="button" data-step="1" aria-label="More guests">+</button></div></div>
-      <fieldset class="sh-rsvp-travel"><legend>Travel details <small>Optional</small></legend>
-      ${travelFields('sh-f')}
-      </fieldset>
-      <div class="sh-f"><label for="sh-phone">${T('Phone (optional)', 'फ़ोन (वैकल्पिक)')}</label><input id="sh-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></div>
-      <div class="sh-f"><label for="sh-msg">${T('A blessing for the couple (optional)', 'नवदंपति के लिए आशीर्वाद (वैकल्पिक)')}</label><textarea id="sh-msg" name="msg" rows="3"></textarea></div>
-      <label class="sh-tick"><input type="checkbox" name="public" checked><span>${T('Show my blessing on the blessings wall', 'मेरा संदेश आशीर्वाद-पटल पर दिखाएँ')}</span></label>
-      <button class="sh-send" type="submit">${T('Save RSVP online', 'उत्तर भेजें')}</button>
-      <div class="sh-ok" id="shOk" role="status"><h3>${T('Thank you', 'धन्यवाद')}</h3><p id="shOkT"></p><a class="sh-send" id="shOkWa" target="_blank" rel="noopener">${I('chat')} ${T('Send on WhatsApp', 'व्हाट्सऐप पर भेजें')}</a><button type="button" class="sh-btn" id="shEdit">${T('Edit reply', 'उत्तर बदलें')}</button></div>
+  <section class="sh-sec sh-rsvp-card" id="rsvp">
+    <div class="sh-rsvp-ornament" aria-hidden="true">❦</div>
+    <h2 class="sh-h dark">RSVP</h2>
+    <p class="sh-rsvp-intro">Kindly confirm your presence for our wedding celebration.</p>
+    <form class="sh-form" id="shForm">
+      <div class="sh-f"><label for="sh-name">Your name <span>*</span></label><input id="sh-name" name="name" autocomplete="name" placeholder="Enter your full name" maxlength="120" required></div>
+      <div class="sh-f"><label for="sh-phone">Phone number <span>*</span></label><input id="sh-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91" maxlength="40" pattern="[+0-9 ()-]*[0-9][+0-9 ()-]*" required></div>
+      <div class="sh-f"><span class="sh-lbl" id="shGuestsLabel">Number of guests</span><div class="sh-step" role="group" aria-labelledby="shGuestsLabel"><button type="button" data-step="-1" aria-label="Fewer guests">−</button><output id="shCount">2</output><button type="button" data-step="1" aria-label="More guests">+</button></div></div>
+      <div class="sh-f"><label for="sh-msg">Note (optional)</label><textarea id="sh-msg" name="msg" rows="3" maxlength="1000" placeholder="Early arrival dates, special requests or any message for us."></textarea></div>
+      <aside class="sh-rsvp-stay" aria-label="Accommodation"><strong>Accommodation</strong><p><em>Barsana Hotel and Resorts</em></p><p>Check-in: 12 Dec <span aria-hidden="true">·</span> Check-out: 13 Dec</p></aside>
+      <button class="sh-send" type="submit">Submit RSVP</button>
+      <div class="sh-ok" id="shOk" role="status"><p id="shOkT"></p><button type="button" class="sh-btn" id="shEdit">Edit response</button></div>
     </form>
-  </section>
-
-  <section class="sh-sec" id="blessings">
-    <h2 class="sh-h rv">${T('Blessings', 'आशीर्वाद')}</h2>
-    <div class="sh-wall" id="shWall"></div>
   </section>
 
   <section class="sh-sec sh-count">
@@ -3749,7 +3731,7 @@ function initShubh(root) {
   const applyLang = () => { root.setAttribute('data-lang', lang); document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
     $$('.t', root).forEach((el) => { if (el.dataset.en == null) el.dataset.en = el.innerHTML; el.innerHTML = lang === 'hi' ? el.dataset.hi : el.dataset.en; }); };
   applyLang();
-  $('#shLang', root)?.addEventListener('click', () => { lang = lang === 'hi' ? 'en' : 'hi'; store.set('yn-lang', lang); applyLang(); paintWall(); });
+  $('#shLang', root)?.addEventListener('click', () => { lang = lang === 'hi' ? 'en' : 'hi'; store.set('yn-lang', lang); applyLang(); });
 
   // music
   const mb = $('#shMusic', root);
@@ -3782,27 +3764,15 @@ function initShubh(root) {
   // RSVP
   const form = $('#shForm', root), count = $('#shCount', root); let n = 2;
   $$('[data-step]', form).forEach((b) => b.addEventListener('click', () => { n = Math.max(1, Math.min(12, n + Number(b.dataset.step))); count.textContent = n; A(count, [{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 300, fill: 'none' }); }));
-  const all = $('[data-all]', form), evs = $$('input[name="events"]', form);
-  all.addEventListener('change', () => evs.forEach((c) => { c.checked = all.checked; }));
-  evs.forEach((c) => c.addEventListener('change', () => { all.checked = evs.every((x) => x.checked); }));
-  const wall = $('#shWall', root);
-  const paintWall = () => { const mine = store.get('yn-bless', []);
-    wall.innerHTML = mine.length ? mine.map((b) => `<figure class="sh-b rv in"><blockquote>“${esc(b.text)}”</blockquote><figcaption>${esc(b.name)} · ${esc(b.side)}</figcaption></figure>`).join('')
-      : `<div class="sh-empty">${lang === 'hi' ? 'नवदंपति को आशीर्वाद देने वाले पहले व्यक्ति बनें।' : 'Be the first to bless the couple.'} <a href="#rsvp" data-jump>${lang === 'hi' ? 'आशीर्वाद लिखें' : 'Write a blessing'}</a></div>`; };
-  paintWall();
   form.addEventListener('submit', (e) => {
-    e.preventDefault(); const d = Object.fromEntries(new FormData(form)); d.events = evs.filter((c) => c.checked).map((c) => c.value);
-    if (!d.name.trim()) { $('#sh-name', form).focus(); toast(lang === 'hi' ? 'कृपया अपना नाम लिखें' : 'Please add your name'); return; }
-    if (d.attend.startsWith('Joy') && !d.events.length) { toast(lang === 'hi' ? 'कम से कम एक उत्सव चुनें' : 'Choose at least one celebration'); return; }
-    if (!captureTravel(form, d)) return;
-    store.set('yn-rsvp', { ...d, guests: n });
-    if (d.msg.trim() && d.public) { const mine = store.get('yn-bless', []); mine.unshift({ name: d.name, side: d.side, text: d.msg }); store.set('yn-bless', mine.slice(0, 8)); paintWall(); }
-    const text = `RSVP — ${CONFIG.groom} & ${CONFIG.bride}, 12 Dec 2026\nName: ${d.name}\nInvited by: ${d.side}\nResponse: ${d.attend}\nEvents: ${d.attend.startsWith('Joy') ? (d.events.length === EVENTS.length ? 'All' : d.events.join(', ')) : '-'}\nGuests: ${n}\nTravel: ${d.arrival || '-'}\nPhone: ${d.phone || '-'}${d.msg ? `\nBlessing: ${d.msg}` : ''}`;
-    const first = d.name.split(' ')[0];
-    $('#shOkT', form).textContent = lang === 'hi' ? (d.attend.startsWith('Joy') ? `${first} जी, आपके आने की प्रतीक्षा रहेगी। नीचे टैप करके परिवार को व्हाट्सऐप पर उत्तर भेजें।` : `${first} जी, आपकी कमी खलेगी। परिवार को सूचित करने के लिए नीचे टैप करें।`)
-      : (d.attend.startsWith('Joy') ? `We can’t wait to celebrate with you, ${first}. Tap below to send your reply to the family on WhatsApp.` : `We’ll miss you, ${first}. Tap below to let the family know.`);
-    $('#shOkWa', form).href = waUrl(text); form.classList.add('done'); sfx('sparkle');
-    saveOnlineRsvp(form, '#shOkT', { ...d, count: n });
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    data.name = data.name.trim();
+    data.phone = data.phone.trim();
+    if (!data.name) { $('#sh-name', form).focus(); toast('Please add your name'); return; }
+    if (data.phone.replace(/\D/g, '').length < 7) { $('#sh-phone', form).focus(); toast('Please enter a valid phone number'); return; }
+    form.classList.add('done');
+    saveOnlineRsvp(form, '#shOkT', { ...data, attend: 'Joyfully accepts', count: n });
   });
   $('#shEdit', form).addEventListener('click', () => form.classList.remove('done'));
 }

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yogesh & Nikita · Guest Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f1e9;color:#372833;font:15px system-ui}header{background:#45243a;color:#fff5e9;padding:34px clamp(20px,6vw,86px);border-bottom:4px solid #d5aa71}header p{color:#e9ccaa}h1,h2{font-family:Georgia;font-weight:normal;margin:.25em 0}h1{font-size:clamp(33px,6vw,58px)}main{max-width:1200px;margin:auto;padding:26px 20px}.bar,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.bar{justify-content:space-between}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:22px 0}.tile,section,dialog{border:1px solid #e0d2c3;background:#fffbf6;border-radius:16px;padding:18px}.tile strong{display:block;font:36px Georgia;color:#552d46}.tile span,small{color:#6f5a65}.tools{margin:12px 0}button,input,select,textarea{font:inherit;border:1px solid #d7c6ba;border-radius:9px;padding:10px;color:inherit;background:white}button{cursor:pointer}button:hover{border-color:#642c50}.primary{background:#602e50;color:white;border-color:#602e50}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:12px 10px;border-bottom:1px solid #eadfd5}td small{display:block}.badge{padding:4px 8px;border-radius:20px;background:#f1e4d7}.Attending{background:#dcecdf}.Declined{background:#f3dfdf}label{display:grid;gap:4px}form{display:grid;gap:12px}dialog{width:min(530px,95vw)}dialog::backdrop{background:#30223380}[hidden]{display:none!important}a{color:inherit}:focus-visible{outline:3px solid #bd8753;outline-offset:2px}
+</style>
+<header><small style="color:#f0c991">12 DECEMBER 2026 · JAIPUR</small><h1>Yogesh &amp; Nikita</h1><p>Guest desk · Bharat at 7:00 PM, Barsana Hotel and Resorts · Wedding at Ganesh Bagh Marriage Hall</p></header>
+<main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login">Organizer sign-in</button><button id="demo">Try demo</button><button id="logout" hidden>Sign out</button></div></div>
+<p id="notice" role="status">Sign in to manage real guest records, or try the dashboard with sample data.</p>
+<div id="desk" hidden><div class="stats" id="stats"></div><section>
+<div class="tools"><input id="search" type="search" aria-label="Search guests" placeholder="Search name or phone"><select id="filter" aria-label="Filter by RSVP"><option value="">All responses</option><option>Attending</option><option>Pending</option><option>Declined</option></select><button id="export">Export CSV</button><button class="primary" id="add">Add guest</button></div>
+<div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Meal / arrival</th><th>Notes</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main>
+<dialog id="editor"><form id="edit"><h2 id="editTitle">Guest details</h2><label>Name<input name="name" required maxlength="120"></label><label>Phone<input name="phone" maxlength="40" type="tel"></label><label>Family / group<input name="side" maxlength="80"></label><label>Response<select name="status"><option>Pending</option><option>Attending</option><option>Declined</option></select></label><label>Party size<input name="count" type="number" min="0" max="99" required></label><label>Meal<input name="meal" maxlength="80"></label><label>Arrival / accommodation<input name="arrival" maxlength="120"></label><label>Notes<textarea name="note" maxlength="1000"></textarea></label><div class="tools"><button class="primary">Save guest</button><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete guest</button></div></form></dialog>
+<script type="module">
+const $ = id => document.getElementById(id);
+const fields = ['name','phone','side','status','count','meal','arrival','note'];
+const blank = {name:'',phone:'',side:'',status:'Pending',count:1,meal:'',arrival:'',note:''};
+let guests = [], mode = '', editing = '', unsubscribe, connection, session = 0;
+const notice = value => { $('notice').textContent = value; };
+function filtered() {
+  const term = $('search').value.trim().toLowerCase(), status = $('filter').value;
+  return guests.filter(g => (!status || g.status === status) && [g.name,g.phone,g.side].some(v => v.toLowerCase().includes(term)));
+}
+function render() {
+  const attending = guests.filter(g => g.status === 'Attending');
+  const metrics = [['Guest parties',guests.length],['Confirmed seats',attending.reduce((sum,g)=>sum+g.count,0)],['Awaiting reply',guests.filter(g=>g.status==='Pending').length],['Declined',guests.filter(g=>g.status==='Declined').length]];
+  $('stats').replaceChildren(...metrics.map(([label,value])=>{
+    const tile=document.createElement('div');tile.className='tile';
+    const strong=document.createElement('strong');strong.textContent=value;
+    const span=document.createElement('span');span.textContent=label;tile.append(strong,span);return tile;
+  }));
+  $('rows').replaceChildren();
+  const rows=filtered();
+  if (!rows.length) {const cell=$('rows').insertRow().insertCell();cell.colSpan=6;cell.textContent='No guests match this view.';}
+  for(const guest of rows) {
+    const row=$('rows').insertRow();
+    const values=[guest.name,guest.status,guest.count,[guest.meal,guest.arrival].filter(Boolean).join(' · '),guest.note];
+    for(const value of values) row.insertCell().textContent=value;
+    const detail=document.createElement('small');detail.textContent=[guest.side,guest.phone].filter(Boolean).join(' · ');row.cells[0].append(detail);
+    const badge=document.createElement('span');badge.className='badge '+guest.status;badge.textContent=guest.status;row.cells[1].replaceChildren(badge);
+    const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>openEditor(guest);row.insertCell().append(edit);
+  }
+}
+function openEditor(guest) {
+  editing=guest?.id||'';$('editTitle').textContent=editing?'Edit guest':'Add guest';$('remove').hidden=!editing;
+  for(const key of fields) $('edit').elements.namedItem(key).value=guest?.[key]??blank[key];
+  $('editor').showModal();
+}
+async function connect() {
+  if (!connection) connection=Promise.all([
+    import('./rsvp-firebase.js'),
+    import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
+    import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js')
+  ]).then(([base,authSdk,dbSdk])=>({...base,...authSdk,...dbSdk})).catch(error=>{connection=null;throw error;});
+  return connection;
+}
+function switchMode(next) {
+  session++;unsubscribe?.();unsubscribe=null;mode=next;guests=[];$('desk').hidden=!next;render();
+  return session;
+}
+$('demo').onclick=()=>{
+  switchMode('demo');
+  guests=[{...blank,id:'demo-a',name:'Aarav Sharma',side:'Yogesh’s guests',status:'Attending',count:3,meal:'Vegetarian',arrival:'Railway station'},{...blank,id:'demo-b',name:'Meera Rao',side:'Nikita’s guests',count:2,note:'Arriving early'},{...blank,id:'demo-c',name:'Kabir Singh',status:'Declined',count:0}];
+  notice('Demo mode. Changes stay on this page.');render();
+};
+$('login').onclick=async()=>{
+  const run=switchMode('');notice('Opening organizer sign-in…');
+  try {
+    const api=await connect();
+    await api.setPersistence(api.auth,api.browserSessionPersistence);
+    const {user}=await api.signInWithPopup(api.auth,new api.GoogleAuthProvider());
+    if(run!==session)return;
+    $('logout').hidden=false;
+    const member=await api.getDoc(api.doc(api.db,'organizers',user.uid));
+    if(run!==session)return;
+    if(!member.exists()){notice('Organizer access has not been granted for this account. Firebase UID: '+user.uid);return;}
+    mode='live';$('desk').hidden=false;notice('Loading guest records…');
+    unsubscribe=api.onSnapshot(api.collection(api.db,'rsvps'),snap=>{
+      guests=snap.docs.map(doc=>({...blank,...doc.data(),id:doc.id})).sort((a,b)=>a.name.localeCompare(b.name));notice('Connected · guest records update live');render();
+    },()=>{switchMode('');notice('Guest records could not be loaded. Check organizer access and Firestore setup.');});
+  } catch(error){if(run===session)notice('Could not sign in. '+(error.code||'Check your connection and Firebase setup.'));}
+};
+$('logout').onclick=async()=>{switchMode('');$('logout').hidden=true;notice('Signed out of the guest desk.');try{const api=await connect();await api.signOut(api.auth);}catch{notice('Guest records are hidden. Firebase sign-out could not complete.');}};
+$('search').oninput=render;$('filter').onchange=render;$('add').onclick=()=>openEditor();
+$('cancel').onclick=()=>$('editor').close();
+async function change(action,data) {
+  if (!mode) return;
+  const id=editing||crypto.randomUUID(), currentMode=mode;
+  const controls=[...$('edit').querySelectorAll('button')];controls.forEach(b=>b.disabled=true);
+  try{
+    if(currentMode==='demo') {
+      guests=guests.filter(g=>g.id!==id);if(action!=='delete')guests.push({...data,id});render();
+    } else {
+      const api=await connect(), ref=api.doc(api.db,'rsvps',id);
+      if(action==='delete')await api.deleteDoc(ref);else await api.setDoc(ref,{...data,updatedAt:api.serverTimestamp()});
+    }
+    $('editor').close();
+  } catch(error){alert('Unable to save the change. '+(error.code||'Please try again.'));}
+  finally{controls.forEach(b=>b.disabled=false);}
+}
+$('edit').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));data.name=data.name.trim();if(!data.name)return;data.count=data.status==='Declined'?0:Number(data.count);change('save',data);};
+$('remove').onclick=()=>{if(confirm('Delete this guest record?'))change('delete');};
+$('export').onclick=()=>{
+  const cell=value=>{let text=String(value);if(/^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};
+  const csv=[fields,...filtered().map(g=>fields.map(k=>g[k]))].map(row=>row.map(cell).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='wedding-guests.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script></html>

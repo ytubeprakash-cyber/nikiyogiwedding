@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function organizer() {
+      return request.auth != null && exists(/databases/$(database)/documents/organizers/$(request.auth.uid));
+    }
+    function valid() {
+      let d = request.resource.data;
+      let keys = ['name','phone','side','status','count','meal','arrival','note','updatedAt'];
+      return d.keys().hasAll(keys) && d.keys().hasOnly(keys)
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.phone is string && d.phone.size() <= 40
+        && d.side is string && d.side.size() <= 80
+        && d.status in ['Attending','Declined','Pending']
+        && d.count is int && d.count >= 0 && d.count <= 99
+        && d.meal is string && d.meal.size() <= 80
+        && d.arrival is string && d.arrival.size() <= 120
+        && d.note is string && d.note.size() <= 1000
+        && d.updatedAt == request.time;
+    }
+    match /rsvps/{uid} {
+      allow read, delete: if organizer();
+      allow create, update: if valid() && (organizer() ||
+        (request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'anonymous'
+          && request.resource.data.status in ['Attending','Declined']));
+    }
+    match /organizers/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

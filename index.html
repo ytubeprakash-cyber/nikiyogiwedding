@@ -1853,6 +1853,20 @@ function downloadICS() {
 }
 const waUrl = (text) => `https://wa.me/${CONFIG.rsvpWhatsApp}?text=${encodeURIComponent(text)}`;
 
+async function saveOnlineRsvp(form, messageSelector, data) {
+  const message = form.querySelector(messageSelector);
+  try {
+    const { onlineRsvpEnabled } = await import('./rsvp-settings.js');
+    if (!onlineRsvpEnabled) return;
+    const backend = await import('./rsvp-firebase.js');
+    message.textContent = 'Saving your RSVP…';
+    await backend.saveRsvp(data);
+    message.textContent = 'Your RSVP was saved. You can also send a WhatsApp copy.';
+  } catch {
+    message.textContent = 'We couldn’t save your RSVP online. Please send it using the WhatsApp button below.';
+  }
+}
+
 const rsvpLinks = (className) => [
   ['Yogesh', CONFIG.rsvpWhatsApp],
   ['Nikita', '917053917865'],
@@ -2314,6 +2328,7 @@ function renderSite(s) {
     $('#okText').textContent = d.attend.startsWith('Joy') ? `We can’t wait to celebrate with you, ${d.name.split(' ')[0]}. Tap below to send your RSVP to the family on WhatsApp.` : `We’ll miss you, ${d.name.split(' ')[0]}. Tap below to let the family know.`;
     $('#okWa').href = waUrl(text);
     form.classList.add('is-done');
+    saveOnlineRsvp(form, '#okText', d);
   });
   $('#okEdit').addEventListener('click', () => form.classList.remove('is-done'));
 
@@ -3753,6 +3768,7 @@ function initShubh(root) {
     $('#shOkT', form).textContent = lang === 'hi' ? (d.attend.startsWith('Joy') ? `${first} जी, आपके आने की प्रतीक्षा रहेगी। नीचे टैप करके परिवार को व्हाट्सऐप पर उत्तर भेजें।` : `${first} जी, आपकी कमी खलेगी। परिवार को सूचित करने के लिए नीचे टैप करें।`)
       : (d.attend.startsWith('Joy') ? `We can’t wait to celebrate with you, ${first}. Tap below to send your reply to the family on WhatsApp.` : `We’ll miss you, ${first}. Tap below to let the family know.`);
     $('#shOkWa', form).href = waUrl(text); form.classList.add('done'); sfx('sparkle');
+    saveOnlineRsvp(form, '#shOkT', { ...d, count: n });
   });
   $('#shEdit', form).addEventListener('click', () => form.classList.remove('done'));
 }

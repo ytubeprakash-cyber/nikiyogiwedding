@@ -14,8 +14,8 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 .hotel-room{display:table;margin-top:5px;padding:3px 8px;border-radius:6px;background:#eef0ff;color:#34336d;font-size:12px;font-weight:700}
 </style>
 <header><div class="hero"><div class="brand"><span class="mark" aria-hidden="true">Y N</span> Guest Desk</div><h1>Yogesh &amp; Nikita</h1><p>12 December 2026 · Jaipur</p><div class="event"><span>Bharat · 7:00 PM · Barsana Hotel and Resorts</span><span>Wedding · Ganesh Bagh Marriage Hall</span></div></div></header>
-<main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login" class="primary">Organizer sign-in</button><button id="demo">Try demo</button><button id="logout" hidden>Sign out</button></div></div>
-<p id="notice" class="notice" role="status">Sign in to manage real guest records, or try the dashboard with sample data.</p>
+<main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login" class="primary">Organizer sign-in</button><button id="logout" hidden>Sign out</button></div></div>
+<p id="notice" class="notice" role="status">Sign in to manage the guest list.</p>
 <div id="desk" hidden><div class="stats" id="stats"></div><section>
 <div class="tools toolbar"><input id="search" type="search" aria-label="Search guests" placeholder="Search name or phone"><select id="filter" aria-label="Filter by RSVP"><option value="">All responses</option><option>Attending</option><option>Pending</option><option>Declined</option></select><button id="export">Export CSV</button><button class="primary" id="add">+ Add guest</button></div>
 <div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Travel plans</th><th>Notes</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main>
@@ -159,11 +159,6 @@ function switchMode(next) {
   session++;unsubscribe?.();unsubscribe=null;mode=next;guests=[];$('desk').hidden=!next;render();
   return session;
 }
-$('demo').onclick=()=>{
-  switchMode('demo');
-  guests=[{...blank,id:'demo-a',name:'Aarav Sharma',side:'Yogesh’s guests',status:'Attending',count:3,arrival:'Railway station'},{...blank,id:'demo-b',name:'Meera Rao',side:'Nikita’s guests',count:2,note:'Arriving early'},{...blank,id:'demo-c',name:'Kabir Singh',status:'Declined',count:0}];
-  notice('Demo mode. Changes stay on this page.');render();
-};
 async function openOrganizer(api, user, run) {
     $('logout').hidden=false;
     $('login').hidden=true;
@@ -201,15 +196,11 @@ $('search').oninput=render;$('filter').onchange=render;$('add').onclick=()=>open
 $('cancel').onclick=()=>$('editor').close();
 async function change(action,data) {
   if (!mode) return;
-  const id=editing||crypto.randomUUID(), currentMode=mode;
+  const id=editing||crypto.randomUUID();
   const controls=[...$('edit').querySelectorAll('button')];controls.forEach(b=>b.disabled=true);
   try{
-    if(currentMode==='demo') {
-      guests=guests.filter(g=>g.id!==id);if(action!=='delete')guests.push({...data,id});render();
-    } else {
-      const api=await connect(), ref=api.doc(api.db,'rsvps',id);
-      if(action==='delete')await api.deleteDoc(ref);else await api.setDoc(ref,{...data,meal:"",updatedAt:api.serverTimestamp()});
-    }
+    const api=await connect(), ref=api.doc(api.db,'rsvps',id);
+    if(action==='delete')await api.deleteDoc(ref);else await api.setDoc(ref,{...data,meal:"",updatedAt:api.serverTimestamp()});
     $('editor').close();
   } catch(error){alert('Unable to save the change. '+(error.code||'Please try again.'));}
   finally{controls.forEach(b=>b.disabled=false);}

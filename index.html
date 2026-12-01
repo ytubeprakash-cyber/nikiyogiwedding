@@ -1441,20 +1441,38 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .sh-rsvp-card .sh-h,.sh-rsvp-ornament{color:#81172b}.sh-rsvp-ornament{color:#a66a20;font-size:34px}.sh-rsvp-intro{font:italic clamp(18px,4vw,24px)/1.35 Georgia,serif;max-width:370px;margin:12px auto 24px}
 .sh-rsvp-card .sh-form{text-align:left}.sh-rsvp-card .sh-f label span{color:#94162b}.sh-rsvp-card .sh-rsvp-stay{text-align:center;border:0;border-top:1px solid #bd8948;background:none;margin:0;padding:16px 0}.sh-rsvp-card .sh-rsvp-stay strong{letter-spacing:.15em;text-transform:uppercase;color:#81172b}.sh-rsvp-card .sh-rsvp-stay em{font:italic bold 20px Georgia,serif}.sh-rsvp-card .sh-send{border-radius:999px;background:#81172b;color:#fff5e1;width:100%}.sh-rsvp-card .sh-ok{text-align:center}
 .sh-themed,.sh-count,.sh-close{color:#f5e6c9}
-.sh-themed .sh-h,.sh-rsvp-card .sh-h,.sh-theme-orn{color:#e6bf70}
+.sh-themed .sh-h,.sh-theme-orn{color:#e6bf70}
 .sh-theme-orn{font-size:32px;margin-bottom:8px}
-.sh-themed .sh-theme-panel,.sh-rsvp-card.sh-theme-panel{width:min(calc(100% - 24px),630px);margin:20px auto;padding:clamp(20px,6vw,42px);border:3px double #9b7239;border-radius:48% 48% 22px 22px / 38px 38px 22px 22px;background:linear-gradient(155deg,#38230ce8,#231608ef);color:#f5e6c9}
-.sh-theme-panel h3{font:italic 500 clamp(26px,6vw,46px)/1.15 Georgia,serif;margin:10px 0;color:#fff0d6}
-.sh-theme-kicker{font:650 11px/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#e6bf70;margin:14px 0 4px}
+.sh-fort-page .sh-theme-panel{
+  position:relative;width:min(100%,630px);margin:0 auto;box-sizing:border-box;
+  padding:clamp(38px,8vw,66px) clamp(16px,6vw,42px) clamp(24px,6vw,40px);
+  border:4px double #c18a3f;border-radius:48% 48% 24px 24px / 65px 65px 24px 24px;
+  background:var(--grain),radial-gradient(ellipse at top,#fffaf0,#f6e6c9);
+  background-blend-mode:multiply;color:#502812;box-shadow:0 8px 22px #180d0580
+}
+.sh-theme-panel h3{font:italic 500 clamp(26px,6vw,46px)/1.15 Georgia,serif;margin:10px 0;color:#81172b}
+.sh-theme-kicker{font:650 11px/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#71491f;margin:14px 0 4px}
 .sh-theme-time,.sh-theme-venue{font:italic 20px/1.4 Georgia,serif;margin:8px 0 20px}
 .sh-theme-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
-.sh-themed .sh-btn{border:1px solid #a67d42;color:#ffe1a1;background:#28190a}
+.sh-themed .sh-btn{border:1px solid #a67d42;color:#602b16;background:#fff4df}
 .sh-themed .sh-cal:not(.open) .sh-cal__m{visibility:hidden}
-.sh-rsvp-card .sh-f label,.sh-rsvp-card .sh-lbl,.sh-rsvp-card .sh-rsvp-stay,.sh-rsvp-card .sh-rsvp-stay strong,.sh-rsvp-card .sh-f label span{color:#e6bf70}
-.sh-rsvp-card .sh-f input,.sh-rsvp-card .sh-f textarea,.sh-rsvp-card .sh-step,.sh-rsvp-card .sh-step button{background:#241609;color:#fff1d7;border-color:#a67d42}
-.sh-rsvp-card input::placeholder,.sh-rsvp-card textarea::placeholder{color:#cdb994}
-.sh-rsvp-card .sh-send{background:#d4a75d;color:#251609}
-.sh-rsvp-card .sh-ok{color:#ffe6b1}
+.sh-rsvp-card .sh-f label,.sh-rsvp-card .sh-lbl,.sh-rsvp-card .sh-rsvp-stay,.sh-rsvp-card .sh-rsvp-stay strong,.sh-rsvp-card .sh-f label span{color:#751a2b}
+.sh-rsvp-card .sh-f input,.sh-rsvp-card .sh-f textarea,.sh-rsvp-card .sh-step,.sh-rsvp-card .sh-step button{background:#fffbf1;color:#502812;border-color:#ac773b}
+.sh-rsvp-card input::placeholder,.sh-rsvp-card textarea::placeholder{color:#775c46}
+.sh-rsvp-card .sh-send{background:#81172b;color:#fff5e1}
+.sh-rsvp-card .sh-ok{color:#502812}
+.sh-fort-page .sh-rsvp-card .sh-h{color:#81172b}
+.sh-fort-page .sh-theme-actions>a{background:#81172b;color:#fff5e1;border-color:#81172b}
+.sh-hero + .sh-fort-page,.sh-fort-page,.sh-fort-page + .sh-count,.sh-count + .sh-close{
+  padding-block:clamp(26px,6vw,58px);padding-inline:clamp(14px,4vw,26px)
+}
+.sh-fort-page + .sh-fort-page,.sh-fort-page + .sh-count,.sh-count + .sh-close{position:relative}
+.sh-fort-page + .sh-fort-page::before,.sh-fort-page + .sh-count::before,.sh-count + .sh-close::before{
+  content:"";position:absolute;inset-block-start:0;inset-inline:20%;height:1px;
+  background:linear-gradient(90deg,transparent,#d4a66080,transparent);pointer-events:none
+}
+.sh-count + .sh-close{padding-block-start:clamp(55px,10vw,95px)}
+@media(max-width:420px){.sh-cd{width:100%;gap:6px}.sh-cd div{min-width:0;flex:1;padding-inline:3px}.sh-cd span{letter-spacing:.08em}}
 </style>
 </head>
 <body>
@@ -3674,7 +3692,7 @@ function shubhHTML(s) {
     </div>
   </section>
 
-  <section class="sh-sec sh-themed" id="celebrations">
+  <section class="sh-sec sh-themed sh-fort-page" id="celebrations">
     <div class="sh-theme-orn" aria-hidden="true">❦</div>
     <h2 class="sh-h">The Wedding</h2>
     <article class="sh-theme-panel">
@@ -3692,7 +3710,8 @@ function shubhHTML(s) {
     </article>
   </section>
 
-  <section class="sh-sec sh-rsvp-card sh-themed sh-theme-panel" id="rsvp">
+  <section class="sh-sec sh-themed sh-fort-page" id="rsvp">
+    <div class="sh-rsvp-card sh-theme-panel">
     <div class="sh-rsvp-ornament" aria-hidden="true">❦</div>
     <h2 class="sh-h dark">RSVP</h2>
     <p class="sh-rsvp-intro">Kindly confirm your presence for our wedding celebration.</p>
@@ -3705,6 +3724,7 @@ function shubhHTML(s) {
       <button class="sh-send" type="submit">Submit RSVP</button>
       <div class="sh-ok" id="shOk" role="status"><p id="shOkT"></p><button type="button" class="sh-btn" id="shEdit">Edit response</button></div>
     </form>
+    </div>
   </section>
 
   <section class="sh-sec sh-count">

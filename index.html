@@ -1506,6 +1506,32 @@ html:has(.view.is-active .site[data-theme="shubh"]),html:has(.site[data-theme="s
 .site[data-theme="shubh"] .sh-fort-page + .sh-close{padding-block:clamp(34px,8svh,96px)}
 
 .site[data-theme="shubh"] .sh-close .sh-lks{pointer-events:none}
+/* Compact mobile rhythm without shrinking form controls. */
+@media (max-width: 640px) {
+  .site[data-theme="shubh"] .sh-hero {
+    padding-block: clamp(92px,16svh,130px) 24px;
+  }
+  .site[data-theme="shubh"] .sh-hero__in { gap: clamp(9px,2svh,15px); }
+  .site[data-theme="shubh"] .sh-fort-page {
+    min-height: auto; padding-block: 22px; gap: 10px;
+  }
+  .site[data-theme="shubh"] #celebrations { min-height: 88svh; }
+  .site[data-theme="shubh"] .sh-fort-page .sh-theme-panel {
+    padding-block: 8px 24px; padding-inline: clamp(15px,5vw,26px);
+  }
+  .site[data-theme="shubh"] .sh-theme-orn { margin-bottom: 0; line-height: 1; }
+  .site[data-theme="shubh"] .sh-theme-panel h3 { margin-block: 6px; }
+  .site[data-theme="shubh"] .sh-theme-kicker { margin-block: 9px 3px; }
+  .site[data-theme="shubh"] .sh-theme-time,
+  .site[data-theme="shubh"] .sh-theme-venue { margin-block: 4px 14px; }
+  .site[data-theme="shubh"] .sh-rsvp-intro { margin: 6px auto 14px; }
+  .site[data-theme="shubh"] .sh-rsvp-card .sh-form { gap: 12px; margin: 0 auto; }
+  .site[data-theme="shubh"] .sh-rsvp-card .sh-rsvp-stay { padding-block: 10px; }
+  .site[data-theme="shubh"] .sh-fort-page + .sh-close {
+    padding-block: clamp(52px,10svh,78px) 30px;
+  }
+  .site[data-theme="shubh"] .sh-signoff { margin-top: 12px; }
+}
 </style>
 </head>
 <body>

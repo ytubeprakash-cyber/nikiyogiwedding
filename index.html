@@ -1475,6 +1475,17 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 @media(max-width:420px){.sh-cd{width:100%;gap:6px}.sh-cd div{min-width:0;flex:1;padding-inline:3px}.sh-cd span{letter-spacing:.08em}}
 .sh-signoff{display:grid;justify-items:center;gap:8px;margin-top:24px;text-align:center}
 .sh-signoff h3,.sh-signoff p{margin:0}
+
+/* Snap to each invitation page while allowing tall content to scroll. */
+html:has(.view.is-active .site[data-theme="shubh"]),html:has(.site[data-theme="shubh"].is-active){scroll-snap-type:y proximity}
+.site[data-theme="shubh"] :is(.sh-hero,.sh-fort-page,.sh-count,.sh-close){
+  min-height:100svh;box-sizing:border-box;align-content:center;scroll-snap-align:start;
+  padding-block:clamp(34px,8svh,96px);gap:16px
+}
+.site[data-theme="shubh"] .sh-hero{padding-block-start:clamp(105px,18svh,170px)}
+.sh-fort-page .sh-theme-panel{--arch-height:clamp(46px,10vw,76px);margin-top:var(--arch-height);border-top:0;border-radius:0 0 24px 24px;padding-block-start:clamp(16px,4vw,30px)}
+.sh-fort-page .sh-theme-panel::before{content:"";position:absolute;pointer-events:none;inset-inline:-4px;bottom:calc(100% - 1px);height:var(--arch-height);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22110%22%20viewBox%3D%220%200%20600%20110%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%20110V94Q1%2076%2035%2072Q43%2049%2094%2054Q109%2030%20168%2037Q185%2014%20246%2016Q279%2015%20300%202Q321%2015%20354%2016Q415%2014%20432%2037Q491%2030%20506%2054Q557%2049%20565%2072Q599%2076%20599%2094V110%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23be873a%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat}
+.site[data-theme="shubh"] .sh-close .sh-lks{pointer-events:none}
 </style>
 </head>
 <body>

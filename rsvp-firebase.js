@@ -16,11 +16,13 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 
 export async function saveRsvp(data) {
-  await guestAuth.authStateReady();
-  const user = guestAuth.currentUser || (await signInAnonymously(guestAuth)).user;
+  await Promise.all([auth.authStateReady(), guestAuth.authStateReady()]);
+  const existingGuest = auth.currentUser?.isAnonymous ? auth.currentUser : null;
+  const user = existingGuest || guestAuth.currentUser || (await signInAnonymously(guestAuth)).user;
+  const rsvpDb = existingGuest ? db : guestDb;
   const status = data.attend.startsWith('Joy') ? 'Attending' : 'Declined';
   const count = parseInt(data.count, 10);
-  await setDoc(doc(guestDb, 'rsvps', user.uid), {
+  await setDoc(doc(rsvpDb, 'rsvps', user.uid), {
     name: data.name.trim().slice(0, 120), phone: (data.phone || '').trim().slice(0, 40),
     side: data.side || '', status, count: status === 'Declined' ? 0 : Math.min(99, Math.max(1, count || 1)),
     meal: data.meal || '', arrival: data.arrival || '', note: (data.msg || '').slice(0, 1000),

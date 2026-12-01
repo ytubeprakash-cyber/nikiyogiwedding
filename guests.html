@@ -8,6 +8,7 @@ header{background:linear-gradient(120deg,#172039,#30245a);color:white;border-bot
 .hero{max-width:1260px;margin:auto;padding:36px 24px 34px}.brand{display:flex;align-items:center;gap:12px;color:#e2ddff;font-size:13px;font-weight:700;letter-spacing:.06em}.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #7566ab;border-radius:11px;background:#ffffff15;color:white;letter-spacing:0}.hero h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;margin:16px 0 4px}.hero p{color:#ede8ff;margin:4px 0}.event{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:14px;color:#e0d9ff;font-size:13px}
 main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.bar{justify-content:space-between}h2{margin:0;font-size:23px;letter-spacing:-.025em}.notice{border:1px solid #dce0f3;background:#eef0ff;border-radius:10px;color:#34336d;padding:11px 14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.tile,section,dialog{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #15203908}.tile{padding:17px;border-top:3px solid #8274dc}.tile:nth-child(2){border-top-color:#22816b}.tile:nth-child(3){border-top-color:#ad6c1f}.tile:nth-child(4){border-top-color:#b95064}.tile strong{display:block;font-size:31px;line-height:1.15;font-variant-numeric:tabular-nums}.tile span,small{color:var(--muted)}.tile span{font-size:13px}.toolbar{padding:15px;border-bottom:1px solid var(--line)}.toolbar input{flex:1 1 240px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cbd4e3;background:white;border-radius:8px;padding:9px 12px;min-height:42px}button{cursor:pointer;font-weight:650}button:hover{background:#eef1fb}button:disabled{opacity:.55;cursor:wait}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#352998}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;overflow-wrap:anywhere}td,th{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f8f9fd;color:var(--muted);font-size:12px;white-space:nowrap}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fafbff}td:first-child{font-weight:650}td small{display:block;font-weight:400}.badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#fff0d4;color:#774400;font-size:12px;font-weight:700}.Attending{background:#e0f4eb;color:#145f4c}.Declined{background:#fbe7eb;color:#8a2942}.empty{padding:25px;color:var(--muted)}label{display:grid;gap:5px;font-size:13px;font-weight:600}form{display:grid;gap:12px}dialog{width:min(540px,calc(100% - 24px));padding:22px;max-height:calc(100dvh - 24px);color:var(--ink)}dialog::backdrop{background:#17203990}textarea{min-height:78px;resize:vertical}#remove{color:#98243d;margin-left:auto}[hidden]{display:none!important}:focus-visible{outline:3px solid #8175dd;outline-offset:2px}
 @media(max-width:680px){main,.hero{padding:20px 15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.toolbar select{flex:1}.table table,.table tbody{display:block}.table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px;border-bottom:1px solid var(--line)}.table tr:last-child{border-bottom:0}.table td{border:0;padding:0}.table td:nth-child(3)::after{content:" seats";color:var(--muted)}.table td:nth-child(4),.table td:nth-child(5),.table td.empty{grid-column:1/-1}.table td:nth-child(5):empty,.table td:nth-child(4):empty{display:none}.table td:last-child:not(.empty){grid-column:2;grid-row:2 / span 2;align-self:start}.table .empty{padding:8px}}
+.travel-line{line-height:1.55}.travel-line:first-child{font-weight:650}.travel-line strong{font-size:12px;color:var(--muted);margin-right:4px}
 </style>
 <header><div class="hero"><div class="brand"><span class="mark" aria-hidden="true">Y N</span> Guest Desk</div><h1>Yogesh &amp; Nikita</h1><p>12 December 2026 · Jaipur</p><div class="event"><span>Bharat · 7:00 PM · Barsana Hotel and Resorts</span><span>Wedding · Ganesh Bagh Marriage Hall</span></div></div></header>
 <main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login" class="primary">Organizer sign-in</button><button id="demo">Try demo</button><button id="logout" hidden>Sign out</button></div></div>
@@ -26,6 +27,32 @@ function filtered() {
   const term = $('search').value.trim().toLowerCase(), status = $('filter').value;
   return guests.filter(g => (!status || g.status === status) && [g.name,g.phone,g.side].some(v => v.toLowerCase().includes(term)));
 }
+function renderTravel(cell, value) {
+  const parts = value.split(' · ').filter(Boolean);
+  if (!parts.length) { cell.textContent = '—'; return; }
+  const dateFormat = new Intl.DateTimeFormat('en-IN', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+  });
+  for (const part of parts) {
+    const match = /^(Arrive|Leave): (\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2}) IST$/.exec(part);
+    const line = document.createElement('div');
+    line.className = 'travel-line';
+    if (!match) { line.textContent = part; }
+    else {
+      const [, kind, date, hours, minutes] = match;
+      const day = new Date(date + 'T00:00:00Z');
+      if (Number.isNaN(day.getTime()) || +hours > 23 || +minutes > 59) {
+        line.textContent = part;
+      } else {
+        const label = document.createElement('strong');
+        label.textContent = kind === 'Arrive' ? 'Arrival' : 'Departure';
+        const time = (+hours % 12 || 12) + ':' + minutes + (+hours < 12 ? ' AM' : ' PM');
+        line.append(label, ' ' + dateFormat.format(day) + ' · ' + time + ' IST');
+      }
+    }
+    cell.append(line);
+  }
+}
 function render() {
   const attending = guests.filter(g => g.status === 'Attending');
   const metrics = [['Guest parties',guests.length],['Confirmed seats',attending.reduce((sum,g)=>sum+g.count,0)],['Awaiting reply',guests.filter(g=>g.status==='Pending').length],['Declined',guests.filter(g=>g.status==='Declined').length]];
@@ -40,7 +67,11 @@ function render() {
   for(const guest of rows) {
     const row=$('rows').insertRow();
     const values=[guest.name,guest.status,guest.count,guest.arrival,guest.note];
-    for(const value of values) row.insertCell().textContent=value;
+    values.forEach((value, index) => {
+      const cell = row.insertCell();
+      if (index === 3) renderTravel(cell, value);
+      else cell.textContent = value;
+    });
     const detail=document.createElement('small');detail.textContent=[guest.side,guest.phone].filter(Boolean).join(' · ');row.cells[0].append(detail);
     const badge=document.createElement('span');badge.className='badge '+guest.status;badge.textContent=guest.status;row.cells[1].replaceChildren(badge);
     const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>openEditor(guest);row.insertCell().append(edit);

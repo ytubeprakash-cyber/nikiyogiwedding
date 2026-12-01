@@ -12,11 +12,17 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 .travel-icon{display:inline-block;width:1.5em;margin-right:.3em;text-align:center;color:var(--accent)}
 .edit-heading{padding-bottom:6px}.edit-section{border:1px solid var(--line);border-radius:11px;padding:12px;margin:0;min-width:0}.edit-section legend{padding:0 6px;font-weight:700}.edit-section legend small,label small{font-weight:400}.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.edit-grid input,.edit-grid select{width:100%;min-width:0}.edit-actions{position:sticky;bottom:0;background:var(--surface);padding-top:10px;border-top:1px solid var(--line)}@media(max-width:475px){.edit-grid{grid-template-columns:1fr}}
 .hotel-room{display:table;margin-top:5px;padding:3px 8px;border-radius:6px;background:#eef0ff;color:#34336d;font-size:12px;font-weight:700}
+.access-request{padding:20px;margin:16px 0}.access-request .tools{align-items:end}.access-request label{flex:1 1 240px;min-width:0}.access-request input{width:100%;font-family:ui-monospace,monospace}.access-request p{color:var(--muted)}
 </style>
 <header><div class="hero"><div class="brand"><span class="mark" aria-hidden="true">Y N</span> Guest Desk</div><h1>Yogesh &amp; Nikita</h1><p>12 December 2026 · Jaipur</p><div class="event"><span>Bharat · 7:00 PM · Barsana Hotel and Resorts</span><span>Wedding · Ganesh Bagh Marriage Hall</span></div></div></header>
 <main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login" class="primary">Organizer sign-in</button><button id="logout" hidden>Sign out</button></div></div>
 <p id="notice" class="notice" role="status">Sign in to manage the guest list.</p>
-<div id="desk" hidden><div class="stats" id="stats"></div><section>
+<section id="accessRequest" class="access-request" hidden aria-labelledby="accessTitle">
+<h2 id="accessTitle">Ask for Guest Desk access</h2>
+<p>You’re signed in. Share this access code with the wedding organizer so they can approve your account.</p>
+<div class="tools"><label for="accessCode">Access code<input id="accessCode" readonly spellcheck="false" autocomplete="off"></label><button class="primary" id="copyAccessCode" type="button">Copy access code</button></div>
+<p id="accessFeedback" role="status">After the organizer approves your account, refresh this page.</p>
+</section><div id="desk" hidden><div class="stats" id="stats"></div><section>
 <div class="tools toolbar"><input id="search" type="search" aria-label="Search guests" placeholder="Search name or phone"><select id="filter" aria-label="Filter by RSVP"><option value="">All responses</option><option>Attending</option><option>Pending</option><option>Declined</option></select><button id="export">Export CSV</button><button class="primary" id="add">+ Add guest</button></div>
 <div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Travel plans</th><th>Notes</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main>
 <dialog id="editor" aria-labelledby="editTitle"><form id="edit">
@@ -156,7 +162,7 @@ async function connect() {
   return connection;
 }
 function switchMode(next) {
-  session++;unsubscribe?.();unsubscribe=null;mode=next;guests=[];$('desk').hidden=!next;render();
+  $('accessRequest').hidden=true;$('accessCode').value='';session++;unsubscribe?.();unsubscribe=null;mode=next;guests=[];$('desk').hidden=!next;render();
   return session;
 }
 async function openOrganizer(api, user, run) {
@@ -164,7 +170,13 @@ async function openOrganizer(api, user, run) {
     $('login').hidden=true;
     const member=await api.getDoc(api.doc(api.db,'organizers',user.uid));
     if(run!==session)return;
-    if(!member.exists()){notice('Organizer access has not been granted for this account. Firebase UID: '+user.uid);return;}
+    if (!member.exists()) {
+      $('accessCode').value = user.uid;
+      $('accessFeedback').textContent = 'After the organizer approves your account, refresh this page.';
+      $('accessRequest').hidden = false;
+      notice('Organizer approval needed.');
+      return;
+    }
     mode='live';$('desk').hidden=false;notice('Loading guest records…');
     unsubscribe=api.onSnapshot(api.collection(api.db,'rsvps'),snap=>{
       guests=snap.docs.map(doc=>({...blank,...doc.data(),id:doc.id})).sort((a,b)=>a.name.localeCompare(b.name));notice('Connected · guest records update live');render();
@@ -178,6 +190,16 @@ $('login').onclick=async()=>{
     const {user}=await api.signInWithPopup(api.auth,new api.GoogleAuthProvider());
     if(run===session) await openOrganizer(api,user,run);
   } catch(error){if(run===session)notice('Could not sign in. '+(error.code||'Check your connection and Firebase setup.'));}
+};
+$('copyAccessCode').onclick = async () => {
+  const input = $('accessCode');
+  try {
+    await navigator.clipboard.writeText(input.value);
+    $('accessFeedback').textContent = 'Copied. Paste the code into a message to the wedding organizer.';
+  } catch {
+    input.focus(); input.select(); input.setSelectionRange(0, input.value.length);
+    $('accessFeedback').textContent = 'The code is selected. Copy it and send it to the wedding organizer.';
+  }
 };
 async function restoreOrganizer() {
   const run=session;

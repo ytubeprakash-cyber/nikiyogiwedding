@@ -13,6 +13,7 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 .edit-heading{padding-bottom:6px}.edit-section{border:1px solid var(--line);border-radius:11px;padding:12px;margin:0;min-width:0}.edit-section legend{padding:0 6px;font-weight:700}.edit-section legend small,label small{font-weight:400}.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.edit-grid input,.edit-grid select{width:100%;min-width:0}.edit-actions{position:sticky;bottom:0;background:var(--surface);padding-top:10px;border-top:1px solid var(--line)}@media(max-width:475px){.edit-grid{grid-template-columns:1fr}}
 .hotel-room{display:table;margin-top:5px;padding:3px 8px;border-radius:6px;background:#eef0ff;color:#34336d;font-size:12px;font-weight:700}
 .access-request{padding:20px;margin:16px 0}.access-request .tools{align-items:end}.access-request label{flex:1 1 240px;min-width:0}.access-request input{width:100%;font-family:ui-monospace,monospace}.access-request p{color:var(--muted)}
+.guest-actions a{display:inline-flex;align-items:center;margin:4px 0 0 6px;padding:7px 10px;border-radius:8px;background:#e1f5eb;color:#17543a;text-decoration:none;font-weight:700}.guest-actions a:hover{background:#ccebdc}@media(max-width:680px){.guest-actions a{display:flex;margin-left:0}}
 </style>
 <header><div class="hero"><div class="brand"><span class="mark" aria-hidden="true">Y N</span> Guest Desk</div><h1>Yogesh &amp; Nikita</h1><p>12 December 2026 · Jaipur</p><div class="event"><span>Bharat · 7:00 PM · Barsana Hotel and Resorts</span><span>Wedding · Ganesh Bagh Marriage Hall</span></div></div></header>
 <main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login" class="primary">Organizer sign-in</button><button id="logout" hidden>Sign out</button></div></div>
@@ -97,6 +98,35 @@ function roomDetails(note) {
   return match ? { number: match[1], note: note.slice(0, match.index) }
     : { number: '', note: note || '' };
 }
+function guestWhatsApp(guest, room) {
+  const raw = (guest.phone || '').trim();
+  const digits = raw.replace(/\D/g, '');
+  const number = /^\d{10}$/.test(digits) && !raw.startsWith('+') ? '91' + digits
+    : /^[1-9]\d{7,14}$/.test(digits) ? digits : '';
+  const travel = document.createElement('div');
+  if (guest.arrival) renderTravel(travel,guest.arrival);
+  const travelLines = [...travel.children].map(line => {
+    line.querySelector('.travel-icon')?.remove();
+    return line.textContent.trim();
+  });
+  const message = [
+    'Hi ' + guest.name + '!',
+    '',
+    '*Yogesh & Nikita’s wedding · 12 December 2026*',
+    'RSVP: ' + guest.status,
+    ...(guest.status === 'Declined' ? [] : ['Party size: ' + guest.count]),
+    ...travelLines,
+    ...(room.number ? ['Hotel room: ' + room.number] : []),
+    '',
+    'Bharat · 7:00 PM IST · Barsana Hotel and Resorts',
+    'https://share.google/IFfoorg7id0feBUPK',
+    'Wedding venue · Ganesh Bagh Marriage Hall',
+    'Iskcon Rd, Ganesh Nagar, Radha Kunj, Mansarovar, Jaipur, Rajasthan 302020',
+    'https://maps.app.goo.gl/J9LmH8taT8CKcEwTA',
+    'Wedding website: https://nikiyogiwedding.vercel.app/'
+  ].join('\n');
+  return 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+}
 function render() {
   const attending = guests.filter(g => g.status === 'Attending');
   const metrics = [['Guest parties',guests.length],['Confirmed seats',attending.reduce((sum,g)=>sum+g.count,0)],['Awaiting reply',guests.filter(g=>g.status==='Pending').length],['Declined',guests.filter(g=>g.status==='Declined').length]];
@@ -127,7 +157,13 @@ function render() {
     });
     const detail=document.createElement('small');detail.textContent=[guest.side,guest.phone].filter(Boolean).join(' · ');row.cells[0].append(detail);
     const badge=document.createElement('span');badge.className='badge '+guest.status;badge.textContent=guest.status;row.cells[1].replaceChildren(badge);
-    const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>openEditor(guest);row.insertCell().append(edit);
+    const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>openEditor(guest);const actions = row.insertCell();
+    actions.className = 'guest-actions';
+    const share = document.createElement('a');
+    share.textContent = 'WhatsApp';
+    share.setAttribute('aria-label','Share wedding details for ' + guest.name + ' on WhatsApp');
+    share.href = guestWhatsApp(guest,room); share.target = '_blank'; share.rel = 'noopener noreferrer';
+    actions.append(edit,share);
   }
 }
 function openEditor(guest) {

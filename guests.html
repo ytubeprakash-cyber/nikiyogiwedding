@@ -68,14 +68,9 @@ $('demo').onclick=()=>{
   guests=[{...blank,id:'demo-a',name:'Aarav Sharma',side:'Yogesh’s guests',status:'Attending',count:3,arrival:'Railway station'},{...blank,id:'demo-b',name:'Meera Rao',side:'Nikita’s guests',count:2,note:'Arriving early'},{...blank,id:'demo-c',name:'Kabir Singh',status:'Declined',count:0}];
   notice('Demo mode. Changes stay on this page.');render();
 };
-$('login').onclick=async()=>{
-  const run=switchMode('');notice('Opening organizer sign-in…');
-  try {
-    const api=await connect();
-    await api.setPersistence(api.auth,api.browserSessionPersistence);
-    const {user}=await api.signInWithPopup(api.auth,new api.GoogleAuthProvider());
-    if(run!==session)return;
+async function openOrganizer(api, user, run) {
     $('logout').hidden=false;
+    $('login').hidden=true;
     const member=await api.getDoc(api.doc(api.db,'organizers',user.uid));
     if(run!==session)return;
     if(!member.exists()){notice('Organizer access has not been granted for this account. Firebase UID: '+user.uid);return;}
@@ -83,9 +78,29 @@ $('login').onclick=async()=>{
     unsubscribe=api.onSnapshot(api.collection(api.db,'rsvps'),snap=>{
       guests=snap.docs.map(doc=>({...blank,...doc.data(),id:doc.id})).sort((a,b)=>a.name.localeCompare(b.name));notice('Connected · guest records update live');render();
     },()=>{switchMode('');notice('Guest records could not be loaded. Check organizer access and Firestore setup.');});
+}
+$('login').onclick=async()=>{
+  const run=switchMode('');notice('Opening organizer sign-in…');
+  try {
+    const api=await connect();
+    await api.setPersistence(api.auth,api.browserSessionPersistence);
+    const {user}=await api.signInWithPopup(api.auth,new api.GoogleAuthProvider());
+    if(run===session) await openOrganizer(api,user,run);
   } catch(error){if(run===session)notice('Could not sign in. '+(error.code||'Check your connection and Firebase setup.'));}
 };
-$('logout').onclick=async()=>{switchMode('');$('logout').hidden=true;notice('Signed out of the guest desk.');try{const api=await connect();await api.signOut(api.auth);}catch{notice('Guest records are hidden. Firebase sign-out could not complete.');}};
+async function restoreOrganizer() {
+  const run=session;
+  try {
+    const api=await connect();
+    await api.auth.authStateReady();
+    const user=api.auth.currentUser;
+    if(run===session && user && !user.isAnonymous) await openOrganizer(api,user,run);
+  } catch {
+    if(run===session) notice('Could not restore your session. Use Organizer sign-in to try again.');
+  }
+}
+restoreOrganizer();
+$('logout').onclick=async()=>{switchMode('');$('logout').hidden=true;$('login').hidden=false;notice('Signed out of the guest desk.');try{const api=await connect();await api.signOut(api.auth);}catch{notice('Guest records are hidden. Firebase sign-out could not complete.');}};
 $('search').oninput=render;$('filter').onchange=render;$('add').onclick=()=>openEditor();
 $('cancel').onclick=()=>$('editor').close();
 async function change(action,data) {

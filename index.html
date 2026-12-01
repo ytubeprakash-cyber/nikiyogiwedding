@@ -1483,8 +1483,24 @@ html:has(.view.is-active .site[data-theme="shubh"]),html:has(.site[data-theme="s
   padding-block:clamp(34px,8svh,96px);gap:16px
 }
 .site[data-theme="shubh"] .sh-hero{padding-block-start:clamp(105px,18svh,170px)}
-.sh-fort-page .sh-theme-panel{--arch-height:clamp(46px,10vw,76px);margin-top:var(--arch-height);border-top:0;border-radius:0 0 24px 24px;padding-block-start:clamp(16px,4vw,30px)}
-.sh-fort-page .sh-theme-panel::before{content:"";position:absolute;pointer-events:none;inset-inline:-4px;bottom:calc(100% - 1px);height:var(--arch-height);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22110%22%20viewBox%3D%220%200%20600%20110%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%20110V94Q1%2076%2035%2072Q43%2049%2094%2054Q109%2030%20168%2037Q185%2014%20246%2016Q279%2015%20300%202Q321%2015%20354%2016Q415%2014%20432%2037Q491%2030%20506%2054Q557%2049%20565%2072Q599%2076%20599%2094V110%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23be873a%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat}
+
+.site[data-theme="shubh"] .sh-fort-page{padding-inline:0;container-type:inline-size;background-color:transparent}
+.site[data-theme="shubh"]{background-color:#382009}
+.sh-fort-page .sh-theme-panel{
+  --arch-height:min(30.85cqw,218px);
+  width:min(89%,630px);margin:var(--arch-height) auto 0;
+  padding:clamp(14px,4vw,28px) clamp(18px,6vw,42px) clamp(24px,6vw,40px);
+  border:1px solid #D99C35;border-top:0;border-radius:0 0 clamp(20px,6vw,56px) clamp(20px,6vw,56px);
+  background:var(--grain),#F9EDD7;background-blend-mode:multiply;
+  box-shadow:inset 0 0 0 3px #F9EDD7,inset 0 0 0 4px #D99C35,0 8px 22px #180d0580
+}
+.sh-fort-page .sh-theme-panel::before{
+  content:"";position:absolute;pointer-events:none;inset-inline:-1px;
+  bottom:calc(100% - 1px);height:var(--arch-height);
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20312%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%20312%20C1%20240%2050%20183%20120%20174%20C140%20105%20226%2079%20300%20100%20C324%2046%20413%2063%20450%204%20C487%2063%20576%2046%20600%20100%20C674%2079%20760%20105%20780%20174%20C850%20183%20899%20240%20899%20312%22%20fill%3D%22%23F9EDD7%22%20stroke%3D%22%23D99C35%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cpath%20d%3D%22M8%20312%20C8%20243%2056%20190%20126%20181%20C147%20112%20229%2088%20305%20109%20C330%2053%20414%2073%20450%2017%20C486%2073%20570%2053%20595%20109%20C671%2088%20753%20112%20774%20181%20C844%20190%20892%20243%20892%20312%22%20fill%3D%22none%22%20stroke%3D%22%23D99C35%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat
+}
+.site[data-theme="shubh"] .sh-fort-page + .sh-close{padding-block:clamp(34px,8svh,96px)}
+
 .site[data-theme="shubh"] .sh-close .sh-lks{pointer-events:none}
 </style>
 </head>
@@ -3738,11 +3754,6 @@ function shubhHTML(s) {
       <div class="sh-ok" id="shOk" role="status"><p id="shOkT"></p><button type="button" class="sh-btn" id="shEdit">Edit response</button></div>
     </form>
     </div>
-  </section>
-
-  <section class="sh-sec sh-count">
-    <h2 class="sh-h rv">${T('Counting down', 'उलटी गिनती')}</h2>
-    <div class="sh-cd rv" data-cd><div><b data-d>00</b><span>${T('Days', 'दिन')}</span></div><div><b data-h>00</b><span>${T('Hours', 'घंटे')}</span></div><div><b data-m>00</b><span>${T('Minutes', 'मिनट')}</span></div><div><b data-s>00</b><span>${T('Seconds', 'सेकंड')}</span></div></div>
   </section>
 
   <footer class="sh-sec sh-close">

@@ -1440,8 +1440,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .sh-art-baraat,.sh-art-dress-mask{position:absolute;pointer-events:none}
 .sh-art-baraat{top:41.9%;left:32.5%;width:35%;height:5.5%;display:grid;place-items:center;background:#f7e8cf;color:#86132c;font:500 clamp(23px,7.1vw,53px)/1 Georgia,serif;letter-spacing:.065em;text-transform:uppercase}
 .sh-art-dress-mask{top:64.4%;left:29.5%;width:43%;height:2.5%;background:#f7e8cf}
-.sh-art-venue-title{position:absolute;top:59.3%;left:25%;width:50%;text-align:center;color:#653516;font:700 clamp(10px,2.2vw,16px)/1 system-ui;letter-spacing:.13em;text-transform:uppercase;pointer-events:none}
-.sh-art-venue-name{position:absolute;top:60.9%;left:29%;width:46%;height:3%;display:grid;place-items:center;background:#f7e8cf;color:#502512;text-align:center;font:650 clamp(10px,2.6vw,21px)/1.1 system-ui;pointer-events:none}
+.sh-wedding-art{container-type:inline-size}
+.sh-art-venue{position:absolute;top:59.7%;left:50%;transform:translateX(-50%);width:55%;height:7.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;text-align:center;pointer-events:none;color:#502512;background:radial-gradient(ellipse,#f7e8cf 72%,#f7e8cf 83%,transparent 100%)}
+.sh-art-venue-title{font:700 clamp(9px,2.45cqw,17px)/1.1 system-ui;letter-spacing:.13em;text-transform:uppercase}
+.sh-art-venue-name{font:600 clamp(12px,3.7cqw,26px)/1.15 Georgia,serif}
 .sh-wedding-art img{display:block;width:100%;height:auto}
 .sh-art-directions,.sh-art-calendar{position:absolute;border-radius:999px}
 .sh-art-directions{left:30%;top:79.4%;width:40%;height:5.4%}
@@ -3682,8 +3684,10 @@ function shubhHTML(s) {
     <span class="sh-art-date-mask" aria-hidden="true"></span>
     <span class="sh-art-baraat" aria-hidden="true">Baraat</span>
     <span class="sh-art-dress-mask" aria-hidden="true"></span>
-    <span class="sh-art-venue-title" aria-hidden="true">Wedding venue</span>
-    <span class="sh-art-venue-name" aria-hidden="true">${venue.name}</span>
+    <div class="sh-art-venue" aria-hidden="true">
+      <span class="sh-art-venue-title">Wedding venue</span>
+      <span class="sh-art-venue-name">${venue.name}</span>
+    </div>
     <a class="sh-art-directions" href="https://maps.app.goo.gl/ndrCj6DesYa6p7ez9" target="_blank" rel="noopener" aria-label="Directions to the wedding venue"></a>
     <div class="sh-cal sh-art-calendar">
       <button type="button" data-calmenu aria-label="Add Baraat to calendar" aria-expanded="false"></button>

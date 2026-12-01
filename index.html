@@ -1432,6 +1432,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .sh-tag { font-family: 'Cinzel', serif; font-size: 18px; letter-spacing: .1em; color: var(--gold2); }
 .sh-diya { width: 70px; } .sh-diya svg { width: 100%; height: auto; display: block; }
 
+#okWa[hidden], #shOkWa[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -1875,15 +1876,20 @@ function captureTravel(form, data) {
 
 async function saveOnlineRsvp(form, messageSelector, data) {
   const message = form.querySelector(messageSelector);
+  const whatsapp = form.querySelector('#okWa, #shOkWa');
+  if (whatsapp) whatsapp.hidden = true;
+  message.textContent = 'Saving your RSVP…';
   try {
     const { onlineRsvpEnabled } = await import('./rsvp-settings.js');
-    if (!onlineRsvpEnabled) return;
+    if (!onlineRsvpEnabled) { message.textContent = 'Online RSVPs are unavailable. You can message the organizer on WhatsApp.'; return; }
     const backend = await import('./rsvp-firebase.js');
     message.textContent = 'Saving your RSVP…';
     await backend.saveRsvp(data);
     message.textContent = 'Your RSVP was saved. You can also send a WhatsApp copy.';
   } catch {
-    message.textContent = 'We couldn’t save your RSVP online. Please send it using the WhatsApp button below.';
+    message.textContent = 'Your RSVP was not saved. Choose Edit response to retry, or send it on WhatsApp for the organizer to enter manually.';
+  } finally {
+    if (whatsapp) whatsapp.hidden = false;
   }
 }
 
@@ -1892,7 +1898,7 @@ const rsvpLinks = (className) => [
   ['Nikita', '917053917865'],
 ].map(([name, phone]) => {
   const message = encodeURIComponent('Hi ' + name + '! I’m replying to your wedding invitation. Name: ');
-  return `<a class="${className}" href="https://wa.me/${phone}?text=${message}" target="_blank" rel="noopener">RSVP to ${name}</a>`;
+  return `<a class="${className}" href="https://wa.me/${phone}?text=${message}" target="_blank" rel="noopener">Message ${name} on WhatsApp</a>`;
 }).join(' ');
 
 const eventVenueLink = (event) => {
@@ -2195,7 +2201,7 @@ function rsvpBlock() { return `    <div class="rsvp">
             <div class="field"><label for="f-count">Guests</label><select id="f-count" name="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div></div>
           ${travelFields('field')}
           <div class="field"><label for="f-msg">A blessing for the couple <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea id="f-msg" name="msg" placeholder="Share a wish or a memory"></textarea></div>
-          <button class="btn btn--solid" type="submit">Send RSVP</button>
+          <button class="btn btn--solid" type="submit">Save RSVP online</button>
         </div>
         <div class="form__ok" role="status"><h3>Thank you</h3><p id="okText">Your RSVP is ready.</p><a class="btn btn--solid" id="okWa" target="_blank" rel="noopener">${I('chat')} Send on WhatsApp</a><button type="button" class="btn btn--ghost" id="okEdit">Edit response</button></div>
       </form>
@@ -3706,7 +3712,7 @@ function shubhHTML(s) {
       <div class="sh-f"><label for="sh-phone">${T('Phone (optional)', 'फ़ोन (वैकल्पिक)')}</label><input id="sh-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></div>
       <div class="sh-f"><label for="sh-msg">${T('A blessing for the couple (optional)', 'नवदंपति के लिए आशीर्वाद (वैकल्पिक)')}</label><textarea id="sh-msg" name="msg" rows="3"></textarea></div>
       <label class="sh-tick"><input type="checkbox" name="public" checked><span>${T('Show my blessing on the blessings wall', 'मेरा संदेश आशीर्वाद-पटल पर दिखाएँ')}</span></label>
-      <button class="sh-send" type="submit">${T('Send RSVP', 'उत्तर भेजें')}</button>
+      <button class="sh-send" type="submit">${T('Save RSVP online', 'उत्तर भेजें')}</button>
       <div class="sh-ok" id="shOk" role="status"><h3>${T('Thank you', 'धन्यवाद')}</h3><p id="shOkT"></p><a class="sh-send" id="shOkWa" target="_blank" rel="noopener">${I('chat')} ${T('Send on WhatsApp', 'व्हाट्सऐप पर भेजें')}</a><button type="button" class="sh-btn" id="shEdit">${T('Edit reply', 'उत्तर बदलें')}</button></div>
     </form>
   </section>

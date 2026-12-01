@@ -3,7 +3,7 @@ import {getAuth, signInAnonymously} from 'https://www.gstatic.com/firebasejs/11.
 import {getFirestore, doc, setDoc, serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 const app = initializeApp({
-  apiKey: 'AIzaSyD-CkmjUa88s8U8syS8hJSWcM9iyHbo',
+  apiKey: 'AIzaSyD-CkmjUa88s8ElU8syS8hJSWcM9iyHbo',
   authDomain: 'yogiwedding-e128d.firebaseapp.com',
   projectId: 'yogiwedding-e128d',
   appId: '1:340708089846:web:eb9a740153123993d471d7'

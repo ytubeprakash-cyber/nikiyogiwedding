@@ -1853,6 +1853,26 @@ function downloadICS() {
 }
 const waUrl = (text) => `https://wa.me/${CONFIG.rsvpWhatsApp}?text=${encodeURIComponent(text)}`;
 
+function travelFields(fieldClass) {
+  return `<div class="${fieldClass}"><label>How are you coming to Jaipur?
+    <select name="travelMode"><option value="">Select an option</option><option>Flight</option><option>Train</option><option>Car</option><option>Bus</option><option>Already in Jaipur</option><option>Other</option></select>
+  </label></div>
+  <div class="${fieldClass}"><label>Arrival in Jaipur (IST)<input type="datetime-local" name="arriveAt" aria-describedby="travel-date-note"></label></div>
+  <div class="${fieldClass}"><label>Departure from Jaipur (IST)<input type="datetime-local" name="leaveAt" aria-describedby="travel-date-note"></label></div>
+  <p id="travel-date-note">Optional. Select 12 December if travelling on the wedding day, or your actual dates if coming earlier or leaving later.</p>`;
+}
+function captureTravel(form, data) {
+  if (data.arriveAt && data.leaveAt && data.leaveAt < data.arriveAt) {
+    toast('Departure must be after arrival.');
+    form.elements.leaveAt.focus();
+    return false;
+  }
+  const format = date => date.replace('T', ' ') + ' IST';
+  data.arrival = [data.travelMode, data.arriveAt && 'Arrive: ' + format(data.arriveAt),
+    data.leaveAt && 'Leave: ' + format(data.leaveAt)].filter(Boolean).join(' · ');
+  return true;
+}
+
 async function saveOnlineRsvp(form, messageSelector, data) {
   const message = form.querySelector(messageSelector);
   try {
@@ -1947,6 +1967,9 @@ function render() {
   if (app.route.type !== 'home' && !GUEST && !store.get('yn-tip', false)) { store.set('yn-tip', true); setTimeout(() => toast('Tip: tap “All designs” (bottom-left) to switch designs'), 1400); }
   const html = document.documentElement; html.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); html.style.scrollBehavior = '';
   window.dispatchEvent(new Event('scroll'));
+  if (app.route.type === 'site' && params.get('rsvp') === '1') {
+    requestAnimationFrame(() => $('#siteView #rsvp')?.scrollIntoView());
+  }
   tick();
 }
 window.addEventListener('hashchange', render);
@@ -2170,8 +2193,7 @@ function rsvpBlock() { return `    <div class="rsvp">
             <label><input type="radio" name="attend" value="Regretfully declines"><span>Regretfully decline</span></label></div></fieldset>
           <div class="field-row"><div class="field"><label for="f-side">You are with</label><select id="f-side" name="side"><option>Groom’s family</option><option>Bride’s family</option><option>Both / friends</option></select></div>
             <div class="field"><label for="f-count">Guests</label><select id="f-count" name="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div></div>
-          <div class="field-row"><div class="field"><label for="f-meal">Meal</label><select id="f-meal" name="meal"><option>Vegetarian</option><option>Jain</option><option>Non-vegetarian</option></select></div>
-            <div class="field"><label for="f-arr">Arrival</label><select id="f-arr" name="arrival"><option>Airport pickup (JAI)</option><option>Railway station pickup</option><option>Driving / local</option></select></div></div>
+          ${travelFields('field')}
           <div class="field"><label for="f-msg">A blessing for the couple <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea id="f-msg" name="msg" placeholder="Share a wish or a memory"></textarea></div>
           <button class="btn btn--solid" type="submit">Send RSVP</button>
         </div>
@@ -2322,9 +2344,10 @@ function renderSite(s) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     if (!d.name.trim()) { $('#f-name').focus(); toast('Please add your name'); return; }
+    if (!captureTravel(form, d)) return;
     store.set('yn-rsvp', d);
     if (d.msg.trim()) { const mine = store.get('yn-bless', []); mine.unshift({ name: d.name, side: d.side, text: d.msg }); store.set('yn-bless', mine.slice(0, 5)); paintWall(); }
-    const text = `RSVP — ${CONFIG.groom} & ${CONFIG.bride}, 12 Dec 2026\nName: ${d.name}\nPhone: ${d.phone || '-'}\nResponse: ${d.attend}\nWith: ${d.side}\nGuests: ${d.count}\nMeal: ${d.meal}\nArrival: ${d.arrival}${d.msg ? `\nBlessing: ${d.msg}` : ''}`;
+    const text = `RSVP — ${CONFIG.groom} & ${CONFIG.bride}, 12 Dec 2026\nName: ${d.name}\nPhone: ${d.phone || '-'}\nResponse: ${d.attend}\nWith: ${d.side}\nGuests: ${d.count}\nTravel: ${d.arrival || "-"}${d.msg ? `\nBlessing: ${d.msg}` : ''}`;
     $('#okText').textContent = d.attend.startsWith('Joy') ? `We can’t wait to celebrate with you, ${d.name.split(' ')[0]}. Tap below to send your RSVP to the family on WhatsApp.` : `We’ll miss you, ${d.name.split(' ')[0]}. Tap below to let the family know.`;
     $('#okWa').href = waUrl(text);
     form.classList.add('is-done');
@@ -2523,7 +2546,7 @@ function lotusHTML(c) {
       <div class="lt__caps">Venue</div><div class="lt__vn">${v.name}</div><p class="lt__addr">${v.address}</p>
       <div class="lt__caps">Travel &amp; stay</div><div class="lt__addr">${travelCopy()}</div>
       <div class="p-actions"><a class="btn btn--ghost btn--sm" href="${v.url}" target="_blank" rel="noopener">Directions</a>
-        <a class="p-btn" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a><button class="p-btn" data-ics>${I('cal')} Save to calendar</button>
+        <a class="p-btn" href="${rsvpSiteLink(c)}">RSVP online</a><a class="p-btn" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a><button class="p-btn" data-ics>${I('cal')} Save to calendar</button>
         ${rsvpLinks('p-btn')}</div>
       <p class="p-reply">Kindly respond by ${CONFIG.rsvpBy}</p><div class="p-sign">with love, Yogesh &amp; Nikita</div>
     </section>
@@ -2534,6 +2557,7 @@ function lotusHTML(c) {
    ========================================================================= */
 const CARD_SITE = { painted_letter: 'editorial', lotus_diya: 'rajwada', velvet_haveli: 'rajwada', gold_foil: 'sheeshmahal', story_reel: 'editorial', emerald_gatefold: 'thread', mehendi: 'thread', diya: 'sheeshmahal' };
 const CARD_VARS = ['stage', 'paper', 'ink', 'muted', 'accent', 'line', 'env', 'env2', 'seal', 'door', 'panel', 'hint', 'fd', 'fs', 'script'];
+const rsvpSiteLink = c => `${location.pathname}?guest=1&rsvp=1#/site/${CARD_SITE[c.id] || ACTIVE_SITES[0].id}`;
 const siteLinkFor = (c) => `${location.pathname}${GUEST ? '?guest=1' : ''}#/site/${CARD_SITE[c.id] || ACTIVE_SITES[0].id}`;
 
 function paperHTML(c) {
@@ -2555,7 +2579,7 @@ function paperHTML(c) {
     <div class="p-small">Travel &amp; stay</div>
     <div class="p-parents">${travelCopy()}</div>
     <div class="p-actions">
-      <a class="p-btn p-btn--solid" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>
+      <a class="p-btn p-btn--solid" href="${rsvpSiteLink(c)}">RSVP online</a><a class="p-btn p-btn--solid" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>
       <a class="btn btn--ghost btn--sm" href="${v.url}" target="_blank" rel="noopener">Directions</a>
       <button class="p-btn" data-ics>${I('cal')} Save to calendar</button>
       ${rsvpLinks('p-btn')}
@@ -3190,7 +3214,7 @@ function storiesHTML(c) {
     { bg: '<span class="sl-bok"></span>', html: `<div class="sl-k sl-f" style="--d:.05s">One day · Bharat</div><div class="sl-list">${ev}</div>` },
     { bg: '<span class="sl-bok"></span>', html: `<h2 class="sl-t sl-t--sm">Travel &amp; stay</h2><div class="sl-p">${travelCopy()}</div>` },
     { bg: ILL.mandap(), cls: 'kb dim', html: `<div class="sl-k sl-f" style="--d:.1s">See you in Jaipur</div><h2 class="sl-t sl-t--sm"><span class="w" style="--o:.2s">${VENUES.hawa.name}</span></h2><p class='sl-p'>${VENUES.hawa.address}</p><a class='p-btn' href='${VENUES.hawa.url}'>Directions</a><p class="sl-p sl-f" style="--d:.7s">Kindly respond by ${CONFIG.rsvpBy}</p>
-      <div class="p-actions sl-f" style="--d:.95s"><a class="p-btn p-btn--solid" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>${rsvpLinks('p-btn')}<button class="p-btn" data-ics>${I('cal')} Save to calendar</button></div>` },
+      <div class="p-actions sl-f" style="--d:.95s"><a class="p-btn p-btn--solid" href="${rsvpSiteLink(c)}">RSVP online</a><a class="p-btn p-btn--solid" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>${rsvpLinks('p-btn')}<button class="p-btn" data-ics>${I('cal')} Save to calendar</button></div>` },
   ];
   return `<div class="stories" id="stories"><div class="stories__bars">${slides.map(() => '<i><b></b></i>').join('')}</div>
     <div class="stories__head"><img src="${P()}" alt=""><b>${CONFIG.groom.toLowerCase()}.weds.${CONFIG.bride.toLowerCase()}</b><span>· Jaipur</span></div>
@@ -3460,7 +3484,7 @@ function paintedPageHTML(c) {
       <div class="pt-wreath" data-rv>${PAINT.wreath()}<div class="pt-wreath__t"><h2 class="pt-script">With Love</h2><p>Your presence is our greatest gift.<br>Kindly reply by ${CONFIG.rsvpBy}.</p></div></div>
       <div class="pt-btns pt-btns--col" data-rv>
         ${rsvpLinks('pt-btn solid')}
-        <a class="pt-btn" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>
+        <a class="pt-btn" href="${rsvpSiteLink(c)}">RSVP online</a><a class="pt-btn" href="${siteLinkFor(c)}">${I('globe')} Wedding website</a>
         <button class="pt-btn" data-ics>${I('cal')} Save to calendar</button>
       </div>
     </section>
@@ -3678,6 +3702,7 @@ function shubhHTML(s) {
         <label><input type="checkbox" value="All" data-all checked><span>${T('All', 'सभी')}</span></label>
         ${EVENTS.map((e) => `<label><input type="checkbox" name="events" value="${e.name}" checked><span>${T(e.name, e.hi)}</span></label>`).join('')}</div></fieldset>
       <div class="sh-f"><span class="sh-lbl">${T('Number of guests', 'अतिथियों की संख्या')}</span><div class="sh-step"><button type="button" data-step="-1" aria-label="Fewer guests">−</button><output id="shCount">2</output><button type="button" data-step="1" aria-label="More guests">+</button></div></div>
+      ${travelFields('sh-f')}
       <div class="sh-f"><label for="sh-phone">${T('Phone (optional)', 'फ़ोन (वैकल्पिक)')}</label><input id="sh-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></div>
       <div class="sh-f"><label for="sh-msg">${T('A blessing for the couple (optional)', 'नवदंपति के लिए आशीर्वाद (वैकल्पिक)')}</label><textarea id="sh-msg" name="msg" rows="3"></textarea></div>
       <label class="sh-tick"><input type="checkbox" name="public" checked><span>${T('Show my blessing on the blessings wall', 'मेरा संदेश आशीर्वाद-पटल पर दिखाएँ')}</span></label>
@@ -3761,9 +3786,10 @@ function initShubh(root) {
     e.preventDefault(); const d = Object.fromEntries(new FormData(form)); d.events = evs.filter((c) => c.checked).map((c) => c.value);
     if (!d.name.trim()) { $('#sh-name', form).focus(); toast(lang === 'hi' ? 'कृपया अपना नाम लिखें' : 'Please add your name'); return; }
     if (d.attend.startsWith('Joy') && !d.events.length) { toast(lang === 'hi' ? 'कम से कम एक उत्सव चुनें' : 'Choose at least one celebration'); return; }
+    if (!captureTravel(form, d)) return;
     store.set('yn-rsvp', { ...d, guests: n });
     if (d.msg.trim() && d.public) { const mine = store.get('yn-bless', []); mine.unshift({ name: d.name, side: d.side, text: d.msg }); store.set('yn-bless', mine.slice(0, 8)); paintWall(); }
-    const text = `RSVP — ${CONFIG.groom} & ${CONFIG.bride}, 12 Dec 2026\nName: ${d.name}\nInvited by: ${d.side}\nResponse: ${d.attend}\nEvents: ${d.attend.startsWith('Joy') ? (d.events.length === EVENTS.length ? 'All' : d.events.join(', ')) : '-'}\nGuests: ${n}\nPhone: ${d.phone || '-'}${d.msg ? `\nBlessing: ${d.msg}` : ''}`;
+    const text = `RSVP — ${CONFIG.groom} & ${CONFIG.bride}, 12 Dec 2026\nName: ${d.name}\nInvited by: ${d.side}\nResponse: ${d.attend}\nEvents: ${d.attend.startsWith('Joy') ? (d.events.length === EVENTS.length ? 'All' : d.events.join(', ')) : '-'}\nGuests: ${n}\nTravel: ${d.arrival || '-'}\nPhone: ${d.phone || '-'}${d.msg ? `\nBlessing: ${d.msg}` : ''}`;
     const first = d.name.split(' ')[0];
     $('#shOkT', form).textContent = lang === 'hi' ? (d.attend.startsWith('Joy') ? `${first} जी, आपके आने की प्रतीक्षा रहेगी। नीचे टैप करके परिवार को व्हाट्सऐप पर उत्तर भेजें।` : `${first} जी, आपकी कमी खलेगी। परिवार को सूचित करने के लिए नीचे टैप करें।`)
       : (d.attend.startsWith('Joy') ? `We can’t wait to celebrate with you, ${first}. Tap below to send your reply to the family on WhatsApp.` : `We’ll miss you, ${first}. Tap below to let the family know.`);

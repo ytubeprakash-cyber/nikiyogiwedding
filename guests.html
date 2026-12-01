@@ -9,11 +9,11 @@
 <p id="notice" role="status">Sign in to manage real guest records, or try the dashboard with sample data.</p>
 <div id="desk" hidden><div class="stats" id="stats"></div><section>
 <div class="tools"><input id="search" type="search" aria-label="Search guests" placeholder="Search name or phone"><select id="filter" aria-label="Filter by RSVP"><option value="">All responses</option><option>Attending</option><option>Pending</option><option>Declined</option></select><button id="export">Export CSV</button><button class="primary" id="add">Add guest</button></div>
-<div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Meal / arrival</th><th>Notes</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main>
-<dialog id="editor"><form id="edit"><h2 id="editTitle">Guest details</h2><label>Name<input name="name" required maxlength="120"></label><label>Phone<input name="phone" maxlength="40" type="tel"></label><label>Family / group<input name="side" maxlength="80"></label><label>Response<select name="status"><option>Pending</option><option>Attending</option><option>Declined</option></select></label><label>Party size<input name="count" type="number" min="0" max="99" required></label><label>Meal<input name="meal" maxlength="80"></label><label>Arrival / accommodation<input name="arrival" maxlength="120"></label><label>Notes<textarea name="note" maxlength="1000"></textarea></label><div class="tools"><button class="primary">Save guest</button><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete guest</button></div></form></dialog>
+<div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Travel plans</th><th>Notes</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main>
+<dialog id="editor"><form id="edit"><h2 id="editTitle">Guest details</h2><label>Name<input name="name" required maxlength="120"></label><label>Phone<input name="phone" maxlength="40" type="tel"></label><label>Family / group<input name="side" maxlength="80"></label><label>Response<select name="status"><option>Pending</option><option>Attending</option><option>Declined</option></select></label><label>Party size<input name="count" type="number" min="0" max="99" required></label><label>Travel mode, arrival and departure (IST)<input name="arrival" maxlength="120"></label><label>Notes<textarea name="note" maxlength="1000"></textarea></label><div class="tools"><button class="primary">Save guest</button><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete guest</button></div></form></dialog>
 <script type="module">
 const $ = id => document.getElementById(id);
-const fields = ['name','phone','side','status','count','meal','arrival','note'];
+const fields = ['name','phone','side','status','count','arrival','note'];
 const blank = {name:'',phone:'',side:'',status:'Pending',count:1,meal:'',arrival:'',note:''};
 let guests = [], mode = '', editing = '', unsubscribe, connection, session = 0;
 const notice = value => { $('notice').textContent = value; };
@@ -34,7 +34,7 @@ function render() {
   if (!rows.length) {const cell=$('rows').insertRow().insertCell();cell.colSpan=6;cell.textContent='No guests match this view.';}
   for(const guest of rows) {
     const row=$('rows').insertRow();
-    const values=[guest.name,guest.status,guest.count,[guest.meal,guest.arrival].filter(Boolean).join(' · '),guest.note];
+    const values=[guest.name,guest.status,guest.count,guest.arrival,guest.note];
     for(const value of values) row.insertCell().textContent=value;
     const detail=document.createElement('small');detail.textContent=[guest.side,guest.phone].filter(Boolean).join(' · ');row.cells[0].append(detail);
     const badge=document.createElement('span');badge.className='badge '+guest.status;badge.textContent=guest.status;row.cells[1].replaceChildren(badge);
@@ -60,7 +60,7 @@ function switchMode(next) {
 }
 $('demo').onclick=()=>{
   switchMode('demo');
-  guests=[{...blank,id:'demo-a',name:'Aarav Sharma',side:'Yogesh’s guests',status:'Attending',count:3,meal:'Vegetarian',arrival:'Railway station'},{...blank,id:'demo-b',name:'Meera Rao',side:'Nikita’s guests',count:2,note:'Arriving early'},{...blank,id:'demo-c',name:'Kabir Singh',status:'Declined',count:0}];
+  guests=[{...blank,id:'demo-a',name:'Aarav Sharma',side:'Yogesh’s guests',status:'Attending',count:3,arrival:'Railway station'},{...blank,id:'demo-b',name:'Meera Rao',side:'Nikita’s guests',count:2,note:'Arriving early'},{...blank,id:'demo-c',name:'Kabir Singh',status:'Declined',count:0}];
   notice('Demo mode. Changes stay on this page.');render();
 };
 $('login').onclick=async()=>{
@@ -92,7 +92,7 @@ async function change(action,data) {
       guests=guests.filter(g=>g.id!==id);if(action!=='delete')guests.push({...data,id});render();
     } else {
       const api=await connect(), ref=api.doc(api.db,'rsvps',id);
-      if(action==='delete')await api.deleteDoc(ref);else await api.setDoc(ref,{...data,updatedAt:api.serverTimestamp()});
+      if(action==='delete')await api.deleteDoc(ref);else await api.setDoc(ref,{...data,meal:"",updatedAt:api.serverTimestamp()});
     }
     $('editor').close();
   } catch(error){alert('Unable to save the change. '+(error.code||'Please try again.'));}

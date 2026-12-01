@@ -1,1 +1,1 @@
-export const onlineRsvpEnabled = false;
+export const onlineRsvpEnabled = true;

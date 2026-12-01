@@ -1441,6 +1441,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .sh-art-baraat{top:41.9%;left:32.5%;width:35%;height:5.5%;display:grid;place-items:center;background:#f7e8cf;color:#86132c;font:500 clamp(23px,7.1vw,53px)/1 Georgia,serif;letter-spacing:.065em;text-transform:uppercase}
 .sh-art-dress-mask{top:64.4%;left:29.5%;width:43%;height:2.5%;background:#f7e8cf}
 .sh-art-venue-title{position:absolute;top:59.3%;left:25%;width:50%;text-align:center;color:#653516;font:700 clamp(10px,2.2vw,16px)/1 system-ui;letter-spacing:.13em;text-transform:uppercase;pointer-events:none}
+.sh-art-venue-name{position:absolute;top:60.9%;left:29%;width:46%;height:3%;display:grid;place-items:center;background:#f7e8cf;color:#502512;text-align:center;font:650 clamp(10px,2.6vw,21px)/1.1 system-ui;pointer-events:none}
 .sh-wedding-art img{display:block;width:100%;height:auto}
 .sh-art-directions,.sh-art-calendar{position:absolute;border-radius:999px}
 .sh-art-directions{left:30%;top:79.4%;width:40%;height:5.4%}
@@ -1520,8 +1521,8 @@ const VENUES = {
   hawa: { name: 'Ganesh Bagh Marriage Hall', area: 'Mansarovar, Jaipur',
     address: 'Iskcon Rd, Ganesh Nagar, Radha kunj, Mansarovar, Jaipur, Rajasthan 302020',
     role: 'Main wedding venue', note: '', drive: '', url: 'https://maps.app.goo.gl/J9LmH8taT8CKcEwTA' },
-  barsana: { name: 'Barsana Hotel and Resorts', area: 'Barsana Hotel and Resorts',
-    address: '', role: 'Baraat gathering', note: '', drive: '', url: 'https://share.google/IFfoorg7id0feBUPK' },
+  barsana: { name: 'Shree Ganesh Paradise', area: 'Shree Ganesh Paradise',
+    address: '', role: 'Baraat gathering', note: '', drive: '', url: 'https://share.google/RB92IhqkgQQEn8sw9' },
 };
 
 const EVENTS = [
@@ -2271,7 +2272,7 @@ function siteHTML(s) {
     ${storyHTML(s)}</div></section>
 
   ${L.ev === 'sky' ? `<section class="sec sec--alt" style="padding-bottom:clamp(40px,6vw,64px)"><div class="wrap">${head('events', CONFIG.dateLong, 'A day in six skies', 'From the morning haldi to the midnight vidaai — scroll through the day.')}</div></section>${skyHTML()}<section class="sec sec--alt" style="padding:48px 0"><div class="wrap" style="text-align:center"><button class="btn btn--ghost" data-ics>${I('cal')} Add all events to your calendar</button></div></section>`
-  : `<section class="sec sec--alt" id="events"><div class="wrap">${head('events', CONFIG.dateLong, s.hero === 'pass' ? 'Departures' : 'The celebrations', s.hero === 'pass' ? 'Baraat begins at Barsana Hotel and Resorts.' : 'Baraat begins at Barsana Hotel and Resorts.')}
+  : `<section class="sec sec--alt" id="events"><div class="wrap">${head('events', CONFIG.dateLong, s.hero === 'pass' ? 'Departures' : 'The celebrations', s.hero === 'pass' ? 'Baraat begins at Shree Ganesh Paradise.' : 'Baraat begins at Barsana Hotel and Resorts.')}
     ${eventsHTML(s)}
     <div style="text-align:center;margin-top:40px" class="rv"><button class="btn btn--ghost" data-ics>${I('cal')} Add all events to your calendar</button></div></div></section>`}
 
@@ -3675,6 +3676,7 @@ function shubhHTML(s) {
     <span class="sh-art-baraat" aria-hidden="true">Baraat</span>
     <span class="sh-art-dress-mask" aria-hidden="true"></span>
     <span class="sh-art-venue-title" aria-hidden="true">Wedding venue</span>
+    <span class="sh-art-venue-name" aria-hidden="true">${venue.name}</span>
     <a class="sh-art-directions" href="https://share.google/RB92IhqkgQQEn8sw9" target="_blank" rel="noopener" aria-label="Directions to the wedding venue"></a>
     <div class="sh-cal sh-art-calendar">
       <button type="button" data-calmenu aria-label="Add Baraat to calendar" aria-expanded="false"></button>

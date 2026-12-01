@@ -1886,8 +1886,13 @@ async function saveOnlineRsvp(form, messageSelector, data) {
     message.textContent = 'Saving your RSVP…';
     await backend.saveRsvp(data);
     message.textContent = 'Your RSVP was saved. You can also send a WhatsApp copy.';
-  } catch {
-    message.textContent = 'Your RSVP was not saved. Choose Edit response to retry, or send it on WhatsApp for the organizer to enter manually.';
+  } catch (error) {
+    const code = typeof error?.code === 'string' ? error.code : 'network-or-script-error';
+    const hint = code === 'auth/operation-not-allowed'
+      ? ' Guest sign-in is disabled in Firebase.'
+      : code === 'permission-denied' ? ' Firestore denied the write.' : '';
+    message.textContent = 'Your RSVP was not saved.' + hint + ' Error: ' + code + '. Choose Edit response to retry or send it on WhatsApp for manual entry.';
+
   } finally {
     if (whatsapp) whatsapp.hidden = false;
   }

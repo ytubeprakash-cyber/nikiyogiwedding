@@ -13,7 +13,7 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 .edit-heading{padding-bottom:6px}.edit-section{border:1px solid var(--line);border-radius:11px;padding:12px;margin:0;min-width:0}.edit-section legend{padding:0 6px;font-weight:700}.edit-section legend small,label small{font-weight:400}.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.edit-grid input,.edit-grid select{width:100%;min-width:0}.edit-actions{position:sticky;bottom:0;background:var(--surface);padding-top:10px;border-top:1px solid var(--line)}@media(max-width:475px){.edit-grid{grid-template-columns:1fr}}
 .hotel-room{display:table;margin-top:5px;padding:3px 8px;border-radius:6px;background:#eef0ff;color:#34336d;font-size:12px;font-weight:700}
 .access-request{padding:20px;margin:16px 0}.access-request .tools{align-items:end}.access-request label{flex:1 1 240px;min-width:0}.access-request input{width:100%;font-family:ui-monospace,monospace}.access-request p{color:var(--muted)}
-.guest-actions a{display:inline-flex;align-items:center;margin:4px 0 0 6px;padding:7px 10px;border-radius:8px;background:#e1f5eb;color:#17543a;text-decoration:none;font-weight:700}.guest-actions a:hover{background:#ccebdc}@media(max-width:680px){.guest-actions a{display:flex;margin-left:0}}
+.guest-actions a{display:inline-flex;align-items:center;gap:5px;margin:4px 0 0 6px;padding:7px 10px;border-radius:8px;background:#e1f5eb;color:#17543a;text-decoration:none;font-weight:700}.guest-actions a:hover{background:#ccebdc}@media(max-width:680px){.guest-actions a{display:flex;margin-left:0}}
 </style>
 <header><div class="hero"><div class="brand"><span class="mark" aria-hidden="true">Y N</span> Guest Desk</div><h1>Yogesh &amp; Nikita</h1><p>12 December 2026 · Jaipur</p><div class="event"><span>Bharat · 7:00 PM · Barsana Hotel and Resorts</span><span>Wedding · Ganesh Bagh Marriage Hall</span></div></div></header>
 <main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login" class="primary">Organizer sign-in</button><button id="logout" hidden>Sign out</button></div></div>
@@ -99,10 +99,6 @@ function roomDetails(note) {
     : { number: '', note: note || '' };
 }
 function guestWhatsApp(guest, room) {
-  const raw = (guest.phone || '').trim();
-  const digits = raw.replace(/\D/g, '');
-  const number = /^\d{10}$/.test(digits) && !raw.startsWith('+') ? '91' + digits
-    : /^[1-9]\d{7,14}$/.test(digits) ? digits : '';
   const travel = document.createElement('div');
   if (guest.arrival) renderTravel(travel,guest.arrival);
   const travelLines = [...travel.children].map(line => {
@@ -110,7 +106,7 @@ function guestWhatsApp(guest, room) {
     return line.textContent.trim();
   });
   const message = [
-    'Hi ' + guest.name + '!',
+    '*Guest details · ' + guest.name + '*' ,
     '',
     '*Yogesh & Nikita’s wedding · 12 December 2026*',
     'RSVP: ' + guest.status,
@@ -125,7 +121,7 @@ function guestWhatsApp(guest, room) {
     'https://maps.app.goo.gl/J9LmH8taT8CKcEwTA',
     'Wedding website: https://nikiyogiwedding.vercel.app/'
   ].join('\n');
-  return 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+  return 'https://wa.me/?text=' + encodeURIComponent(message);
 }
 function render() {
   const attending = guests.filter(g => g.status === 'Attending');
@@ -160,7 +156,8 @@ function render() {
     const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>openEditor(guest);const actions = row.insertCell();
     actions.className = 'guest-actions';
     const share = document.createElement('a');
-    share.textContent = 'WhatsApp';
+    share.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.4l-4.2 1.1 1.1-4.1a8.5 8.5 0 1 1 15.8-4.4Z"/><path d="M9 8.2c-.8.2-1 1-.7 1.9.6 2 2.2 3.6 4.3 4.4.9.3 1.8.2 2.2-.6l.3-.7-2.1-1-.7.8c-1.2-.5-2-1.3-2.5-2.5l.7-.7-1-2Z" stroke-linejoin="round"/></svg><span>Share</span>';
+    share.title = 'Share via WhatsApp';
     share.setAttribute('aria-label','Share wedding details for ' + guest.name + ' on WhatsApp');
     share.href = guestWhatsApp(guest,room); share.target = '_blank'; share.rel = 'noopener noreferrer';
     actions.append(edit,share);

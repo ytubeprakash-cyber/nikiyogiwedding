@@ -1295,8 +1295,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .sh-gate { position: fixed; inset: 0; z-index: 75; display: grid; place-items: center; overflow: hidden; }
 .sh-gate__half { position: absolute; top: 0; bottom: 0; width: 50.5%; background: radial-gradient(140% 90% at 100% 50%, #3d2712, #1d1206 70%); }
 .sh-gate__half::before { content: ''; position: absolute; inset: 0; background-image: var(--pat); opacity: .9; }
-.sh-gate__half.l { left: 0; box-shadow: inset -2px 0 0 var(--gold), inset -8px 0 0 rgba(212,166,74,.25); }
-.sh-gate__half.r { right: 0; background: radial-gradient(140% 90% at 0% 50%, #3d2712, #1d1206 70%); box-shadow: inset 2px 0 0 var(--gold), inset 8px 0 0 rgba(212,166,74,.25); }
+.sh-gate__half.l { left: 0; box-shadow: inset -1px 0 0 rgba(212,166,74,.26); }
+.sh-gate__half.r { right: 0; background: radial-gradient(140% 90% at 0% 50%, #3d2712, #1d1206 70%); box-shadow: inset 1px 0 0 rgba(212,166,74,.26); }
 .sh-gate__lk { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; padding: 0 4%; pointer-events: none; }
 .sh-gate__lk span, .sh-lks span { display: block; transform-origin: 50% 0; animation: swing 3.6s ease-in-out infinite; animation-delay: var(--d); }
 .lk { width: 20px; height: auto; display: block; filter: drop-shadow(0 4px 4px rgba(0,0,0,.4)); }
@@ -3657,7 +3657,6 @@ function shubhHTML(s) {
       <p class="sh-shloka rv">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
       <div class="sh-k rv">You are invited to the wedding of</div>
       <h1 class="sh-names rv"><span>${T(CONFIG.groom, CONFIG.groomHi)}</span><em>&amp;</em><span>${T(CONFIG.bride, CONFIG.brideHi)}</span></h1>
-      <div class="sh-date rv">12 · 12 · 2026</div>
       <p class="sh-day rv">${T('Saturday · 12 December 2026 · Jaipur', 'शनिवार · 12 दिसंबर 2026 · Jaipur')}</p>
       <a class="sh-scroll rv" href="#ganesh" data-jump>${T('Scroll', 'नीचे देखें')}<i></i></a>
     </div>

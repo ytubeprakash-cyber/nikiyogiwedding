@@ -49,6 +49,16 @@ main{max-width:none;margin-left:210px;padding:clamp(18px,3vw,42px)}
 @media(max-width:680px){.guest-avatar{width:36px;height:36px}.guest-identity{gap:8px}}
 .guest-avatar{font:26px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:0;box-shadow:inset 0 1px 2px #fff9,0 2px 5px #673b251c}
 @media(max-width:680px){.guest-avatar{font-size:23px}}
+
+#roomPlanner{margin-top:24px;background:#fff;border:1px solid #eadde0;border-radius:16px;padding:clamp(15px,3vw,28px)}
+#roomPlanner h2,#roomPlanner h3{margin:0}
+#roomPlanner p{color:var(--muted);margin:6px 0 14px}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;align-items:start}
+.room-bin{padding:14px;border:1px solid #ead9cf;border-radius:12px;background:#fffaf4;min-width:0}
+.room-bin.drag-over{outline:3px solid #983a5a}
+.room-chip{display:grid;grid-template-columns:auto 1fr;gap:6px 9px;align-items:center;background:white;padding:9px;margin:8px 0;border:1px solid #eadfe2;border-radius:9px;cursor:grab}
+.room-chip strong{overflow-wrap:anywhere}.room-chip select{grid-column:1/-1;min-height:36px;width:100%}
+.room-bin>button{margin-top:8px}.room-bin small{display:block;color:var(--muted)}
 </style>
 <aside class="desk-sidebar" aria-label="Guest Desk navigation">
 <a class="desk-brand" href="/guests"><span>YN</span> Guest Desk</a>
@@ -72,7 +82,8 @@ main{max-width:none;margin-left:210px;padding:clamp(18px,3vw,42px)}
 </div>
 <section id="guestList"><div class="desk-list-title"><h2>Guest list</h2><span id="resultCount"></span></div>
 <div class="tools toolbar"><input id="search" type="search" aria-label="Search guests" placeholder="Search name, phone or room"><select id="filter" aria-label="Filter by RSVP"><option value="">All responses</option><option>Attending</option><option>Pending</option><option>Declined</option></select><button id="export">Export CSV</button><button class="primary" id="add">+ Add guest</button></div>
-<div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Room / earlier travel</th><th>RSVP note</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main>
+<div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Room / earlier travel</th><th>RSVP note</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="roomPlanner"><h2>Hotel room planner</h2><p>Drag a guest party into a room or use its move menu. Hotel room numbers can be entered later.</p><div id="roomGrid" class="room-grid"></div><p id="roomFeedback" role="status"></p></section></div></main>
 <dialog id="editor" aria-labelledby="editTitle"><form id="edit">
 <div class="edit-heading"><h2 id="editTitle">Guest details</h2><small>Add an RSVP or record a guest who hasn’t replied yet.</small></div>
 <fieldset class="edit-section"><legend>Guest &amp; RSVP</legend><div class="edit-grid">
@@ -139,7 +150,7 @@ function renderTravel(cell, value) {
     cell.append(line);
   }
 }
-function roomDetails(note) {
+function parseHotelNumber(note) {
   const match = /(?:^|\n)Hotel room: ([^\r\n]{1,32})$/.exec(note || '');
   return match ? { number: match[1], note: note.slice(0, match.index) }
     : { number: '', note: note || '' };
@@ -188,7 +199,73 @@ function guestAvatar(guest) {
   icon.textContent = guestAnimals[hash % guestAnimals.length];
   return icon;
 }
+
+function roomDetails(note) {
+  const room = parseHotelNumber(note);
+  const match = /(?:^|\n)Room plan: Room ([1-9]\d{0,8})$/.exec(room.note);
+  return {...room, plan: match ? Number(match[1]) : 0, note: match ? room.note.slice(0,match.index) : room.note};
+}
+function hotelNote(note, number, plan) {
+  return [note, plan && 'Room plan: Room ' + plan, number && 'Hotel room: ' + number].filter(Boolean).join('\n');
+}
+const roomLabel = plan => plan ? 'Room ' + plan : 'Unassigned';
+async function moveParty(id, plan) {
+  if (mode !== 'live' || !guests.some(g=>g.id===id)) return;
+  try {
+    const api = await connect(), ref = api.doc(api.db,'rsvps',id);
+    await api.runTransaction(api.db, async tx => {
+      const snap = await tx.get(ref);
+      if (!snap.exists()) throw Error('This guest has been removed.');
+      const room = roomDetails(snap.data().note);
+      const note = hotelNote(room.note,room.number,plan);
+      if (note.length > 1000) throw Error('Shorten the guest note before assigning a room.');
+      tx.update(ref,{note,updatedAt:api.serverTimestamp()});
+    });
+    $('roomFeedback').textContent = 'Saved · ' + roomLabel(plan);
+  } catch (error) { $('roomFeedback').textContent = 'Room change could not be saved. ' + error.message; }
+}
+let editorPlan = 0;
+function renderRooms() {
+  const groups = new Map([[0,[]],[1,[]],[2,[]]]);
+  for (const guest of guests) {
+    const plan = roomDetails(guest.note).plan;
+    if (!groups.has(plan)) groups.set(plan,[]);
+    groups.get(plan).push(guest);
+  }
+  let next = 3;
+  while (groups.has(next)) next++;
+  groups.set(next,[]);
+  const plans = [...groups.keys()].sort((a,b)=>a-b);
+  const bins = plans.map(plan=>{
+    const bin = document.createElement('section');
+    bin.className='room-bin';
+    const heading=document.createElement('h3'), total=document.createElement('small');
+    heading.textContent=roomLabel(plan);
+    const parties=groups.get(plan), people=parties.reduce((n,g)=>n+Number(g.count||0),0);
+    total.textContent=parties.length+' '+(parties.length===1?'party':'parties')+' · '+people+' '+(people===1?'guest':'guests');
+    bin.append(heading,total);
+    for (const guest of parties) {
+      const chip=document.createElement('div'), name=document.createElement('strong'), move=document.createElement('select');
+      chip.className='room-chip'; chip.draggable=true;
+      chip.ondragstart=e=>{e.dataTransfer.setData('text/guest-id',guest.id);e.dataTransfer.effectAllowed='move';};
+      name.textContent=guest.name+' · '+guest.count;
+      move.setAttribute('aria-label','Move '+guest.name+' to room');
+      move.add(new Option('Move to…','',true,true)); move.options[0].disabled=true;
+      for (const dest of plans.filter(n=>n!==plan)) move.add(new Option(roomLabel(dest),String(dest)));
+      move.onchange=()=>{const dest=Number(move.value);move.selectedIndex=0;moveParty(guest.id,dest);};
+      chip.append(guestAvatar(guest),name,move); bin.append(chip);
+    }
+    bin.ondragover=e=>{if(e.dataTransfer.types.includes('text/guest-id')){e.preventDefault();bin.classList.add('drag-over');}};
+    bin.ondragleave=e=>{if(!bin.contains(e.relatedTarget))bin.classList.remove('drag-over');};
+    bin.ondrop=e=>{e.preventDefault();bin.classList.remove('drag-over');moveParty(e.dataTransfer.getData('text/guest-id'),plan);};
+    const add=document.createElement('button');add.type='button';add.textContent='+ Add guest';add.setAttribute('aria-label','Add guest to '+roomLabel(plan));add.onclick=()=>openEditor(null,plan);bin.append(add);
+    return bin;
+  });
+  $('roomGrid').replaceChildren(...bins);
+}
+
 function render() {
+  renderRooms();
   const attending = guests.filter(g => g.status === 'Attending');
   const metrics = [['Confirmed parties',attending.length],['Confirmed seats',attending.reduce((sum,g)=>sum+g.count,0)],['Awaiting reply',guests.filter(g=>g.status==='Pending').length],['Declined',guests.filter(g=>g.status==='Declined').length]];
   const pending = guests.filter(g => g.status === 'Pending').length;
@@ -256,7 +333,8 @@ function render() {
     actions.append(edit,share);
   }
 }
-function openEditor(guest) {
+function openEditor(guest, plan = 0) {
+  editorPlan = guest ? roomDetails(guest.note).plan : plan;
   editing=guest?.id||'';$('editTitle').textContent=editing?'Edit guest':'Add guest';$('remove').hidden=!editing;
   for(const key of fields) $('edit').elements.namedItem(key).value=guest?.[key]??blank[key];
   const form = $('edit'), inputs = form.elements;
@@ -350,7 +428,16 @@ async function change(action,data) {
   const controls=[...$('edit').querySelectorAll('button')];controls.forEach(b=>b.disabled=true);
   try{
     const api=await connect(), ref=api.doc(api.db,'rsvps',id);
-    if(action==='delete')await api.deleteDoc(ref);else await api.setDoc(ref,{...data,meal:"",updatedAt:api.serverTimestamp()});
+    if(action==='delete')await api.deleteDoc(ref);else if (editing) {
+      await api.runTransaction(api.db, async tx=>{
+        const snap=await tx.get(ref);
+        if(!snap.exists()) throw Error('Guest removed');
+        const room=roomDetails(data.note);
+        const note=hotelNote(room.note,room.number,roomDetails(snap.data().note).plan);
+        if(note.length>1000) throw Error('Note too long');
+        tx.update(ref,{...data,note,updatedAt:api.serverTimestamp()});
+      });
+    } else await api.setDoc(ref,{...data,meal:"",updatedAt:api.serverTimestamp()});
     $('editor').close();
   } catch(error){alert('Unable to save the change. '+(error.code||'Please try again.'));}
   finally{controls.forEach(b=>b.disabled=false);}
@@ -377,7 +464,7 @@ $('edit').onsubmit = e => {
   data.count = data.status === 'Declined' ? 0 : Number(data.count);
   data.arrival = formatTravel(inputs) || ($('legacyTravel').hidden ? '' : data.arrival);
   const roomNumber = inputs.roomNumber.value.trim();
-  if (roomNumber) data.note = [data.note.trimEnd(), 'Hotel room: ' + roomNumber].filter(Boolean).join('\n');
+  data.note = hotelNote(data.note.trimEnd(),roomNumber,editorPlan);
   if (data.note.length > 1000) {
     notice('Shorten the notes to make room for the hotel room number.');
     inputs.note.setCustomValidity('Notes and room number together must be 1,000 characters or fewer.');

@@ -1508,14 +1508,22 @@ html:has(.view.is-active .site[data-theme="shubh"]),html:has(.site[data-theme="s
 .site[data-theme="shubh"] .sh-close .sh-lks{pointer-events:none}
 /* Compact mobile rhythm without shrinking form controls. */
 @media (max-width: 640px) {
+  .site[data-theme="shubh"] {
+    --sh-mobile-section-edge: 16px;
+  }
+  .site[data-theme="shubh"] :is(.sh-hero,.sh-fort-page,.sh-close) {
+    min-height: auto;
+    padding-block: var(--sh-mobile-section-edge);
+    align-content: start;
+    scroll-snap-align: none;
+  }
   .site[data-theme="shubh"] .sh-hero {
-    padding-block: clamp(92px,16svh,130px) 24px;
+    padding-block-start: clamp(100px,16svh,130px);
   }
   .site[data-theme="shubh"] .sh-hero__in { gap: clamp(9px,2svh,15px); }
-  .site[data-theme="shubh"] .sh-fort-page {
-    min-height: auto; padding-block: 22px; gap: 10px;
-  }
-  .site[data-theme="shubh"] #celebrations { min-height: 88svh; }
+  .site[data-theme="shubh"] .sh-fort-page { gap: 10px; }
+  .site[data-theme="shubh"] .sh-scroll { margin-top: 6px; }
+  .site[data-theme="shubh"] .sh-scroll i { height: 20px; }
   .site[data-theme="shubh"] .sh-fort-page .sh-theme-panel {
     padding-block: 8px 24px; padding-inline: clamp(15px,5vw,26px);
   }
@@ -1528,8 +1536,9 @@ html:has(.view.is-active .site[data-theme="shubh"]),html:has(.site[data-theme="s
   .site[data-theme="shubh"] .sh-rsvp-card .sh-form { gap: 12px; margin: 0 auto; }
   .site[data-theme="shubh"] .sh-rsvp-card .sh-rsvp-stay { padding-block: 10px; }
   .site[data-theme="shubh"] .sh-fort-page + .sh-close {
-    padding-block: clamp(52px,10svh,78px) 30px;
+    padding-block: var(--sh-mobile-section-edge);
   }
+  .site[data-theme="shubh"] .sh-close .sh-lks.small { height: 42px; overflow: hidden; margin-bottom: 0; }
   .site[data-theme="shubh"] .sh-signoff { margin-top: 12px; }
 }
 </style>

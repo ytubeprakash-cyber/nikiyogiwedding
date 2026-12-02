@@ -2003,7 +2003,7 @@ async function saveOnlineRsvp(form, messageSelector, data) {
     if (!onlineRsvpEnabled) { message.textContent = whatsapp ? 'Online RSVPs are unavailable. You can message the organizer on WhatsApp.' : 'Online RSVPs are unavailable. Please let the wedding organizer know.'; return; }
     const backend = await import('./rsvp-firebase.js');
     message.textContent = 'Saving your RSVP…';
-    await backend.saveRsvp(data);
+    await backend.saveRsvp(data, form);
     message.textContent = whatsapp ? 'Your RSVP was saved. You can also send a WhatsApp copy.' : 'Your RSVP was saved. Thank you!';
   } catch (error) {
     const code = typeof error?.code === 'string' ? error.code : 'network-or-script-error';
@@ -2329,7 +2329,7 @@ function rsvpBlock() { return `    <div class="rsvp">
           <div class="field"><label for="f-msg">A blessing for the couple <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea id="f-msg" name="msg" placeholder="Share a wish or a memory"></textarea></div>
           <button class="btn btn--solid" type="submit">Save RSVP online</button>
         </div>
-        <div class="form__ok" role="status"><h3>Thank you</h3><p id="okText">Your RSVP is ready.</p><a class="btn btn--solid" id="okWa" target="_blank" rel="noopener">${I('chat')} Send on WhatsApp</a><button type="button" class="btn btn--ghost" id="okEdit">Edit response</button></div>
+        <div class="form__ok" role="status"><h3>Thank you</h3><p id="okText">Your RSVP is ready.</p><a class="btn btn--solid" id="okWa" target="_blank" rel="noopener">${I('chat')} Send on WhatsApp</a><button type="button" class="btn btn--ghost" id="okEdit">Edit response</button><button type="button" class="btn btn--ghost" id="okAnother">Add another guest</button></div>
       </form>
       <div class="wall"><div class="p-actions">${rsvpLinks('btn btn--ghost btn--sm')}</div><h3 class="rv">Blessings</h3><div id="wall" style="display:grid;gap:16px"></div></div>
     `; }
@@ -2485,6 +2485,7 @@ function renderSite(s) {
     form.classList.add('is-done');
     saveOnlineRsvp(form, '#okText', d);
   });
+  $('#okAnother').onclick = () => { store.set('yn-rsvp', null); location.reload(); };
   $('#okEdit').addEventListener('click', () => form.classList.remove('is-done'));
 
   if (s.id === 'editorial') initLove(root);
@@ -3803,7 +3804,7 @@ function shubhHTML(s) {
       <div class="sh-f"><label for="sh-msg">Note (optional)</label><textarea id="sh-msg" name="msg" rows="3" maxlength="1000" placeholder="Early arrival dates, special requests or any message for us."></textarea></div>
       <aside class="sh-rsvp-stay" aria-label="Accommodation"><strong>Accommodation</strong><p><em>Barsana Hotel and Resorts</em></p><p>Check-in: 12 Dec <span aria-hidden="true">·</span> Check-out: 13 Dec</p><a href="https://maps.app.goo.gl/z3RYcLoWMd21KyETA" target="_blank" rel="noopener">Hotel directions ↗</a></aside>
       <button class="sh-send" type="submit">Submit RSVP</button>
-      <div class="sh-ok" id="shOk" role="status"><p id="shOkT"></p><button type="button" class="sh-btn" id="shEdit">Edit response</button></div>
+      <div class="sh-ok" id="shOk" role="status"><p id="shOkT"></p><button type="button" class="sh-btn" id="shEdit">Edit response</button><button type="button" class="sh-btn" id="shAnother">Add another guest</button></div>
     </form>
     </div>
   </section>
@@ -3873,6 +3874,7 @@ function initShubh(root) {
     form.classList.add('done');
     saveOnlineRsvp(form, '#shOkT', { ...data, attend: 'Joyfully accepts', count: n });
   });
+  $('#shAnother', form).onclick = () => { location.reload(); };
   $('#shEdit', form).addEventListener('click', () => form.classList.remove('done'));
 }
 

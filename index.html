@@ -8,7 +8,7 @@
 <meta property="og:title" content="Yogesh & Nikita — 12.12.2026 · Jaipur">
 <meta property="og:description" content="You're invited. Schedule, venues and RSVP for our wedding in Jaipur.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nikiyogiwedding.vercel.app/invite">
+<meta property="og:url" content="https://nikiyogiwedding.vercel.app/wedding-invite">
 <meta property="og:image" content="https://nikiyogiwedding.vercel.app/wedding-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -2062,7 +2062,8 @@ function chime() { return; /* UI chime removed: background music only */
 
 /* ---------------- state + routing ---------------- */
 const params = new URLSearchParams(location.search);
-const GUEST = params.get('guest') === '1';
+const DIRECT_INVITE = ['/invite', '/wedding-invite'].includes(location.pathname);
+const GUEST = DIRECT_INVITE || params.get('guest') === '1';
 const app = { route: { type: 'home' }, cleanup: [] };
 const allItems = () => [...ACTIVE_SITES.map((s) => ({ type: 'site', item: s })), ...ACTIVE_CARDS.map((c) => ({ type: 'card', item: c }))];
 const findSite = (id) => SITES.find((s) => s.id === id);
@@ -2076,6 +2077,7 @@ function parseRoute() {
   // legacy links: ?theme=rajwada
   const legacy = params.get('theme');
   if (!h && legacy && findSite(legacy)) return { type: 'site', id: legacy };
+  if (DIRECT_INVITE) return { type: 'site', id: 'shubh' };
   if (GUEST) return { type: 'site', id: ACTIVE_SITES[0].id };
   return { type: 'home' };
 }

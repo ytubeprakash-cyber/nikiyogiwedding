@@ -3,11 +3,14 @@
   "name": "yogesh-nikita-jaipur-wedding",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
+  "rewrites": [
     {
       "source": "/invite",
-      "destination": "/?guest=1#/site/shubh",
-      "permanent": false
+      "destination": "/"
+    },
+    {
+      "source": "/wedding-invite",
+      "destination": "/"
     }
   ]
 }

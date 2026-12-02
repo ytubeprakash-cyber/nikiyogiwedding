@@ -1989,17 +1989,17 @@ async function saveOnlineRsvp(form, messageSelector, data) {
   message.textContent = 'Saving your RSVP…';
   try {
     const { onlineRsvpEnabled } = await import('./rsvp-settings.js');
-    if (!onlineRsvpEnabled) { message.textContent = 'Online RSVPs are unavailable. You can message the organizer on WhatsApp.'; return; }
+    if (!onlineRsvpEnabled) { message.textContent = whatsapp ? 'Online RSVPs are unavailable. You can message the organizer on WhatsApp.' : 'Online RSVPs are unavailable. Please let the wedding organizer know.'; return; }
     const backend = await import('./rsvp-firebase.js');
     message.textContent = 'Saving your RSVP…';
     await backend.saveRsvp(data);
-    message.textContent = 'Your RSVP was saved. You can also send a WhatsApp copy.';
+    message.textContent = whatsapp ? 'Your RSVP was saved. You can also send a WhatsApp copy.' : 'Your RSVP was saved. Thank you!';
   } catch (error) {
     const code = typeof error?.code === 'string' ? error.code : 'network-or-script-error';
-    const hint = code === 'auth/operation-not-allowed'
-      ? ' Guest sign-in is disabled in Firebase.'
+    const hint = ['auth/operation-not-allowed', 'auth/admin-restricted-operation'].includes(code)
+      ? ' Online guest sign-in is unavailable. Please let the wedding organizer know.'
       : code === 'permission-denied' ? ' Firestore denied the write.' : '';
-    message.textContent = 'Your RSVP was not saved.' + hint + ' Error: ' + code + '. Choose Edit response to retry or send it on WhatsApp for manual entry.';
+    message.textContent = 'Your RSVP was not saved.' + hint + ' Error: ' + code + (whatsapp ? '. Choose Edit response to retry or send it on WhatsApp for manual entry.' : '. Choose Edit response to retry.');
 
   } finally {
     if (whatsapp) whatsapp.hidden = false;

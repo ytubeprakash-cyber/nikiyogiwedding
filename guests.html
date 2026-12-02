@@ -103,6 +103,24 @@ body{background:#f5f0e7;color:var(--ink)}
 #editor{background:#fffcf5;border-color:#ccb38a}.edit-section{border-color:#dfceb5}
 @media(max-width:680px){.desk-top{min-height:178px;background-position:60% center;background-image:linear-gradient(90deg,#370a119e,transparent 90%),var(--safa)}.desk-top h1{font-size:clamp(31px,8vw,42px)}.desk-sidebar nav{overflow-x:auto}.guest-avatar{width:39px;height:39px}.planner-heading>div{display:flex;gap:6px;flex-wrap:wrap}}
 }
+
+@media screen and (max-width:680px){
+ #guestList .table{background:#f4eee4;padding:10px}
+ #rows{display:grid;gap:10px}
+ #rows tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 10px;padding:14px;border:1px solid #deceb9;border-radius:14px;background:#fffcf6;box-shadow:0 2px 5px #55391d0b}
+ #rows .guest-identity{align-items:center;gap:10px}
+ #rows .guest-identity-text>span{font:600 19px/1.18 Georgia,serif;color:#53263a}
+ #rows .guest-identity-text small{line-height:1.35;margin-top:3px}
+ #rows td:nth-child(2){justify-self:end}
+ #rows td:nth-child(3){grid-column:1/-1;font-size:13px;color:#514639;font-weight:650}
+ #rows td:nth-child(3)::after{content:attr(data-unit);color:inherit}
+ #rows td:nth-child(4):not(:empty){background:#f7f1e7;border-radius:9px;padding:8px 10px;line-height:1.45}
+ #rows .desk-note:not(:empty){font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+ #rows .desk-note:not(:empty)::before{content:'Note';display:block;color:#755e50;font-size:11px;font-weight:700;letter-spacing:.05em}
+ #rows td.guest-actions:last-child{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:9px;border-top:1px solid #ecdfce}
+ #rows .guest-actions>*{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;margin:0;box-sizing:border-box}
+ #rows .guest-actions button{border-color:#d5bea7;background:#fffaf1}
+}
 </style>
 <aside class="desk-sidebar" aria-label="Guest Desk navigation">
 <a class="desk-brand" href="/guests"><span>YN</span> Guest Desk</a>
@@ -164,7 +182,7 @@ const travelIcons = {
 };
 function renderTravel(cell, value) {
   const parts = value.split(' · ').filter(Boolean);
-  if (!parts.length) { cell.textContent = '—'; return; }
+  if (!parts.length) return;
   const dateFormat = new Intl.DateTimeFormat('en-IN', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
   });
@@ -408,6 +426,7 @@ function render() {
       }
       else { cell.textContent = value; if (index === 4) cell.className = 'desk-note'; }
     });
+    row.cells[2].dataset.unit = Number(guest.count) === 1 ? ' guest' : ' guests';
     const identity = document.createElement('div');
     identity.className = 'guest-identity';
     const guestText = document.createElement('div');

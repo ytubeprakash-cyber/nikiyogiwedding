@@ -28,11 +28,25 @@ main{max-width:none;margin-left:210px;padding:clamp(18px,3vw,42px)}
 .desk-card{padding:0;min-width:0}.desk-card h2,.desk-list-title{padding:15px 18px;border-bottom:1px solid var(--line)}.desk-card h2,.desk-list-title h2{font-size:17px}
 .desk-mix{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,30px);padding:20px 16px}
 .desk-ring{flex:none;width:126px;aspect-ratio:1;border-radius:50%;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center}.desk-ring:before{content:'';position:absolute;inset:10px;border-radius:50%;background:white;z-index:-1}.desk-ring strong{font-size:28px}.desk-ring small{font-size:11px}
-.desk-legend{list-style:none;margin:0;padding:0;min-width:120px}.desk-legend li{display:flex;align-items:center;gap:7px;font-size:13px;margin-block:7px}.desk-legend li:before{content:'';width:8px;height:8px;border-radius:50%;background:#7135cb;flex:none}.desk-legend li:nth-child(2):before{background:#17a589}.desk-legend li:nth-child(3):before{background:#e57966}.desk-legend strong{margin-left:auto}
+.desk-legend{list-style:none;margin:0;padding:0;min-width:120px}.desk-legend li{display:flex;align-items:center;gap:7px;font-size:13px;margin-block:7px}.desk-legend li:before{content:'';width:8px;height:8px;border-radius:50%;background:#8d3153;flex:none}.desk-legend li:nth-child(2):before{background:#28806c}.desk-legend li:nth-child(3):before{background:#b26c36}.desk-legend strong{margin-left:auto}
 .desk-event{padding:10px 18px}.desk-event p{margin:6px 0 12px;color:var(--muted)}.desk-event a{color:#562999}.desk-room-summary{padding:8px 10px;border-radius:7px;background:#f2ebfb}
 .desk-list-title{display:flex;justify-content:space-between;align-items:center}.desk-list-title span{color:var(--muted);font-size:13px}
 @media(max-width:1050px){.desk-sidebar{width:165px}main{margin-left:165px}.desk-overview{grid-template-columns:1fr}}
 @media(max-width:680px){.desk-sidebar{position:static;width:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:12px 15px;border-right:0;border-bottom:1px solid var(--line)}.desk-sidebar nav{display:flex;flex-wrap:wrap;gap:0}.desk-sidebar nav a,.desk-invite{padding:6px 7px;font-size:12px}.desk-invite{margin:0}main{margin:0;padding:14px}.desk-top{padding:14px}.desk-mix{justify-content:flex-start}}
+
+:root{--page:#faf6ef;--accent:#812b4b;--line:#ebdfd1;--ink:#362431;--muted:#6c5462}
+.desk-sidebar{background:#fffaf4}.desk-brand span{background:#812b4b;border:1px solid #d4a35d;border-radius:50%}
+.desk-sidebar nav a:hover,.desk-sidebar nav a:focus-visible,.desk-invite{background:#f5e6e8;color:#742345}
+.desk-top{background:radial-gradient(ellipse at top right,#ffefd3,transparent 70%),#fffaf5;border-color:#e6cda9}
+.desk-top h1{font-family:Georgia,serif;font-weight:500;color:#702440;letter-spacing:-.025em}
+.desk-kicker{color:#855626}.desk-kicker:before{content:"✦";margin-inline-end:6px;color:#a46d2f}
+.primary:hover{background:#67213c}.stats .tile{border-top:2px solid #d7a45d}.stats .tile strong{color:#742345}
+.desk-event a{color:#742345}.desk-room-summary{background:#fbefdb}.hotel-room{background:#faecd6;color:#694519}
+.guest-identity{display:flex;align-items:center;gap:10px;min-width:0}.guest-identity-text{min-width:0;overflow-wrap:anywhere}
+.guest-avatar{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--avatar-ink);background:var(--avatar-bg);font:700 13px/1 Georgia,serif;letter-spacing:.04em}
+.guest-avatar:before{content:"";position:absolute;inset:3px;border:1px solid currentColor;border-radius:50%;opacity:.34}
+.guest-avatar:after{content:"✦";position:absolute;right:-2px;bottom:-1px;padding:2px;border-radius:50%;background:#fff8e9;color:#855626;font:10px/1 system-ui}
+@media(max-width:680px){.guest-avatar{width:36px;height:36px}.guest-identity{gap:8px}}
 </style>
 <aside class="desk-sidebar" aria-label="Guest Desk navigation">
 <a class="desk-brand" href="/guests"><span>YN</span> Guest Desk</a>
@@ -152,6 +166,28 @@ function guestWhatsApp(guest, room) {
   ].join('\n');
   return 'https://wa.me/?text=' + encodeURIComponent(message);
 }
+const guestAvatarColors = [
+  ['#f5dce4','#81294a'], ['#f8e8be','#6f4810'],
+  ['#deeee5','#235844'], ['#ece2f4','#5e3984'],
+  ['#f4ded2','#853a26'], ['#dceaf2','#265472']
+];
+function guestAvatar(guest) {
+  const words = String(guest.name || '').trim().split(/\s+/u).filter(Boolean);
+  const initials = [words[0], words.length > 1 ? words.at(-1) : '']
+    .map(word => Array.from(word || '')[0] || '').join('').toLocaleUpperCase();
+  let hash = 0;
+  for (const letter of String(guest.id || guest.name || '')) {
+    hash = (Math.imul(31, hash) + letter.codePointAt(0)) >>> 0;
+  }
+  const [background, ink] = guestAvatarColors[hash % guestAvatarColors.length];
+  const icon = document.createElement('span');
+  icon.className = 'guest-avatar';
+  icon.setAttribute('aria-hidden','true');
+  icon.style.setProperty('--avatar-bg',background);
+  icon.style.setProperty('--avatar-ink',ink);
+  icon.textContent = initials || '✦';
+  return icon;
+}
 function render() {
   const attending = guests.filter(g => g.status === 'Attending');
   const metrics = [['Confirmed parties',attending.length],['Confirmed seats',attending.reduce((sum,g)=>sum+g.count,0)],['Awaiting reply',guests.filter(g=>g.status==='Pending').length],['Declined',guests.filter(g=>g.status==='Declined').length]];
@@ -161,7 +197,7 @@ function render() {
   const confirmedStop = total ? 100 * attending.length / total : 0;
   const pendingStop = total ? 100 * (attending.length + pending) / total : 0;
   $('rsvpRing').style.background = total
-    ? 'conic-gradient(#7135cb ' + confirmedStop + '%, #17a589 0 ' + pendingStop + '%, #e57966 0)'
+    ? 'conic-gradient(#8d3153 ' + confirmedStop + '%, #28806c 0 ' + pendingStop + '%, #b26c36 0)'
     : '#e8e5f1';
   $('partyTotal').textContent = total;
   $('rsvpLegend').replaceChildren(...[['Confirmed', attending.length], ['Awaiting reply', pending], ['Declined', declined]].map(([label, count]) => {
@@ -199,7 +235,16 @@ function render() {
       }
       else { cell.textContent = value; if (index === 4) cell.className = 'desk-note'; }
     });
-    const detail=document.createElement('small');detail.textContent=[guest.side,guest.phone].filter(Boolean).join(' · ');row.cells[0].append(detail);
+    const identity = document.createElement('div');
+    identity.className = 'guest-identity';
+    const guestText = document.createElement('div');
+    guestText.className = 'guest-identity-text';
+    const name = document.createElement('span');
+    name.textContent = guest.name;
+    const detail = document.createElement('small');
+    detail.textContent = [guest.side,guest.phone].filter(Boolean).join(' · ');
+    guestText.append(name,detail); identity.append(guestAvatar(guest),guestText);
+    row.cells[0].replaceChildren(identity);
     const badge=document.createElement('span');badge.className='badge '+guest.status;badge.textContent=guest.status;row.cells[1].replaceChildren(badge);
     const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>openEditor(guest);const actions = row.insertCell();
     actions.className = 'guest-actions';

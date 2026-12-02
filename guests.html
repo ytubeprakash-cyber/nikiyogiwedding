@@ -14,8 +14,9 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 .hotel-room{display:table;margin-top:5px;padding:3px 8px;border-radius:6px;background:#eef0ff;color:#34336d;font-size:12px;font-weight:700}
 .access-request{padding:20px;margin:16px 0}.access-request .tools{align-items:end}.access-request label{flex:1 1 240px;min-width:0}.access-request input{width:100%;font-family:ui-monospace,monospace}.access-request p{color:var(--muted)}
 .guest-actions a{display:inline-flex;align-items:center;gap:5px;margin:4px 0 0 6px;padding:7px 10px;border-radius:8px;background:#e1f5eb;color:#17543a;text-decoration:none;font-weight:700}.guest-actions a:hover{background:#ccebdc}@media(max-width:680px){.guest-actions a{display:flex;margin-left:0}}
+.event{display:grid;gap:5px}.event a{color:inherit;text-underline-offset:3px}.desk-note{white-space:pre-wrap;overflow-wrap:anywhere;max-width:360px}.desk-extra{padding:10px 12px;border:1px solid var(--line);border-radius:10px}.desk-extra summary{cursor:pointer;font-weight:650}.desk-extra[open]>div,.desk-extra[open]>fieldset{margin-top:12px}
 </style>
-<header><div class="hero"><div class="brand"><span class="mark" aria-hidden="true">Y N</span> Guest Desk</div><h1>Yogesh &amp; Nikita</h1><p>12 December 2026 · Jaipur</p><div class="event"><span>Bharat · 7:00 PM · Barsana Hotel and Resorts</span><span>Wedding · Ganesh Bagh Marriage Hall</span></div></div></header>
+<header><div class="hero"><div class="brand"><span class="mark" aria-hidden="true">Y N</span> Guest Desk</div><h1>Yogesh &amp; Nikita</h1><p>12 December 2026 · Jaipur</p><div class="event"><span><strong>Wedding Celebration</strong> · 7:00 PM onwards · <a href="https://maps.app.goo.gl/ndrCj6DesYa6p7ez9" target="_blank" rel="noopener">Shree Ganesh Paradise</a></span><span><strong>Accommodation</strong> · <a href="https://maps.app.goo.gl/z3RYcLoWMd21KyETA" target="_blank" rel="noopener">Barsana Hotel and Resorts</a> · 12–13 Dec</span></div></div></header>
 <main><div class="bar"><h2>Guest list</h2><div class="tools"><button id="login" class="primary">Organizer sign-in</button><button id="logout" hidden>Sign out</button></div></div>
 <p id="notice" class="notice" role="status">Sign in to manage the guest list.</p>
 <section id="accessRequest" class="access-request" hidden aria-labelledby="accessTitle">
@@ -24,28 +25,27 @@ main{max-width:1260px;margin:auto;padding:24px}.bar,.tools{display:flex;align-it
 <div class="tools"><label for="accessCode">Access code<input id="accessCode" readonly spellcheck="false" autocomplete="off"></label><button class="primary" id="copyAccessCode" type="button">Copy access code</button></div>
 <p id="accessFeedback" role="status">After the organizer approves your account, refresh this page.</p>
 </section><div id="desk" hidden><div class="stats" id="stats"></div><section>
-<div class="tools toolbar"><input id="search" type="search" aria-label="Search guests" placeholder="Search name or phone"><select id="filter" aria-label="Filter by RSVP"><option value="">All responses</option><option>Attending</option><option>Pending</option><option>Declined</option></select><button id="export">Export CSV</button><button class="primary" id="add">+ Add guest</button></div>
-<div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Travel plans</th><th>Notes</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main>
+<div class="tools toolbar"><input id="search" type="search" aria-label="Search guests" placeholder="Search name, phone or room"><select id="filter" aria-label="Filter by RSVP"><option value="">All responses</option><option>Attending</option><option>Pending</option><option>Declined</option></select><button id="export">Export CSV</button><button class="primary" id="add">+ Add guest</button></div>
+<div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Room / earlier travel</th><th>RSVP note</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main>
 <dialog id="editor" aria-labelledby="editTitle"><form id="edit">
 <div class="edit-heading"><h2 id="editTitle">Guest details</h2><small>Add an RSVP or record a guest who hasn’t replied yet.</small></div>
 <fieldset class="edit-section"><legend>Guest &amp; RSVP</legend><div class="edit-grid">
 <label>Full name<input name="name" required maxlength="120" autocomplete="off"></label>
-<label>Phone <small>Optional</small><input name="phone" maxlength="40" type="tel"></label>
-<label>Invited by<select name="group"><option value="">Select a group</option><option>Groom’s family</option><option>Bride’s family</option><option>Both / friends</option><option value="other">Other</option></select></label>
-<label id="customGroup" hidden>Group name<input name="side" maxlength="80"></label>
-<label>RSVP response<select name="status"><option>Pending</option><option>Attending</option><option>Declined</option></select></label>
+<label>Phone number<input name="phone" autocomplete="tel" maxlength="40" type="tel"></label>
 <label>Number of guests<input name="count" type="number" min="0" max="99" required></label>
 </div></fieldset>
-<fieldset class="edit-section"><legend>Travel plans <small>Optional · IST</small></legend><div class="edit-grid">
+<label>RSVP note <small>Optional</small><textarea name="note" maxlength="1000" placeholder="Early arrival dates, special requests or any message for us"></textarea></label>
+<fieldset class="edit-section"><legend>Hotel room</legend>
+<label>Room number <small>Optional</small><input name="roomNumber" maxlength="32" placeholder="e.g. 204 or A-12"></label>
+</fieldset>
+<details class="desk-extra" id="extraGuest"><summary>Organizer fields and earlier travel details</summary><div class="edit-grid"><label>Guest group<select name="group"><option value="">Select a group</option><option>Groom’s family</option><option>Bride’s family</option><option>Both / friends</option><option value="other">Other</option></select></label>
+<label id="customGroup" hidden>Group name<input name="side" maxlength="80"></label>
+<label>RSVP response<select name="status"><option>Pending</option><option>Attending</option><option>Declined</option></select></label></div><fieldset class="edit-section"><legend>Travel plans <small>Optional · IST</small></legend><div class="edit-grid">
 <label>How are they coming to Jaipur?<select name="travelMode"><option value="">Select travel mode</option><option>Flight</option><option>Train</option><option>Car</option><option>Bus</option><option>Already in Jaipur</option><option>Other</option></select></label>
 <label>Arrival in Jaipur<input name="arriveAt" type="datetime-local"></label>
 <label>Departure from Jaipur<input name="leaveAt" type="datetime-local"></label>
 <label id="legacyTravel" hidden>Existing travel text<input name="arrival" maxlength="120"></label>
-</div></fieldset>
-<fieldset class="edit-section"><legend>Hotel room</legend>
-<label>Room number <small>Optional</small><input name="roomNumber" maxlength="32" placeholder="e.g. 204 or A-12"></label>
-</fieldset>
-<label>Notes or blessing <small>Optional</small><textarea name="note" maxlength="1000" placeholder="Add a note or record a message from the guest"></textarea></label>
+</div></fieldset></details>
 <div class="tools edit-actions"><button class="primary">Save guest</button><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete guest</button></div>
 </form></dialog>
 <script type="module">
@@ -56,7 +56,7 @@ let guests = [], mode = '', editing = '', unsubscribe, connection, session = 0;
 const notice = value => { $('notice').textContent = value; };
 function filtered() {
   const term = $('search').value.trim().toLowerCase(), status = $('filter').value;
-  return guests.filter(g => (!status || g.status === status) && [g.name,g.phone,g.side].some(v => v.toLowerCase().includes(term)));
+  return guests.filter(g => (!status || g.status === status) && [g.name,g.phone,g.side,roomDetails(g.note).number].some(v => String(v ?? "").toLowerCase().includes(term)));
 }
 const travelIcons = {
   train: '🚆', flight: '✈️', car: '🚗', bus: '🚌', 'already in jaipur': '📍', other: '🧭'
@@ -114,18 +114,17 @@ function guestWhatsApp(guest, room) {
     ...travelLines,
     ...(room.number ? ['Hotel room: ' + room.number] : []),
     '',
-    'Bharat · 7:00 PM IST · Barsana Hotel and Resorts',
-    'https://share.google/IFfoorg7id0feBUPK',
-    'Wedding venue · Ganesh Bagh Marriage Hall',
-    'Iskcon Rd, Ganesh Nagar, Radha Kunj, Mansarovar, Jaipur, Rajasthan 302020',
-    'https://maps.app.goo.gl/J9LmH8taT8CKcEwTA',
-    'Wedding website: https://nikiyogiwedding.vercel.app/'
+    'Wedding Celebration · 7:00 PM IST onwards · Shree Ganesh Paradise',
+    'https://maps.app.goo.gl/ndrCj6DesYa6p7ez9',
+    'Accommodation · Barsana Hotel and Resorts · Check-in 12 Dec · Check-out 13 Dec',
+    'https://maps.app.goo.gl/z3RYcLoWMd21KyETA',
+    'Wedding invitation: https://nikiyogiwedding.vercel.app/invite'
   ].join('\n');
   return 'https://wa.me/?text=' + encodeURIComponent(message);
 }
 function render() {
   const attending = guests.filter(g => g.status === 'Attending');
-  const metrics = [['Guest parties',guests.length],['Confirmed seats',attending.reduce((sum,g)=>sum+g.count,0)],['Awaiting reply',guests.filter(g=>g.status==='Pending').length],['Declined',guests.filter(g=>g.status==='Declined').length]];
+  const metrics = [['Confirmed parties',attending.length],['Confirmed seats',attending.reduce((sum,g)=>sum+g.count,0)],['Awaiting reply',guests.filter(g=>g.status==='Pending').length],['Declined',guests.filter(g=>g.status==='Declined').length]];
   $('stats').replaceChildren(...metrics.map(([label,value])=>{
     const tile=document.createElement('div');tile.className='tile';
     const strong=document.createElement('strong');strong.textContent=value;
@@ -149,7 +148,7 @@ function render() {
           cell.append(badge);
         }
       }
-      else cell.textContent = value;
+      else { cell.textContent = value; if (index === 4) cell.className = 'desk-note'; }
     });
     const detail=document.createElement('small');detail.textContent=[guest.side,guest.phone].filter(Boolean).join(' · ');row.cells[0].append(detail);
     const badge=document.createElement('span');badge.className='badge '+guest.status;badge.textContent=guest.status;row.cells[1].replaceChildren(badge);
@@ -167,6 +166,8 @@ function openEditor(guest) {
   editing=guest?.id||'';$('editTitle').textContent=editing?'Edit guest':'Add guest';$('remove').hidden=!editing;
   for(const key of fields) $('edit').elements.namedItem(key).value=guest?.[key]??blank[key];
   const form = $('edit'), inputs = form.elements;
+  $('extraGuest').open = false;
+  inputs.phone.required = !guest || Boolean(guest.phone);
   const room = roomDetails(guest?.note);
   inputs.note.value = room.note;
   inputs.roomNumber.value = room.number;
@@ -270,6 +271,7 @@ $('edit').onsubmit = e => {
   e.preventDefault();
   const inputs = e.target.elements;
   if (inputs.arriveAt.value && inputs.leaveAt.value && inputs.leaveAt.value < inputs.arriveAt.value) {
+    $('extraGuest').open = true;
     inputs.leaveAt.setCustomValidity('Departure must be after arrival.');
     inputs.leaveAt.reportValidity();
     return;

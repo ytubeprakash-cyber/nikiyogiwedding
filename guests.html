@@ -67,6 +67,7 @@ main{max-width:none;margin-left:210px;padding:clamp(18px,3vw,42px)}
   #roomGrid{grid-template-columns:minmax(0,1fr)}
   #planned-room-0{max-height:260px;overflow-y:auto}
 }
+.room-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.room-title h3{overflow-wrap:anywhere;min-width:0}.room-title button{padding:5px 9px;font-size:13px;color:#812746}
 </style>
 <aside class="desk-sidebar" aria-label="Guest Desk navigation">
 <a class="desk-brand" href="/guests"><span>YN</span> Guest Desk</a>
@@ -216,7 +217,21 @@ function roomDetails(note) {
 function hotelNote(note, number, plan) {
   return [note, plan && 'Room plan: Room ' + plan, number && 'Hotel room: ' + number].filter(Boolean).join('\n');
 }
-const roomLabel = plan => plan ? 'Room ' + plan : 'Unassigned';
+const roomNames = new Map();
+const roomNamePrefix = '_hotel_room_name_';
+const roomLabel = plan => plan ? (roomNames.get(plan) || 'Room ' + plan) : 'Unassigned';
+async function renameRoom(plan) {
+  const value = prompt('Room name',roomLabel(plan));
+  if (value === null || mode !== 'live') return;
+  const name = value.trim() || 'Room ' + plan;
+  if(name === roomLabel(plan)) return;
+  if(name.length > 80){$('roomFeedback').textContent='Use a room name of 80 characters or fewer.';return;}
+  try {
+    const api=await connect(), ref=api.doc(api.db,'rsvps',roomNamePrefix+plan);
+    await api.setDoc(ref,{...blank,name,count:0,updatedAt:api.serverTimestamp()});
+    $('roomFeedback').textContent='Room name saved.';
+  } catch(error){$('roomFeedback').textContent='Could not save the room name. '+error.message;}
+}
 async function moveParty(id, plan) {
   if (mode !== 'live' || !guests.some(g=>g.id===id)) return;
   try {
@@ -286,7 +301,15 @@ function renderRooms() {
     heading.textContent=roomLabel(plan);
     const parties=groups.get(plan), people=parties.reduce((n,g)=>n+Number(g.count||0),0);
     total.textContent=parties.length+' '+(parties.length===1?'party':'parties')+' · '+people+' '+(people===1?'guest':'guests');
-    bin.append(heading,total);
+    const header=document.createElement('div');
+    header.className='room-title';header.append(heading);
+    if(plan){
+      const rename=document.createElement('button');
+      rename.type='button';rename.textContent='Rename';
+      rename.setAttribute('aria-label','Rename '+roomLabel(plan));
+      rename.onclick=()=>renameRoom(plan);header.append(rename);
+    }
+    bin.append(header,total);
     for (const guest of parties) {
       const chip=document.createElement('div'), name=document.createElement('strong'), move=document.createElement('select');
       chip.className='room-chip'; chip.draggable=true;
@@ -414,7 +437,7 @@ async function connect() {
   return connection;
 }
 function switchMode(next) {
-  inventoryReady=false; savedRooms=3;
+  inventoryReady=false; savedRooms=3; roomNames.clear();
   $('accessRequest').hidden=true;$('accessCode').value='';session++;unsubscribe?.();unsubscribe=null;mode=next;guests=[];$('desk').hidden=!next;render();
   return session;
 }
@@ -434,7 +457,11 @@ async function openOrganizer(api, user, run) {
     unsubscribe=api.onSnapshot(api.collection(api.db,'rsvps'),snap=>{
       savedRooms=readRoomCount(snap.docs.find(doc=>doc.id===inventoryId)?.data());
       inventoryReady=true;
-      guests=snap.docs.filter(doc=>doc.id!==inventoryId).map(doc=>({...blank,...doc.data(),id:doc.id})).sort((a,b)=>a.name.localeCompare(b.name));notice('Connected · guest records update live');render();
+      roomNames.clear();
+      for(const doc of snap.docs){
+        if(doc.id.startsWith(roomNamePrefix)) roomNames.set(Number(doc.id.slice(roomNamePrefix.length)),doc.data().name);
+      }
+      guests=snap.docs.filter(doc=>doc.id!==inventoryId && !doc.id.startsWith(roomNamePrefix)).map(doc=>({...blank,...doc.data(),id:doc.id})).sort((a,b)=>a.name.localeCompare(b.name));notice('Connected · guest records update live');render();
     },()=>{switchMode('');notice('Guest records could not be loaded. Check organizer access and Firestore setup.');});
 }
 $('login').onclick=async()=>{

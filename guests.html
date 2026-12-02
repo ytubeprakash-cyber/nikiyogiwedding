@@ -24,7 +24,7 @@ html{scroll-padding-top:16px}
 main{max-width:none;margin-left:210px;padding:clamp(18px,3vw,42px)}
 .desk-top{padding:18px 22px;border-radius:15px;background:white;border:1px solid var(--line);gap:14px}.desk-top h1{margin:2px 0;font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.045em}.desk-top p{margin:4px 0 0;color:var(--muted)}.desk-kicker{color:#6732bf;font-size:12px;font-weight:750}
 .stats{margin:16px 0}.stats .tile{border-top:1px solid var(--line);min-height:94px}.stats .tile strong{color:#572b9c}
-.desk-overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+.desk-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:16px}
 .desk-card{padding:0;min-width:0}.desk-card h2,.desk-list-title{padding:15px 18px;border-bottom:1px solid var(--line)}.desk-card h2,.desk-list-title h2{font-size:17px}
 .desk-mix{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,30px);padding:20px 16px}
 .desk-ring{flex:none;width:126px;aspect-ratio:1;border-radius:50%;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center}.desk-ring:before{content:'';position:absolute;inset:10px;border-radius:50%;background:white;z-index:-1}.desk-ring strong{font-size:28px}.desk-ring small{font-size:11px}
@@ -134,9 +134,9 @@ body{background:#f5f0e7;color:var(--ink)}
 <p>You’re signed in. Share this access code with the wedding organizer so they can approve your account.</p>
 <div class="tools"><label for="accessCode">Access code<input id="accessCode" readonly spellcheck="false" autocomplete="off"></label><button class="primary" id="copyAccessCode" type="button">Copy access code</button></div>
 <p id="accessFeedback" role="status">After the organizer approves your account, refresh this page.</p>
-</section><div id="desk" hidden><div class="stats" id="stats"></div>
+</section><div id="desk" hidden>
 <div class="desk-overview">
-<section class="desk-card" aria-labelledby="mixTitle"><h2 id="mixTitle">RSVP breakdown</h2><div class="desk-mix"><div id="rsvpRing" class="desk-ring" aria-hidden="true"><strong id="partyTotal">0</strong><small>Guest parties</small></div><ul id="rsvpLegend" class="desk-legend"></ul></div></section>
+
 <section class="desk-card" id="eventInfo"><h2>Event details</h2><div class="desk-event">
 <p><strong>Wedding Celebration</strong><br>7:00 PM onwards · <a href="https://maps.app.goo.gl/ndrCj6DesYa6p7ez9" target="_blank" rel="noopener">Shree Ganesh Paradise ↗</a></p>
 <p><strong>Accommodation</strong><br>12–13 Dec · <a href="https://maps.app.goo.gl/z3RYcLoWMd21KyETA" target="_blank" rel="noopener">Barsana Hotel and Resorts ↗</a></p>
@@ -380,31 +380,9 @@ function renderRooms() {
 
 function render() {
   renderRooms();
-  const attending = guests.filter(g => g.status === 'Attending');
-  const metrics = [['Confirmed parties',attending.length],['Confirmed seats',attending.reduce((sum,g)=>sum+g.count,0)],['Awaiting reply',guests.filter(g=>g.status==='Pending').length],['Declined',guests.filter(g=>g.status==='Declined').length]];
-  const pending = guests.filter(g => g.status === 'Pending').length;
-  const declined = guests.filter(g => g.status === 'Declined').length;
-  const total = guests.length;
-  const confirmedStop = total ? 100 * attending.length / total : 0;
-  const pendingStop = total ? 100 * (attending.length + pending) / total : 0;
-  $('rsvpRing').style.background = total
-    ? 'conic-gradient(#8d3153 ' + confirmedStop + '%, #28806c 0 ' + pendingStop + '%, #b26c36 0)'
-    : '#e8e5f1';
-  $('partyTotal').textContent = total;
-  $('rsvpLegend').replaceChildren(...[['Confirmed', attending.length], ['Awaiting reply', pending], ['Declined', declined]].map(([label, count]) => {
-    const item = document.createElement('li');
-    const value = document.createElement('strong');
-    value.textContent = count;
-    item.append(label, value);
-    return item;
-  }));
   const assigned = guests.filter(g => roomDetails(g.note).number).length;
   $('roomSummary').textContent = assigned + (assigned === 1 ? ' party with a room assigned' : ' parties with rooms assigned');
-  $('stats').replaceChildren(...metrics.map(([label,value])=>{
-    const tile=document.createElement('div');tile.className='tile';
-    const strong=document.createElement('strong');strong.textContent=value;
-    const span=document.createElement('span');span.textContent=label;tile.append(strong,span);return tile;
-  }));
+
   $('rows').replaceChildren();
   const rows=filtered();
   $('resultCount').textContent = rows.length + (rows.length === 1 ? ' party' : ' parties');

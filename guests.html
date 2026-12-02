@@ -51,6 +51,7 @@ main{max-width:none;margin-left:210px;padding:clamp(18px,3vw,42px)}
 @media(max-width:680px){.guest-avatar{font-size:23px}}
 
 #roomPlanner{margin-top:24px;background:#fff;border:1px solid #eadde0;border-radius:16px;padding:clamp(15px,3vw,28px)}
+.planner-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.planner-heading button{min-height:44px}
 #roomPlanner h2,#roomPlanner h3{margin:0}
 #roomPlanner p{color:var(--muted);margin:6px 0 14px}
 .room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;align-items:start}
@@ -83,7 +84,7 @@ main{max-width:none;margin-left:210px;padding:clamp(18px,3vw,42px)}
 <section id="guestList"><div class="desk-list-title"><h2>Guest list</h2><span id="resultCount"></span></div>
 <div class="tools toolbar"><input id="search" type="search" aria-label="Search guests" placeholder="Search name, phone or room"><select id="filter" aria-label="Filter by RSVP"><option value="">All responses</option><option>Attending</option><option>Pending</option><option>Declined</option></select><button id="export">Export CSV</button><button class="primary" id="add">+ Add guest</button></div>
 <div class="table"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Seats</th><th>Room / earlier travel</th><th>RSVP note</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section id="roomPlanner"><h2>Hotel room planner</h2><p>Drag a guest party into a room or use its move menu. Hotel room numbers can be entered later.</p><div id="roomGrid" class="room-grid"></div><p id="roomFeedback" role="status"></p></section></div></main>
+<section id="roomPlanner"><div class="planner-heading"><h2>Hotel room planner</h2><button id="addRoom" class="primary" type="button" disabled>+ Add room</button></div><p>Drag a guest party into a room or use its move menu. Hotel room numbers can be entered later.</p><div id="roomGrid" class="room-grid"></div><p id="roomFeedback" role="status"></p></section></div></main>
 <dialog id="editor" aria-labelledby="editTitle"><form id="edit">
 <div class="edit-heading"><h2 id="editTitle">Guest details</h2><small>Add an RSVP or record a guest who hasn’t replied yet.</small></div>
 <fieldset class="edit-section"><legend>Guest &amp; RSVP</legend><div class="edit-grid">
@@ -225,6 +226,42 @@ async function moveParty(id, plan) {
   } catch (error) { $('roomFeedback').textContent = 'Room change could not be saved. ' + error.message; }
 }
 let editorPlan = 0;
+// A reserved zero-seat planner record shares the organizer-authorized Firestore feed.
+const inventoryId = '_hotel_room_inventory';
+let savedRooms = 3, inventoryReady = false, addingRoom = false;
+function readRoomCount(record) {
+  const value = Number(record?.note);
+  return Number.isSafeInteger(value) && value >= 3 && value <= 9999 ? value : 3;
+}
+function displayedRoomCount() {
+  return guests.reduce((highest,g)=>Math.max(highest,roomDetails(g.note).plan),savedRooms);
+}
+$('addRoom').onclick = async () => {
+  if (!inventoryReady || addingRoom || mode !== 'live') return;
+  addingRoom = true;
+  $('addRoom').disabled = true;
+  const run = session;
+  try {
+    const api = await connect(), ref = api.doc(api.db,'rsvps',inventoryId);
+    const next = await api.runTransaction(api.db, async tx => {
+      const snap = await tx.get(ref);
+      const number = Math.max(displayedRoomCount(),readRoomCount(snap.data())) + 1;
+      if (number > 9999) throw Error('The planner has reached its room limit.');
+      tx.set(ref,{...blank,name:'Hotel room inventory',count:0,note:String(number),updatedAt:api.serverTimestamp()});
+      return number;
+    });
+    if (run !== session) return;
+    savedRooms = Math.max(savedRooms,next);
+    renderRooms();
+    $('roomFeedback').textContent = 'Room '+next+' added.';
+    document.getElementById('planned-room-'+next)?.scrollIntoView({block:'nearest'});
+  } catch(error) {
+    if (run === session) $('roomFeedback').textContent = 'Could not add the room. '+error.message;
+  } finally {
+    addingRoom = false;
+    $('addRoom').disabled = !inventoryReady;
+  }
+};
 function renderRooms() {
   const groups = new Map([[0,[]],[1,[]],[2,[]]]);
   for (const guest of guests) {
@@ -232,13 +269,12 @@ function renderRooms() {
     if (!groups.has(plan)) groups.set(plan,[]);
     groups.get(plan).push(guest);
   }
-  let next = 3;
-  while (groups.has(next)) next++;
-  groups.set(next,[]);
+  for (let n=1;n<=savedRooms;n++) if (!groups.has(n)) groups.set(n,[]);
+  $('addRoom').disabled = !inventoryReady || addingRoom;
   const plans = [...groups.keys()].sort((a,b)=>a-b);
   const bins = plans.map(plan=>{
     const bin = document.createElement('section');
-    bin.className='room-bin';
+    bin.className='room-bin'; bin.id='planned-room-'+plan;
     const heading=document.createElement('h3'), total=document.createElement('small');
     heading.textContent=roomLabel(plan);
     const parties=groups.get(plan), people=parties.reduce((n,g)=>n+Number(g.count||0),0);
@@ -368,6 +404,7 @@ async function connect() {
   return connection;
 }
 function switchMode(next) {
+  inventoryReady=false; savedRooms=3;
   $('accessRequest').hidden=true;$('accessCode').value='';session++;unsubscribe?.();unsubscribe=null;mode=next;guests=[];$('desk').hidden=!next;render();
   return session;
 }
@@ -385,7 +422,9 @@ async function openOrganizer(api, user, run) {
     }
     mode='live';$('desk').hidden=false;notice('Loading guest records…');
     unsubscribe=api.onSnapshot(api.collection(api.db,'rsvps'),snap=>{
-      guests=snap.docs.map(doc=>({...blank,...doc.data(),id:doc.id})).sort((a,b)=>a.name.localeCompare(b.name));notice('Connected · guest records update live');render();
+      savedRooms=readRoomCount(snap.docs.find(doc=>doc.id===inventoryId)?.data());
+      inventoryReady=true;
+      guests=snap.docs.filter(doc=>doc.id!==inventoryId).map(doc=>({...blank,...doc.data(),id:doc.id})).sort((a,b)=>a.name.localeCompare(b.name));notice('Connected · guest records update live');render();
     },()=>{switchMode('');notice('Guest records could not be loaded. Check organizer access and Firestore setup.');});
 }
 $('login').onclick=async()=>{

@@ -225,20 +225,16 @@ function guestWhatsApp(guest, room) {
     return line.textContent.trim();
   });
   const message = [
-    '*Guest details · ' + guest.name + '*' ,
-    '',
-    '*Yogesh & Nikita’s wedding · 12 December 2026*',
+    'Name: ' + guest.name,
+    guest.phone && 'Phone: ' + guest.phone,
+    guest.side && 'Group: ' + guest.side,
     'RSVP: ' + guest.status,
-    ...(guest.status === 'Declined' ? [] : ['Party size: ' + guest.count]),
+    'Party size: ' + guest.count,
     ...travelLines,
-    ...(room.number ? ['Hotel room: ' + room.number] : []),
-    '',
-    'Wedding Celebration · 7:00 PM IST onwards · Shree Ganesh Paradise',
-    'https://maps.app.goo.gl/ndrCj6DesYa6p7ez9',
-    'Accommodation · Barsana Hotel and Resorts · Check-in 12 Dec · Check-out 13 Dec',
-    'https://maps.app.goo.gl/z3RYcLoWMd21KyETA',
-    'Wedding invitation: https://nikiyogiwedding.vercel.app/invite'
-  ].join('\n');
+    room.plan && 'Assigned room: ' + roomLabel(room.plan),
+    room.number && 'Hotel room number: ' + room.number,
+    room.note && 'Note: ' + room.note
+  ].filter(Boolean).join('\n');
   return 'https://wa.me/?text=' + encodeURIComponent(message);
 }
 function guestAvatar(guest) {
@@ -421,7 +417,7 @@ function render() {
     const share = document.createElement('a');
     share.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.4l-4.2 1.1 1.1-4.1a8.5 8.5 0 1 1 15.8-4.4Z"/><path d="M9 8.2c-.8.2-1 1-.7 1.9.6 2 2.2 3.6 4.3 4.4.9.3 1.8.2 2.2-.6l.3-.7-2.1-1-.7.8c-1.2-.5-2-1.3-2.5-2.5l.7-.7-1-2Z" stroke-linejoin="round"/></svg><span>Share</span>';
     share.title = 'Share via WhatsApp';
-    share.setAttribute('aria-label','Share wedding details for ' + guest.name + ' on WhatsApp');
+    share.setAttribute('aria-label','Share guest details for ' + guest.name + ' on WhatsApp');
     share.href = guestWhatsApp(guest,room); share.target = '_blank'; share.rel = 'noopener noreferrer';
     actions.append(edit,share);
   }

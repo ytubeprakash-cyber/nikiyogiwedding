@@ -60,6 +60,13 @@ main{max-width:none;margin-left:210px;padding:clamp(18px,3vw,42px)}
 .room-chip{display:grid;grid-template-columns:auto 1fr;gap:6px 9px;align-items:center;background:white;padding:9px;margin:8px 0;border:1px solid #eadfe2;border-radius:9px;cursor:grab}
 .room-chip strong{overflow-wrap:anywhere}.room-chip select{grid-column:1/-1;min-height:36px;width:100%}
 .room-bin>button{margin-top:8px}.room-bin small{display:block;color:var(--muted)}
+
+#roomGrid{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr);align-items:start}
+.room-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:12px;align-items:start}
+@media(max-width:720px){
+  #roomGrid{grid-template-columns:minmax(0,1fr)}
+  #planned-room-0{max-height:260px;overflow-y:auto}
+}
 </style>
 <aside class="desk-sidebar" aria-label="Guest Desk navigation">
 <a class="desk-brand" href="/guests"><span>YN</span> Guest Desk</a>
@@ -297,7 +304,10 @@ function renderRooms() {
     const add=document.createElement('button');add.type='button';add.textContent='+ Add guest';add.setAttribute('aria-label','Add guest to '+roomLabel(plan));add.onclick=()=>openEditor(null,plan);bin.append(add);
     return bin;
   });
-  $('roomGrid').replaceChildren(...bins);
+  const rooms = document.createElement('div');
+  rooms.className = 'room-cards';
+  rooms.append(...bins.slice(1));
+  $('roomGrid').replaceChildren(bins[0], rooms);
 }
 
 function render() {
